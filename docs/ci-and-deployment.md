@@ -40,8 +40,10 @@ GitHub's runners have no graphics card, so they draw the 3D view on the CPU. At 
 
 | Switch | In tests | What it does |
 | --- | --- | --- |
-| `dj-experience:render-scale` | `0.25` | Draws a quarter of the pixels each way |
+| `dj-experience:render-scale` | `0.25` | Draws a quarter of the pixels each way, and never suggests a lower Graphics Preset, which would cover the gear |
 | `dj-experience:draw-every` | `1000` | Draws one picture a second. The Booth's logic still runs every frame |
+
+Firefox needs two more things that runners don't have. It has no WebGL without a display, so its tests run under `xvfb-run`. It never starts an `AudioContext` without a sound card, so [`.github/actions/playwright`](../.github/actions/playwright/action.yml) gives it a virtual one with PulseAudio.
 
 ## Versions
 

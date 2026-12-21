@@ -183,7 +183,7 @@ test.describe('Engine Debug Panel', () => {
     // Read what's on screen each animation frame for a second, and longer if the browser is slow, for enough frames to tell.
     const frames = await page.evaluate(async () => {
       const deck = document.querySelector('[data-deck="left"]')!;
-      const found: { rotation: string; position: string; rate: string; snapshot: number }[] = [];
+      const found: { rotation: string; position: string; rate: string; snapshot: number; at: number }[] = [];
       const end = performance.now() + 1000;
       while (performance.now() < end || found.length < 25) {
         await new Promise(requestAnimationFrame);
@@ -192,6 +192,7 @@ test.describe('Engine Debug Panel', () => {
           position: deck.querySelector('[data-testid="position"]')!.textContent!,
           rate: deck.querySelector('[data-testid="rate"]')!.textContent!,
           snapshot: window.djEngine!.getSnapshot().decks.left.positionSeconds,
+          at: performance.now() / 1000,
         });
       }
       return found;
@@ -201,14 +202,14 @@ test.describe('Engine Debug Panel', () => {
     // The platter turns on nearly every frame: no stalls waiting for the worklet's reports.
     const moved = frames.slice(1).filter((frame, i) => frame.rotation !== frames[i]!.rotation).length;
     expect(moved / (frames.length - 1)).toBeGreaterThan(0.8);
-    // The time readout never runs backwards or jumps.
+    // The time readout never runs backwards, or jumps further than the time since the last frame, which is long on a slow browser.
     const seconds = frames.map((frame) => {
       const [minutes, rest] = frame.position.split(':');
       return Number(minutes) * 60 + Number(rest);
     });
     for (let i = 1; i < seconds.length; i += 1) {
       expect(seconds[i]!).toBeGreaterThanOrEqual(seconds[i - 1]!);
-      expect(seconds[i]! - seconds[i - 1]!).toBeLessThan(0.25);
+      expect(seconds[i]! - seconds[i - 1]!).toBeLessThan(Math.max(0.25, 0.1 + 1.5 * (frames[i]!.at - frames[i - 1]!.at)));
     }
     // The rate shown is the engine's: +5% on the default ±10% range.
     expect(new Set(frames.map((frame) => frame.rate))).toEqual(new Set(['+5.00%']));

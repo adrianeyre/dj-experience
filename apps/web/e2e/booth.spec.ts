@@ -114,6 +114,8 @@ async function quieten(page: Page): Promise<void> {
 
 test.describe('3D Booth scene (#37)', () => {
   test('renders the Booth in first person and looks around with the mouse', async ({ page }) => {
+    // Draws every frame, so on CI's CPU each move of the mouse can take a second or two.
+    test.slow();
     await drawEveryFrame(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -266,6 +268,7 @@ test.describe('shared 3D controls (#38)', () => {
 test.describe('the compact digital Deck Model (#39, #99)', () => {
   test('loads a fixture with the 3D Deck and plays it', async ({ page }) => {
     await startTheNight(page);
+    await boothSettled(page);
     await quieten(page);
     const fixture = await loadWith3dDeck(page, 'right', 'constant-128');
     await click(page, 'right/play');
@@ -311,6 +314,7 @@ test.describe('the compact digital Deck Model (#39, #99)', () => {
     // Many drags and clicks, each waiting on the engine: more than the default time on a busy machine.
     test.slow();
     await startTheNight(page);
+    await boothSettled(page);
     await quieten(page);
     for (const deck of ['left', 'right'] as const) {
       const controls = await page.evaluate((slot) => window.djBooth!.controls().filter((key) => key.startsWith(`${slot}/`)), deck);
@@ -330,8 +334,7 @@ test.describe('the compact digital Deck Model (#39, #99)', () => {
     await click(page, 'left/hot-cue-a');
     await click(page, 'left/hot-cue-a', { shift: true });
     await expect.poll(() => snapshot(page).then((s) => s.decks.left.hotCues[0])).toBeNull();
-    // Triggering a hot cue plays; loops need the Track moving.
-    if (!(await snapshot(page)).decks.left.playing) await click(page, 'left/play');
+    // Triggering a hot cue plays, once the Playhead reports it, and loops need the Track moving. Pressing play before then would pause it.
     await expect.poll(() => snapshot(page).then((s) => s.decks.left.playing)).toBe(true);
     // Loops.
     await click(page, 'left/loop-in');
@@ -361,7 +364,8 @@ test.describe('the compact digital Deck Model (#39, #99)', () => {
     // Beat jump size is a UI setting: 60 px up turns the 6-detent knob from 4 beats to 8.
     const size = await point(page, 'left/beat-jump-size');
     await drag(page, size, { x: size.x, y: size.y - 60 });
-    expect((await page.evaluate(() => window.djBooth!.screen('left'))) as { status: string[] }).toMatchObject({ status: expect.arrayContaining(['JUMP 8']) });
+    // Polled, because the screen is redrawn on the next frame.
+    await expect.poll(() => page.evaluate(() => (window.djBooth!.screen('left') as { status: string[] }).status)).toContain('JUMP 8');
 
     const expected: EngineCommandType[] = [
       'deck.play',
@@ -451,6 +455,7 @@ test('a full Set can be played using only the 3D Booth (#26)', async ({ page }) 
   // Many drags and clicks, each waiting on the engine: more than the default time on a busy machine.
   test.slow();
   await startTheNight(page);
+  await boothSettled(page);
   const fixtures = { left: await loadWith3dDeck(page, 'left', 'constant-120'), right: await loadWith3dDeck(page, 'right', 'constant-128') };
   expect(fixtures.right.truth.bpm).toBe(128);
 
@@ -488,7 +493,7 @@ test('a full Set can be played using only the 3D Booth (#26)', async ({ page }) 
   await drag(page, await point(page, 'mixer/crossfader'), await panelPoint(page, 'mixer', -0.055, 0.182));
   await expect.poll(() => snapshot(page).then((s) => s.mixer.channels.right.audibleGain)).toBeGreaterThan(0.3);
   await page.mouse.dblclick((await point(page, 'mixer/right.eq.low')).x, (await point(page, 'mixer/right.eq.low')).y);
-  await drag(page, await point(page, 'mixer/crossfader'), await panelPoint(page, 'mixer', 0.0, 0.182));
+  await drag(page, await settledPoint(page, 'mixer/crossfader'), await panelPoint(page, 'mixer', 0.0, 0.182));
   await expect.poll(() => snapshot(page).then((s) => s.mixer.channels.left.audibleGain)).toBe(0);
 
   // Take the cue off, then stop the old Track.

@@ -306,7 +306,9 @@ export async function boothSettled(page: Page): Promise<void> {
   await expect
     .poll(async () => {
       await page.waitForTimeout(300);
-      const now = await page.evaluate(() => {
+      const now = await page.evaluate(async () => {
+        // On a slow browser two looks can fall in the same frame, which would always seem still.
+        for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
         const { width, height } = document.querySelector('.booth3d-canvas canvas')!.getBoundingClientRect();
         return JSON.stringify([Math.round(height) === window.innerHeight, width, height, window.djBooth?.screenPoint('left/jog'), window.djBooth?.screenPoint('right/jog')]);
       });

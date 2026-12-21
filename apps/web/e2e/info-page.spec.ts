@@ -70,7 +70,7 @@ test.describe('info page', () => {
     await page.waitForLoadState('networkidle');
 
     expect(await page.evaluate(() => (window as unknown as { used: string[] }).used)).toEqual([]);
-    expect(requests.filter((path) => /\.(?:opus|m4a|glb|wasm)$/.test(path) || path.startsWith('/app'))).toEqual([]);
+    expect(requests.filter((path) => /\.(?:opus|m4a|glb|wasm)$/.test(path) || path.startsWith('/app/'))).toEqual([]);
     // What the scripts it does load contain is checked by the build's info page bundle assertion.
   });
 

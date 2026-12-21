@@ -54,8 +54,10 @@ for (const crowdKind of CROWDS) {
     await expect(page.locator('.crowd-meter')).toContainText('Booing');
     await expect.poll(() => page.evaluate(() => window.djCrowdAudio!.boos)).toBe(1);
 
+    // People boo before they turn away, and turn back within seconds, so wait for the boo to finish and look often.
+    await expect.poll(() => share(page, 'booing')).toBe(0);
     await trigger(page, 'Turn away');
-    await expect.poll(() => share(page, 'facingAway')).toBeGreaterThan(0.3);
+    await expect.poll(() => share(page, 'facingAway'), { intervals: [100] }).toBeGreaterThan(0.3);
 
     // Murmurs are a crowd layer that follows the simulation's unease (#64).
     await trigger(page, 'Murmur');

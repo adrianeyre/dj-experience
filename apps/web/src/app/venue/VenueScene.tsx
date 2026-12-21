@@ -15,7 +15,7 @@ import { AdditiveBlending, Color, type DirectionalLight, type HemisphereLight, t
 import { getSettings } from '../settings/settings.ts';
 import { backend, engine } from '../engine.ts';
 import { game } from '../game.ts';
-import { GraphicsSafeguard, type GraphicsPreset, type GraphicsPresetId } from '../graphics/presets.ts';
+import { GraphicsSafeguard, renderScale, type GraphicsPreset, type GraphicsPresetId } from '../graphics/presets.ts';
 import { setGraphicsSuggestion } from '../graphics/suggestion.ts';
 import { clearUvLight, setUvLight } from '../lighting/blacklight.ts';
 import { catalogueRig } from '../lighting/club-lights.ts';
@@ -27,6 +27,9 @@ import { createLightingSystem, type LightingSystem, type LightingView } from '..
 import { powerCut } from '../random-events/power.ts';
 import type { VenueLightShow } from './config.ts';
 import type { LoadedVenue } from './load.ts';
+
+/** Whether the browser tests' render scale is on (ADR-0055), where the frame rate says nothing about a player's graphics. */
+const SCALED_FOR_TESTS = renderScale() < 1;
 
 /** What's drawn, for the browser tests and the FPS captures. */
 export interface VenueView {
@@ -244,7 +247,10 @@ function GraphicsWatch({ preset }: { preset: GraphicsPresetId }) {
       if (lower) setGraphicsSuggestion({ preset: lower, from: preset, fps: Math.round(safeguard.lastFps) });
     };
   });
-  useFrame((_, delta) => feed.current(delta));
+  useFrame((_, delta) => {
+    // The browser tests draw on a slow CPU: a suggestion would cover the gear they're about to click. They simulate slow frames instead.
+    if (!SCALED_FOR_TESTS) feed.current(delta);
+  });
   useEffect(() => {
     window.djGraphics = {
       simulateFrames(frameSeconds, count) {
