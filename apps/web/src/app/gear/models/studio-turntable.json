@@ -1,0 +1,402 @@
+{
+  "kind": "deck",
+  "id": "studio-turntable",
+  "name": "Kova DD-15 Studio",
+  "style": "vinyl",
+  "body": {
+    "size": [
+      0.453,
+      0.062,
+      0.353
+    ],
+    "color": "#b8bbc2",
+    "panelColor": "#a9adb5",
+    "bevel": 0.01,
+    "finish": "metal",
+    "parts": [
+      {
+        "id": "tonearm-plate",
+        "shape": "cylinder",
+        "at": [
+          0.165,
+          0.003,
+          -0.115
+        ],
+        "color": "#2a2b30",
+        "finish": "metal",
+        "radius": 0.031,
+        "height": 0.006
+      },
+      {
+        "id": "tonearm-ring",
+        "shape": "ring",
+        "at": [
+          0.165,
+          0.0065,
+          -0.115
+        ],
+        "color": "#d6d8dd",
+        "finish": "chrome",
+        "radius": 0.024,
+        "innerRadius": 0.018,
+        "height": 0.003
+      },
+      {
+        "id": "arm-rest",
+        "shape": "cylinder",
+        "at": [
+          0.132,
+          0.015,
+          0.07
+        ],
+        "color": "#2a2b30",
+        "finish": "metal",
+        "radius": 0.004,
+        "height": 0.03
+      },
+      {
+        "id": "strobe-lamp",
+        "shape": "cylinder",
+        "at": [
+          -0.205,
+          0.006,
+          -0.13
+        ],
+        "color": "#2f7bff",
+        "finish": "gloss",
+        "radius": 0.008,
+        "height": 0.012,
+        "glow": true
+      },
+      {
+        "id": "target-light",
+        "shape": "cylinder",
+        "at": [
+          -0.205,
+          0.012,
+          0.1
+        ],
+        "color": "#d6d8dd",
+        "finish": "chrome",
+        "radius": 0.005,
+        "height": 0.024
+      },
+      {
+        "id": "hinge-left",
+        "shape": "roundedBox",
+        "at": [
+          -0.15,
+          0.004,
+          -0.168
+        ],
+        "color": "#2a2b30",
+        "finish": "matte",
+        "size": [
+          0.04,
+          0.008,
+          0.012
+        ],
+        "radius": 0.002
+      },
+      {
+        "id": "hinge-right",
+        "shape": "roundedBox",
+        "at": [
+          0.06,
+          0.004,
+          -0.168
+        ],
+        "color": "#2a2b30",
+        "finish": "matte",
+        "size": [
+          0.04,
+          0.008,
+          0.012
+        ],
+        "radius": 0.002
+      },
+      {
+        "id": "pitch-plate",
+        "shape": "roundedBox",
+        "at": [
+          0.198,
+          0.0006,
+          0.06
+        ],
+        "color": "#2a2b30",
+        "finish": "matte",
+        "size": [
+          0.026,
+          0.0012,
+          0.125
+        ],
+        "radius": 0.0005
+      }
+    ],
+    "print": {
+      "brand": "Kova",
+      "model": "DD-15 Studio",
+      "logoAt": [
+        -0.18,
+        -0.155
+      ],
+      "logoWidth": 0.055,
+      "accent": "#2f7bff",
+      "ink": "#2a2b30"
+    }
+  },
+  "capabilities": {
+    "keyLock": false,
+    "vinylMode": false,
+    "sync": false,
+    "beatJump": false,
+    "quantize": false,
+    "reverse": false,
+    "slip": false,
+    "hotCues": 0,
+    "tempoRanges": [
+      8,
+      16,
+      50
+    ],
+    "platterSpeeds": [
+      33,
+      45
+    ]
+  },
+  "controls": [
+    {
+      "id": "jog",
+      "type": "jog",
+      "label": "PLATTER",
+      "at": [
+        -0.04,
+        -0.005
+      ],
+      "labelAt": [
+        -0.04,
+        -0.005
+      ],
+      "mesh": {
+        "primitive": "cylinder",
+        "radius": 0.166,
+        "height": 0.014,
+        "color": "#8d9098",
+        "finish": "metal"
+      },
+      "radius": 0.166,
+      "edgeFrom": 0.915,
+      "platter": {
+        "recordRadius": 0.152,
+        "recordColor": "#0b0b0d",
+        "labelColor": "#2f7bff",
+        "slipmatColor": "#202126",
+        "strobe": true
+      },
+      "behaviour": {
+        "binding": "deck.jog"
+      }
+    },
+    {
+      "id": "tonearm",
+      "type": "tonearm",
+      "label": "TONEARM",
+      "at": [
+        0.165,
+        -0.115
+      ],
+      "labelAt": [
+        0.165,
+        -0.115
+      ],
+      "mesh": {
+        "primitive": "cylinder",
+        "radius": 0.01,
+        "height": 0.01,
+        "color": "#c9ccd3",
+        "finish": "chrome"
+      },
+      "platter": "jog",
+      "length": 0.235,
+      "restAngleDegrees": 100,
+      "shape": "S",
+      "behaviour": {
+        "binding": "deck.needleDrop"
+      }
+    },
+    {
+      "id": "start-stop",
+      "type": "button",
+      "label": "START · STOP",
+      "at": [
+        -0.185,
+        0.146
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.036,
+          0.009,
+          0.022
+        ],
+        "radius": 0.0027,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.startStop",
+        "params": {
+          "startSeconds": 0.6,
+          "brakeSeconds": 0.8
+        }
+      },
+      "litColor": "#7bd389",
+      "labelAt": [
+        -0.185,
+        0.128
+      ]
+    },
+    {
+      "id": "speed-33",
+      "type": "button",
+      "label": "33",
+      "at": [
+        -0.14,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.02,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.platterSpeed",
+        "params": {
+          "speed": 33
+        }
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "speed-45",
+      "type": "button",
+      "label": "45",
+      "at": [
+        -0.113,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.02,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.platterSpeed",
+        "params": {
+          "speed": 45
+        }
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "tempo",
+      "type": "fader",
+      "label": "PITCH",
+      "at": [
+        0.198,
+        0.06
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.018,
+          0.012,
+          0.012
+        ],
+        "radius": 0.003,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "travel": 0.1,
+      "direction": "toward",
+      "behaviour": {
+        "binding": "deck.tempo"
+      },
+      "labelAt": [
+        0.198,
+        0.125
+      ]
+    },
+    {
+      "id": "tempo-range",
+      "type": "button",
+      "label": "±8/16",
+      "at": [
+        0.198,
+        -0.018
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.02,
+          0.007,
+          0.012
+        ],
+        "radius": 0.0021,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.tempoRange"
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "tempo-reset",
+      "type": "button",
+      "label": "RESET",
+      "at": [
+        0.198,
+        -0.048
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.02,
+          0.007,
+          0.012
+        ],
+        "radius": 0.0021,
+        "color": "#2a2b30",
+        "finish": "matte"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.tempoReset"
+      },
+      "litColor": "#7bd389"
+    }
+  ],
+  "indicators": []
+}

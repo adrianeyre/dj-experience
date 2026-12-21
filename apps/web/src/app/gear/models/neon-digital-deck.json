@@ -1,0 +1,739 @@
+{
+  "kind": "deck",
+  "id": "neon-digital",
+  "name": "Kova Strata 7 Neon",
+  "style": "digital",
+  "body": {
+    "size": [
+      0.31,
+      0.065,
+      0.4
+    ],
+    "color": "#24143a",
+    "panelColor": "#1a0e2b",
+    "bevel": 0.007,
+    "finish": "gloss",
+    "parts": [
+      {
+        "id": "jog-ring",
+        "shape": "ring",
+        "at": [
+          -0.02,
+          0.002,
+          0.06
+        ],
+        "color": "#ff3fd2",
+        "finish": "gloss",
+        "radius": 0.0755,
+        "innerRadius": 0.0712,
+        "height": 0.003,
+        "glow": true
+      },
+      {
+        "id": "pad-well",
+        "shape": "roundedBox",
+        "at": [
+          -0.046,
+          0.0006,
+          0.165
+        ],
+        "color": "#0e0f12",
+        "finish": "matte",
+        "size": [
+          0.15,
+          0.0012,
+          0.05
+        ],
+        "radius": 0.0005
+      },
+      {
+        "id": "fader-plate",
+        "shape": "roundedBox",
+        "at": [
+          0.125,
+          0.0006,
+          0.085
+        ],
+        "color": "#0f1013",
+        "finish": "gloss",
+        "size": [
+          0.026,
+          0.0012,
+          0.125
+        ],
+        "radius": 0.0005
+      }
+    ],
+    "print": {
+      "brand": "Kova",
+      "model": "Strata 7 Neon",
+      "logoAt": [
+        0.07,
+        0.168
+      ],
+      "logoWidth": 0.06,
+      "accent": "#ff3fd2",
+      "ink": "#c9a8ff",
+      "sections": [
+        {
+          "at": [
+            0,
+            -0.0525
+          ],
+          "size": [
+            0.29,
+            0.05
+          ],
+          "label": "Deck · Loop"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "keyLock": true,
+    "vinylMode": true,
+    "sync": true,
+    "beatJump": true,
+    "quantize": true,
+    "reverse": true,
+    "slip": false,
+    "hotCues": 4,
+    "tempoRanges": [
+      6,
+      10,
+      16
+    ]
+  },
+  "controls": [
+    {
+      "id": "load",
+      "type": "button",
+      "label": "LOAD",
+      "at": [
+        -0.125,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.load"
+      }
+    },
+    {
+      "id": "vinyl",
+      "type": "button",
+      "label": "VINYL",
+      "at": [
+        -0.092,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "deck.vinylMode"
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "quantize",
+      "type": "button",
+      "label": "QUANT",
+      "at": [
+        -0.059,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "deck.quantize"
+      },
+      "litColor": "#ff4f8b"
+    },
+    {
+      "id": "reverse",
+      "type": "button",
+      "label": "REV",
+      "at": [
+        0.007,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "deck.reverse"
+      },
+      "litColor": "#ff9f1c"
+    },
+    {
+      "id": "beat-jump-back",
+      "type": "button",
+      "label": "◀ JUMP",
+      "at": [
+        0.04,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.beatJump",
+        "params": {
+          "direction": -1
+        }
+      }
+    },
+    {
+      "id": "beat-jump-forward",
+      "type": "button",
+      "label": "JUMP ▶",
+      "at": [
+        0.073,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.beatJump",
+        "params": {
+          "direction": 1
+        }
+      }
+    },
+    {
+      "id": "beat-jump-size",
+      "type": "knob",
+      "label": "JUMP",
+      "at": [
+        0.125,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0095,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 5,
+        "default": 2
+      },
+      "sweepDegrees": 250,
+      "behaviour": {
+        "custom": "deck.beatJumpSize"
+      },
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "loop-in",
+      "type": "button",
+      "label": "IN",
+      "at": [
+        -0.125,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.loopIn"
+      },
+      "litColor": "#ff9f1c"
+    },
+    {
+      "id": "loop-out",
+      "type": "button",
+      "label": "OUT",
+      "at": [
+        -0.0893,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.loopOut"
+      },
+      "litColor": "#ff9f1c"
+    },
+    {
+      "id": "reloop",
+      "type": "button",
+      "label": "RELOOP",
+      "at": [
+        -0.0536,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.reloopExit"
+      },
+      "litColor": "#ff9f1c"
+    },
+    {
+      "id": "loop-halve",
+      "type": "button",
+      "label": "1/2X",
+      "at": [
+        -0.0179,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.loopHalve"
+      }
+    },
+    {
+      "id": "loop-double",
+      "type": "button",
+      "label": "2X",
+      "at": [
+        0.0178,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.loopDouble"
+      }
+    },
+    {
+      "id": "sync",
+      "type": "button",
+      "label": "SYNC",
+      "at": [
+        0.0535,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.sync"
+      },
+      "litColor": "#4ea8ff"
+    },
+    {
+      "id": "key-lock",
+      "type": "button",
+      "label": "KEY LOCK",
+      "at": [
+        0.0892,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "deck.keyLock"
+      },
+      "litColor": "#ff4f8b"
+    },
+    {
+      "id": "tempo-range",
+      "type": "button",
+      "label": "RANGE",
+      "at": [
+        0.1249,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.026,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.tempoRange"
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "jog",
+      "type": "jog",
+      "label": "JOG",
+      "at": [
+        -0.02,
+        0.06
+      ],
+      "labelAt": [
+        -0.02,
+        0.06
+      ],
+      "mesh": {
+        "primitive": "cylinder",
+        "radius": 0.07,
+        "height": 0.013,
+        "color": "#2b2d33",
+        "finish": "metal"
+      },
+      "radius": 0.07,
+      "edgeFrom": 0.74,
+      "glowColor": "#ff3fd2",
+      "behaviour": {
+        "binding": "deck.jog"
+      }
+    },
+    {
+      "id": "cue",
+      "type": "button",
+      "label": "CUE",
+      "at": [
+        -0.128,
+        0.075
+      ],
+      "mesh": {
+        "primitive": "cylinder",
+        "radius": 0.0145,
+        "height": 0.008,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "momentary",
+      "behaviour": {
+        "binding": "deck.cue"
+      },
+      "litColor": "#ff9f1c"
+    },
+    {
+      "id": "play",
+      "type": "button",
+      "label": "PLAY/PAUSE",
+      "at": [
+        -0.128,
+        0.115
+      ],
+      "mesh": {
+        "primitive": "cylinder",
+        "radius": 0.0145,
+        "height": 0.008,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.playPause"
+      },
+      "litColor": "#ff3fd2"
+    },
+    {
+      "id": "hot-cue-a",
+      "type": "button",
+      "label": "A",
+      "at": [
+        -0.1,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.031,
+          0.008,
+          0.021
+        ],
+        "radius": 0.0024,
+        "color": "#26272d",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.hotCue",
+        "params": {
+          "index": 0
+        }
+      },
+      "litColor": "#ff4f4f",
+      "labelAt": [
+        -0.1,
+        0.152
+      ]
+    },
+    {
+      "id": "hot-cue-b",
+      "type": "button",
+      "label": "B",
+      "at": [
+        -0.064,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.031,
+          0.008,
+          0.021
+        ],
+        "radius": 0.0024,
+        "color": "#26272d",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.hotCue",
+        "params": {
+          "index": 1
+        }
+      },
+      "litColor": "#ff9f1c",
+      "labelAt": [
+        -0.064,
+        0.152
+      ]
+    },
+    {
+      "id": "hot-cue-c",
+      "type": "button",
+      "label": "C",
+      "at": [
+        -0.028,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.031,
+          0.008,
+          0.021
+        ],
+        "radius": 0.0024,
+        "color": "#26272d",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.hotCue",
+        "params": {
+          "index": 2
+        }
+      },
+      "litColor": "#ffd166",
+      "labelAt": [
+        -0.028,
+        0.152
+      ]
+    },
+    {
+      "id": "hot-cue-d",
+      "type": "button",
+      "label": "D",
+      "at": [
+        0.008,
+        0.152
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.031,
+          0.008,
+          0.021
+        ],
+        "radius": 0.0024,
+        "color": "#26272d",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "deck.hotCue",
+        "params": {
+          "index": 3
+        }
+      },
+      "litColor": "#7bd389",
+      "labelAt": [
+        0.008,
+        0.152
+      ]
+    },
+    {
+      "id": "tempo",
+      "type": "fader",
+      "label": "TEMPO",
+      "at": [
+        0.125,
+        0.085
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.018,
+          0.012,
+          0.011
+        ],
+        "radius": 0.0027,
+        "color": "#2a2b31",
+        "finish": "gloss"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "travel": 0.1,
+      "direction": "toward",
+      "behaviour": {
+        "binding": "deck.tempo"
+      },
+      "labelAt": [
+        0.125,
+        0.15
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "type": "screen",
+      "id": "screen",
+      "at": [
+        0,
+        -0.14
+      ],
+      "size": [
+        0.27,
+        0.1
+      ],
+      "tiltDegrees": 15
+    }
+  ]
+}

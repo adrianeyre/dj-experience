@@ -1,0 +1,170 @@
+name: CI
+
+# Enforces the Definition of Done checks (CONTRIBUTING.md, ADR-0025).
+# The checks run as parallel jobs (ADR-0055): the static checks, Vitest and the
+# build start at once, and Lighthouse and the Playwright shards start as soon as
+# the build has uploaded `dist`.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Lint, typecheck, fixtures, Tracks and licences
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Fixtures are up to date
+        run: pnpm fixtures:check
+
+      - name: Bundled Tracks match their manifest
+        run: pnpm tracks:check
+
+      - name: Licence check
+        run: pnpm check:licences
+
+  unit:
+    name: Vitest (all packages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Vitest
+        run: pnpm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Build (includes the info page bundle assertion)
+        run: pnpm build
+
+      - name: Build the dev-tools version for the debug panel tests
+        run: pnpm --filter @dj-experience/web build:dev-tools
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: |
+            apps/web/dist
+            apps/web/dist-dev
+          retention-days: 1
+          if-no-files-found: error
+
+  lighthouse:
+    name: Lighthouse on the info page (performance at least 90)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: apps/web
+
+      - uses: ./.github/actions/playwright
+        with:
+          browser: chromium
+
+      - name: Lighthouse
+        run: pnpm lighthouse
+
+      - name: Upload the Lighthouse report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: apps/web/build-report/lighthouse-info.html
+          retention-days: 7
+
+  # PRs run every spec. On main the specs that use the production build are left to
+  # the smoke test against the live site (deploy.yml), so CI runs only the dev-tools
+  # specs and the two don't fight over runners (ADR-0055).
+  e2e:
+    name: Playwright (${{ matrix.browser }} ${{ matrix.shard }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        # The shard total is read from the size of this list.
+        shard: ${{ fromJSON(github.event_name == 'push' && '[1, 2]' || '[1, 2, 3, 4, 5, 6]') }}
+    env:
+      E2E_PREBUILT: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: apps/web
+
+      - uses: ./.github/actions/playwright
+        with:
+          browser: ${{ matrix.browser }}
+
+      - name: Playwright
+        working-directory: apps/web
+        env:
+          BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}
+          JOBS: ${{ strategy.job-total }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          projects=(--project="$BROWSER (dev tools)")
+          if [ "$EVENT" != push ]; then projects+=(--project="$BROWSER"); fi
+          pnpm exec playwright test "${projects[@]}" --shard="$SHARD/$((JOBS / 3))"
+
+      - name: Upload the Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.browser }}-${{ matrix.shard }}
+          path: apps/web/playwright-report
+          retention-days: 7
+
+  # Branch protection requires one check called "CI". It passes only when every job above passed.
+  ci:
+    name: CI
+    if: ${{ always() }}
+    needs: [static, unit, build, lighthouse, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then exit 1; fi
+          done

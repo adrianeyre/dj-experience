@@ -1,0 +1,3480 @@
+{
+  "id": "car-park",
+  "name": "the Multi-Storey Car Park",
+  "environment": {
+    "background": "#070a12",
+    "fog": {
+      "colour": "#10131a",
+      "near": 8,
+      "far": 36
+    },
+    "ambient": {
+      "colour": "#8a8f9a",
+      "intensity": 0.36
+    },
+    "occlusion": 0.65,
+    "parts": [
+      {
+        "name": "pallet stage",
+        "position": [
+          0.0,
+          -0.45,
+          1.425
+        ],
+        "size": [
+          10.0,
+          0.9,
+          4.35
+        ],
+        "colour": "#4a3a26"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0.0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#151515"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0.0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#ff8a1a",
+        "glow": true
+      },
+      {
+        "name": "stage edge strip",
+        "position": [
+          0.0,
+          -0.01,
+          -0.76
+        ],
+        "size": [
+          10.0,
+          0.03,
+          0.03
+        ],
+        "colour": "#e8b81a",
+        "glow": true
+      },
+      {
+        "name": "pallet slat 0",
+        "position": [
+          -4.2,
+          -0.45,
+          -0.755
+        ],
+        "size": [
+          1.9,
+          0.12,
+          0.02
+        ],
+        "colour": "#6a5434"
+      },
+      {
+        "name": "pallet slat 1",
+        "position": [
+          -2.1,
+          -0.45,
+          -0.755
+        ],
+        "size": [
+          1.9,
+          0.12,
+          0.02
+        ],
+        "colour": "#6a5434"
+      },
+      {
+        "name": "pallet slat 2",
+        "position": [
+          2.1,
+          -0.45,
+          -0.755
+        ],
+        "size": [
+          1.9,
+          0.12,
+          0.02
+        ],
+        "colour": "#6a5434"
+      },
+      {
+        "name": "pallet slat 3",
+        "position": [
+          4.2,
+          -0.45,
+          -0.755
+        ],
+        "size": [
+          1.9,
+          0.12,
+          0.02
+        ],
+        "colour": "#6a5434"
+      },
+      {
+        "name": "stage hazard tape",
+        "position": [
+          0.0,
+          -0.2,
+          -0.755
+        ],
+        "size": [
+          10.0,
+          0.08,
+          0.02
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "concrete deck",
+        "position": [
+          0.0,
+          -1.0,
+          -5.0
+        ],
+        "size": [
+          28.0,
+          0.2,
+          18.0
+        ],
+        "colour": "#4a4a47"
+      },
+      {
+        "name": "ceiling slab",
+        "position": [
+          0.0,
+          3.1,
+          -5.0
+        ],
+        "size": [
+          28.0,
+          0.4,
+          18.0
+        ],
+        "colour": "#3e3e3d"
+      },
+      {
+        "name": "downstand beam 0",
+        "position": [
+          0.0,
+          2.65,
+          -0.9
+        ],
+        "size": [
+          28.0,
+          0.5,
+          0.5
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "downstand beam 1",
+        "position": [
+          0.0,
+          2.65,
+          -4.6
+        ],
+        "size": [
+          28.0,
+          0.5,
+          0.5
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "downstand beam 2",
+        "position": [
+          0.0,
+          2.65,
+          -9.1
+        ],
+        "size": [
+          28.0,
+          0.5,
+          0.5
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "downstand beam 3",
+        "position": [
+          0.0,
+          2.65,
+          -13.6
+        ],
+        "size": [
+          28.0,
+          0.5,
+          0.5
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "spine beam 0",
+        "position": [
+          -13.3,
+          2.7,
+          -7.0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          14.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "spine beam 1",
+        "position": [
+          -8.4,
+          2.7,
+          -7.0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          14.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "spine beam 2",
+        "position": [
+          8.4,
+          2.7,
+          -7.0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          14.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "spine beam 3",
+        "position": [
+          13.5,
+          2.7,
+          -7.0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          14.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "wall behind the Booth",
+        "position": [
+          0.0,
+          1.5,
+          3.75
+        ],
+        "size": [
+          28.0,
+          4.8,
+          0.3
+        ],
+        "colour": "#333332"
+      },
+      {
+        "name": "stairwell door",
+        "position": [
+          -3.5,
+          1.0,
+          3.58
+        ],
+        "size": [
+          1.0,
+          2.0,
+          0.06
+        ],
+        "colour": "#2a3a5a"
+      },
+      {
+        "name": "stairwell exit sign",
+        "position": [
+          -3.5,
+          2.2,
+          3.55
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.04
+        ],
+        "colour": "#2bff6a",
+        "glow": true
+      },
+      {
+        "name": "level sign",
+        "position": [
+          3.5,
+          1.6,
+          3.58
+        ],
+        "size": [
+          1.6,
+          1.0,
+          0.04
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "level sign number",
+        "position": [
+          3.5,
+          1.6,
+          3.55
+        ],
+        "size": [
+          0.5,
+          0.7,
+          0.02
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "right wall",
+        "position": [
+          14.15,
+          1.0,
+          -5.0
+        ],
+        "size": [
+          0.3,
+          3.8,
+          18.0
+        ],
+        "colour": "#4a4a48"
+      },
+      {
+        "name": "right wall hazard stripe",
+        "position": [
+          13.99,
+          -0.4,
+          -5.0
+        ],
+        "size": [
+          0.02,
+          0.25,
+          18.0
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "left parapet",
+        "position": [
+          -14.0,
+          -0.35,
+          -5.0
+        ],
+        "size": [
+          0.3,
+          1.1,
+          18.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "left parapet rail",
+        "position": [
+          -14.0,
+          0.3,
+          -5.0
+        ],
+        "size": [
+          0.08,
+          0.08,
+          18.0
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "left edge of the slab above",
+        "position": [
+          -14.0,
+          2.8,
+          -5.0
+        ],
+        "size": [
+          0.3,
+          0.6,
+          18.0
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "left bay line 0",
+        "position": [
+          -11.6,
+          -0.895,
+          -1.4
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 0",
+        "position": [
+          11.6,
+          -0.895,
+          -1.4
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 1",
+        "position": [
+          -11.6,
+          -0.895,
+          -3.35
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 1",
+        "position": [
+          11.6,
+          -0.895,
+          -3.35
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 2",
+        "position": [
+          -11.6,
+          -0.895,
+          -5.3
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 2",
+        "position": [
+          11.6,
+          -0.895,
+          -5.3
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 3",
+        "position": [
+          -11.6,
+          -0.895,
+          -7.25
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 3",
+        "position": [
+          11.6,
+          -0.895,
+          -7.25
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 4",
+        "position": [
+          -11.6,
+          -0.895,
+          -9.2
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 4",
+        "position": [
+          11.6,
+          -0.895,
+          -9.2
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 5",
+        "position": [
+          -11.6,
+          -0.895,
+          -11.15
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 5",
+        "position": [
+          11.6,
+          -0.895,
+          -11.15
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "left bay line 6",
+        "position": [
+          -11.6,
+          -0.895,
+          -13.1
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "right bay line 6",
+        "position": [
+          11.6,
+          -0.895,
+          -13.1
+        ],
+        "size": [
+          4.6,
+          0.01,
+          0.1
+        ],
+        "colour": "#c8c6b8"
+      },
+      {
+        "name": "centre line",
+        "position": [
+          0.0,
+          -0.895,
+          -12.6
+        ],
+        "size": [
+          0.12,
+          0.01,
+          2.4
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "arrow 0 shaft",
+        "position": [
+          6.8,
+          -0.895,
+          -2.6
+        ],
+        "size": [
+          0.25,
+          0.01,
+          1.4
+        ],
+        "colour": "#e8e6d8"
+      },
+      {
+        "name": "arrow 0 head left",
+        "position": [
+          6.6,
+          -0.895,
+          -3.4
+        ],
+        "size": [
+          0.22,
+          0.01,
+          0.7
+        ],
+        "colour": "#e8e6d8",
+        "rotationY": 40.0
+      },
+      {
+        "name": "arrow 0 head right",
+        "position": [
+          7.0,
+          -0.895,
+          -3.4
+        ],
+        "size": [
+          0.22,
+          0.01,
+          0.7
+        ],
+        "colour": "#e8e6d8",
+        "rotationY": -40.0
+      },
+      {
+        "name": "arrow 1 shaft",
+        "position": [
+          6.8,
+          -0.895,
+          -12.2
+        ],
+        "size": [
+          0.25,
+          0.01,
+          1.4
+        ],
+        "colour": "#e8e6d8"
+      },
+      {
+        "name": "arrow 1 head left",
+        "position": [
+          6.6,
+          -0.895,
+          -13.0
+        ],
+        "size": [
+          0.22,
+          0.01,
+          0.7
+        ],
+        "colour": "#e8e6d8",
+        "rotationY": 40.0
+      },
+      {
+        "name": "arrow 1 head right",
+        "position": [
+          7.0,
+          -0.895,
+          -13.0
+        ],
+        "size": [
+          0.22,
+          0.01,
+          0.7
+        ],
+        "colour": "#e8e6d8",
+        "rotationY": -40.0
+      },
+      {
+        "name": "pillar 00",
+        "position": [
+          -13.3,
+          1.0,
+          -2.4
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 00 yellow band",
+        "position": [
+          -13.3,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 00 black band",
+        "position": [
+          -13.3,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 01",
+        "position": [
+          -8.4,
+          1.0,
+          -2.4
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 01 yellow band",
+        "position": [
+          -8.4,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 01 black band",
+        "position": [
+          -8.4,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 02",
+        "position": [
+          8.4,
+          1.0,
+          -2.4
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 02 yellow band",
+        "position": [
+          8.4,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 02 black band",
+        "position": [
+          8.4,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 03",
+        "position": [
+          13.5,
+          1.0,
+          -2.4
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 03 yellow band",
+        "position": [
+          13.5,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 03 black band",
+        "position": [
+          13.5,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 10",
+        "position": [
+          -13.3,
+          1.0,
+          -6.85
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 10 yellow band",
+        "position": [
+          -13.3,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 10 black band",
+        "position": [
+          -13.3,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 11",
+        "position": [
+          -8.4,
+          1.0,
+          -6.85
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 11 yellow band",
+        "position": [
+          -8.4,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 11 black band",
+        "position": [
+          -8.4,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 12",
+        "position": [
+          8.4,
+          1.0,
+          -6.85
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 12 yellow band",
+        "position": [
+          8.4,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 12 black band",
+        "position": [
+          8.4,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 13",
+        "position": [
+          13.5,
+          1.0,
+          -6.85
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 13 yellow band",
+        "position": [
+          13.5,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 13 black band",
+        "position": [
+          13.5,
+          -0.45,
+          -6.85
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 20",
+        "position": [
+          -13.3,
+          1.0,
+          -11.35
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 20 yellow band",
+        "position": [
+          -13.3,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 20 black band",
+        "position": [
+          -13.3,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 21",
+        "position": [
+          -8.4,
+          1.0,
+          -11.35
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 21 yellow band",
+        "position": [
+          -8.4,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 21 black band",
+        "position": [
+          -8.4,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 22",
+        "position": [
+          8.4,
+          1.0,
+          -11.35
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 22 yellow band",
+        "position": [
+          8.4,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 22 black band",
+        "position": [
+          8.4,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "pillar 23",
+        "position": [
+          13.5,
+          1.0,
+          -11.35
+        ],
+        "size": [
+          0.6,
+          3.8,
+          0.6
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "pillar 23 yellow band",
+        "position": [
+          13.5,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.64,
+          0.9,
+          0.64
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "pillar 23 black band",
+        "position": [
+          13.5,
+          -0.45,
+          -11.35
+        ],
+        "size": [
+          0.645,
+          0.22,
+          0.645
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "fluorescent tube 00",
+        "position": [
+          -7.6,
+          2.2,
+          -2.6
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 00 housing",
+        "position": [
+          -7.6,
+          2.27,
+          -2.6
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 01",
+        "position": [
+          -1.6,
+          2.2,
+          -2.6
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 01 housing",
+        "position": [
+          -1.6,
+          2.27,
+          -2.6
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 02",
+        "position": [
+          1.6,
+          2.2,
+          -2.6
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 02 housing",
+        "position": [
+          1.6,
+          2.27,
+          -2.6
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 03",
+        "position": [
+          7.6,
+          2.2,
+          -2.6
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 03 housing",
+        "position": [
+          7.6,
+          2.27,
+          -2.6
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 10",
+        "position": [
+          -7.6,
+          2.2,
+          -7.0
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 10 housing",
+        "position": [
+          -7.6,
+          2.27,
+          -7.0
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 11",
+        "position": [
+          -1.6,
+          2.2,
+          -7.0
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 11 housing",
+        "position": [
+          -1.6,
+          2.27,
+          -7.0
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 12",
+        "position": [
+          1.6,
+          2.2,
+          -7.0
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 12 housing",
+        "position": [
+          1.6,
+          2.27,
+          -7.0
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 13",
+        "position": [
+          7.6,
+          2.2,
+          -7.0
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 13 housing",
+        "position": [
+          7.6,
+          2.27,
+          -7.0
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 20",
+        "position": [
+          -7.6,
+          2.2,
+          -11.4
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 20 housing",
+        "position": [
+          -7.6,
+          2.27,
+          -11.4
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 21",
+        "position": [
+          -1.6,
+          2.2,
+          -11.4
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 21 housing",
+        "position": [
+          -1.6,
+          2.27,
+          -11.4
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 22",
+        "position": [
+          1.6,
+          2.2,
+          -11.4
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 22 housing",
+        "position": [
+          1.6,
+          2.27,
+          -11.4
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "fluorescent tube 23",
+        "position": [
+          7.6,
+          2.2,
+          -11.4
+        ],
+        "size": [
+          1.5,
+          0.07,
+          0.12
+        ],
+        "colour": "#dff4ff",
+        "glow": true
+      },
+      {
+        "name": "fluorescent tube 23 housing",
+        "position": [
+          7.6,
+          2.27,
+          -11.4
+        ],
+        "size": [
+          1.6,
+          0.07,
+          0.2
+        ],
+        "colour": "#8a8c90"
+      },
+      {
+        "name": "sodium lamp 00",
+        "position": [
+          -10.5,
+          2.3,
+          -4.3
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.3
+        ],
+        "colour": "#ff9a2a",
+        "glow": true
+      },
+      {
+        "name": "sodium lamp 01",
+        "position": [
+          13.2,
+          2.3,
+          -4.3
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.3
+        ],
+        "colour": "#ff9a2a",
+        "glow": true
+      },
+      {
+        "name": "sodium lamp 10",
+        "position": [
+          -10.5,
+          2.3,
+          -8.8
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.3
+        ],
+        "colour": "#ff9a2a",
+        "glow": true
+      },
+      {
+        "name": "sodium lamp 11",
+        "position": [
+          13.2,
+          2.3,
+          -8.8
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.3
+        ],
+        "colour": "#ff9a2a",
+        "glow": true
+      },
+      {
+        "name": "exit sign back",
+        "position": [
+          0.0,
+          2.2,
+          -13.95
+        ],
+        "size": [
+          1.0,
+          0.3,
+          0.06
+        ],
+        "colour": "#2bff6a",
+        "glow": true
+      },
+      {
+        "name": "exit sign right",
+        "position": [
+          13.98,
+          2.2,
+          -8.0
+        ],
+        "size": [
+          0.06,
+          0.3,
+          1.0
+        ],
+        "colour": "#2bff6a",
+        "glow": true
+      },
+      {
+        "name": "back wall",
+        "position": [
+          3.5,
+          1.0,
+          -14.15
+        ],
+        "size": [
+          15.0,
+          3.8,
+          0.3
+        ],
+        "colour": "#4a4a48"
+      },
+      {
+        "name": "ramp slab 0",
+        "position": [
+          -7.0,
+          -0.72,
+          -9.6
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp slab 1",
+        "position": [
+          -7.0,
+          -0.36,
+          -10.4
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp slab 2",
+        "position": [
+          -7.0,
+          0.0,
+          -11.2
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp slab 3",
+        "position": [
+          -7.0,
+          0.36,
+          -12.0
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp slab 4",
+        "position": [
+          -7.0,
+          0.72,
+          -12.8
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp slab 5",
+        "position": [
+          -7.0,
+          1.08,
+          -13.6
+        ],
+        "size": [
+          5.4,
+          0.36,
+          0.8
+        ],
+        "colour": "#444442"
+      },
+      {
+        "name": "ramp wall",
+        "position": [
+          -4.15,
+          0.5,
+          -11.8
+        ],
+        "size": [
+          0.25,
+          2.8,
+          4.8
+        ],
+        "colour": "#5a5a58"
+      },
+      {
+        "name": "height barrier",
+        "position": [
+          -7.0,
+          2.1,
+          -9.0
+        ],
+        "size": [
+          5.4,
+          0.18,
+          0.18
+        ],
+        "colour": "#e8b81a"
+      },
+      {
+        "name": "height barrier stripe 0",
+        "position": [
+          -8.8,
+          2.1,
+          -9.0
+        ],
+        "size": [
+          0.3,
+          0.19,
+          0.19
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "height barrier stripe 1",
+        "position": [
+          -7.6,
+          2.1,
+          -9.0
+        ],
+        "size": [
+          0.3,
+          0.19,
+          0.19
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "height barrier stripe 2",
+        "position": [
+          -6.4,
+          2.1,
+          -9.0
+        ],
+        "size": [
+          0.3,
+          0.19,
+          0.19
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "height barrier stripe 3",
+        "position": [
+          -5.2,
+          2.1,
+          -9.0
+        ],
+        "size": [
+          0.3,
+          0.19,
+          0.19
+        ],
+        "colour": "#161616"
+      },
+      {
+        "name": "height barrier sign",
+        "position": [
+          -7.0,
+          2.45,
+          -9.0
+        ],
+        "size": [
+          1.2,
+          0.35,
+          0.05
+        ],
+        "colour": "#f4f4f0"
+      },
+      {
+        "name": "car 0 body",
+        "position": [
+          11.7,
+          -0.45,
+          -2.4
+        ],
+        "size": [
+          4.2,
+          0.7,
+          1.8
+        ],
+        "colour": "#1c2a3a"
+      },
+      {
+        "name": "car 0 cabin",
+        "position": [
+          12.1,
+          0.15,
+          -2.4
+        ],
+        "size": [
+          2.2,
+          0.55,
+          1.6
+        ],
+        "colour": "#101418"
+      },
+      {
+        "name": "car 0 tail lights",
+        "position": [
+          9.59,
+          -0.3,
+          -2.4
+        ],
+        "size": [
+          0.02,
+          0.12,
+          1.5
+        ],
+        "colour": "#ff1a1a",
+        "glow": true
+      },
+      {
+        "name": "car 1 body",
+        "position": [
+          11.7,
+          -0.45,
+          -4.35
+        ],
+        "size": [
+          4.2,
+          0.7,
+          1.8
+        ],
+        "colour": "#5a1414"
+      },
+      {
+        "name": "car 1 cabin",
+        "position": [
+          12.1,
+          0.15,
+          -4.35
+        ],
+        "size": [
+          2.2,
+          0.55,
+          1.6
+        ],
+        "colour": "#101418"
+      },
+      {
+        "name": "car 1 tail lights",
+        "position": [
+          9.59,
+          -0.3,
+          -4.35
+        ],
+        "size": [
+          0.02,
+          0.12,
+          1.5
+        ],
+        "colour": "#ff1a1a",
+        "glow": true
+      },
+      {
+        "name": "car 2 body",
+        "position": [
+          11.7,
+          -0.45,
+          -8.25
+        ],
+        "size": [
+          4.2,
+          0.7,
+          1.8
+        ],
+        "colour": "#2a2a2a"
+      },
+      {
+        "name": "car 2 cabin",
+        "position": [
+          12.1,
+          0.15,
+          -8.25
+        ],
+        "size": [
+          2.2,
+          0.55,
+          1.6
+        ],
+        "colour": "#101418"
+      },
+      {
+        "name": "car 2 tail lights",
+        "position": [
+          9.59,
+          -0.3,
+          -8.25
+        ],
+        "size": [
+          0.02,
+          0.12,
+          1.5
+        ],
+        "colour": "#ff1a1a",
+        "glow": true
+      },
+      {
+        "name": "car 3 body",
+        "position": [
+          11.7,
+          -0.45,
+          -12.15
+        ],
+        "size": [
+          4.2,
+          0.7,
+          1.8
+        ],
+        "colour": "#c8c8c8"
+      },
+      {
+        "name": "car 3 cabin",
+        "position": [
+          12.1,
+          0.15,
+          -12.15
+        ],
+        "size": [
+          2.2,
+          0.55,
+          1.6
+        ],
+        "colour": "#101418"
+      },
+      {
+        "name": "car 3 tail lights",
+        "position": [
+          9.59,
+          -0.3,
+          -12.15
+        ],
+        "size": [
+          0.02,
+          0.12,
+          1.5
+        ],
+        "colour": "#ff1a1a",
+        "glow": true
+      },
+      {
+        "name": "van body",
+        "position": [
+          -11.6,
+          0.0,
+          -3.2
+        ],
+        "size": [
+          1.9,
+          1.8,
+          4.6
+        ],
+        "colour": "#d8d8d0"
+      },
+      {
+        "name": "van windscreen",
+        "position": [
+          -11.6,
+          0.55,
+          -0.89
+        ],
+        "size": [
+          1.7,
+          0.6,
+          0.02
+        ],
+        "colour": "#1a2430"
+      },
+      {
+        "name": "van headlights",
+        "position": [
+          -11.6,
+          -0.3,
+          -0.88
+        ],
+        "size": [
+          1.5,
+          0.1,
+          0.02
+        ],
+        "colour": "#fff4c8",
+        "glow": true
+      },
+      {
+        "name": "tower 0",
+        "position": [
+          -21.914,
+          -0.491,
+          3.774
+        ],
+        "size": [
+          2.645,
+          23.019,
+          2.645
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 0 windows 0",
+        "position": [
+          -20.582,
+          4.156,
+          3.774
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.116
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 1",
+        "position": [
+          -20.582,
+          4.663,
+          3.774
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.116
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 2",
+        "position": [
+          -20.582,
+          0.681,
+          3.774
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.116
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 1",
+        "position": [
+          -22.903,
+          -6.093,
+          0.495
+        ],
+        "size": [
+          3.349,
+          11.814,
+          3.349
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 1 windows 0",
+        "position": [
+          -21.218,
+          -2.092,
+          0.495
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.679
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 1",
+        "position": [
+          -21.218,
+          -1.423,
+          0.495
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.679
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 2",
+        "position": [
+          -21.218,
+          -3.2,
+          0.495
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.679
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 2",
+        "position": [
+          -24.194,
+          2.763,
+          -3.395
+        ],
+        "size": [
+          2.593,
+          29.525,
+          2.593
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 2 windows 0",
+        "position": [
+          -22.887,
+          13.199,
+          -3.395
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.075
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 2 windows 1",
+        "position": [
+          -22.887,
+          7.103,
+          -3.395
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.075
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 2 windows 2",
+        "position": [
+          -22.887,
+          2.921,
+          -3.395
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.075
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 3",
+        "position": [
+          -24.042,
+          -5.969,
+          -7.223
+        ],
+        "size": [
+          3.642,
+          12.061,
+          3.642
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 3 windows 0",
+        "position": [
+          -22.211,
+          -5.508,
+          -7.223
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.914
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 3 windows 1",
+        "position": [
+          -22.211,
+          -3.467,
+          -7.223
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.914
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 3 windows 2",
+        "position": [
+          -22.211,
+          -3.373,
+          -7.223
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.914
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 4",
+        "position": [
+          -20.854,
+          -2.724,
+          -10.621
+        ],
+        "size": [
+          3.128,
+          18.552,
+          3.128
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 4 windows 0",
+        "position": [
+          -19.279,
+          1.454,
+          -10.621
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.503
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 4 windows 1",
+        "position": [
+          -19.279,
+          -0.499,
+          -10.621
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.503
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 4 windows 2",
+        "position": [
+          -19.279,
+          3.275,
+          -10.621
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.503
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 5",
+        "position": [
+          -26.018,
+          -3.998,
+          -13.123
+        ],
+        "size": [
+          3.49,
+          16.005,
+          3.49
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 5 windows 0",
+        "position": [
+          -24.263,
+          -2.214,
+          -13.123
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.792
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 5 windows 1",
+        "position": [
+          -24.263,
+          -2.632,
+          -13.123
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.792
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 5 windows 2",
+        "position": [
+          -24.263,
+          -3.91,
+          -13.123
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.792
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 6",
+        "position": [
+          -20.485,
+          2.333,
+          -16.913
+        ],
+        "size": [
+          3.343,
+          28.665,
+          3.343
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 6 windows 0",
+        "position": [
+          -18.803,
+          13.86,
+          -16.913
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.675
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 6 windows 1",
+        "position": [
+          -18.803,
+          11.2,
+          -16.913
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.675
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 6 windows 2",
+        "position": [
+          -18.803,
+          11.531,
+          -16.913
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.675
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 7",
+        "position": [
+          -22.061,
+          -2.033,
+          -20.325
+        ],
+        "size": [
+          4.094,
+          19.933,
+          4.094
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 7 windows 0",
+        "position": [
+          -20.004,
+          -2.386,
+          -20.325
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.275
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 1",
+        "position": [
+          -20.004,
+          5.821,
+          -20.325
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.275
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 2",
+        "position": [
+          -20.004,
+          3.5,
+          -20.325
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.275
+        ],
+        "colour": "#ffe2a0",
+        "glow": true
+      },
+      {
+        "name": "tower 8",
+        "position": [
+          -19.546,
+          -0.529,
+          -24.252
+        ],
+        "size": [
+          4.486,
+          22.943,
+          4.486
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 8 windows 0",
+        "position": [
+          -17.293,
+          7.187,
+          -24.252
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.589
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 1",
+        "position": [
+          -17.293,
+          6.052,
+          -24.252
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.589
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 2",
+        "position": [
+          -17.293,
+          2.066,
+          -24.252
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.589
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 9",
+        "position": [
+          -22.199,
+          -2.063,
+          -27.516
+        ],
+        "size": [
+          2.936,
+          19.874,
+          2.936
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 9 windows 0",
+        "position": [
+          -20.721,
+          -0.372,
+          -27.516
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.349
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 9 windows 1",
+        "position": [
+          -20.721,
+          -0.744,
+          -27.516
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.349
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 9 windows 2",
+        "position": [
+          -20.721,
+          5.507,
+          -27.516
+        ],
+        "size": [
+          0.02,
+          0.35,
+          2.349
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 10",
+        "position": [
+          -19.725,
+          -1.506,
+          -30.674
+        ],
+        "size": [
+          4.267,
+          20.989,
+          4.267
+        ],
+        "colour": "#10141f"
+      },
+      {
+        "name": "tower 10 windows 0",
+        "position": [
+          -17.582,
+          5.527,
+          -30.674
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.413
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 10 windows 1",
+        "position": [
+          -17.582,
+          0.192,
+          -30.674
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.413
+        ],
+        "colour": "#ffd27a",
+        "glow": true
+      },
+      {
+        "name": "tower 10 windows 2",
+        "position": [
+          -17.582,
+          7.176,
+          -30.674
+        ],
+        "size": [
+          0.02,
+          0.35,
+          3.413
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "ring road light trail",
+        "position": [
+          -17.0,
+          -6.0,
+          -6.0
+        ],
+        "size": [
+          0.2,
+          0.15,
+          60.0
+        ],
+        "colour": "#ff3a1a",
+        "glow": true
+      },
+      {
+        "name": "ring road light trail 2",
+        "position": [
+          -17.6,
+          -6.0,
+          -6.0
+        ],
+        "size": [
+          0.2,
+          0.15,
+          60.0
+        ],
+        "colour": "#fff0c8",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -7.6,
+          2.1,
+          -2.6
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -1.6,
+          2.1,
+          -2.6
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          1.6,
+          2.1,
+          -2.6
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          7.6,
+          2.1,
+          -2.6
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -7.6,
+          2.1,
+          -7.0
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -1.6,
+          2.1,
+          -7.0
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          1.6,
+          2.1,
+          -7.0
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          7.6,
+          2.1,
+          -7.0
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -7.6,
+          2.1,
+          -11.4
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -1.6,
+          2.1,
+          -11.4
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          1.6,
+          2.1,
+          -11.4
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          7.6,
+          2.1,
+          -11.4
+        ],
+        "colour": "#cfe8ff",
+        "intensity": 1.0,
+        "range": 6
+      },
+      {
+        "position": [
+          -10.5,
+          2.2,
+          -4.3
+        ],
+        "colour": "#ff8a1a",
+        "intensity": 2.4,
+        "range": 8
+      },
+      {
+        "position": [
+          13.2,
+          2.2,
+          -4.3
+        ],
+        "colour": "#ff8a1a",
+        "intensity": 2.4,
+        "range": 8
+      },
+      {
+        "position": [
+          -10.5,
+          2.2,
+          -8.8
+        ],
+        "colour": "#ff8a1a",
+        "intensity": 2.4,
+        "range": 8
+      },
+      {
+        "position": [
+          13.2,
+          2.2,
+          -8.8
+        ],
+        "colour": "#ff8a1a",
+        "intensity": 2.4,
+        "range": 8
+      },
+      {
+        "position": [
+          0.0,
+          2.0,
+          -13.6
+        ],
+        "colour": "#2bff6a",
+        "intensity": 0.7,
+        "range": 3
+      },
+      {
+        "position": [
+          11.0,
+          -0.3,
+          -6.0
+        ],
+        "colour": "#ff1a1a",
+        "intensity": 0.7,
+        "range": 4
+      },
+      {
+        "position": [
+          0.0,
+          2.4,
+          1.8
+        ],
+        "colour": "#ffb46a",
+        "intensity": 1.0,
+        "range": 5
+      },
+      {
+        "position": [
+          -11.6,
+          -0.3,
+          0.5
+        ],
+        "colour": "#fff4c8",
+        "intensity": 0.6,
+        "range": 4
+      }
+    ],
+    "liveLights": {
+      "sky": "#c8d8ff",
+      "ground": "#2a2018",
+      "hemisphere": 1.4,
+      "key": {
+        "position": [
+          0.6,
+          2.5,
+          1.4
+        ],
+        "intensity": 2.4
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ff8a1a",
+      "#ffffff",
+      "#2bff6a",
+      "#ff2a2a"
+    ],
+    "beams": [
+      {
+        "position": [
+          -6,
+          2.3,
+          -0.9
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          6,
+          2.3,
+          -0.9
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -3,
+          2.3,
+          -4.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3,
+          2.3,
+          -4.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -6,
+          2.3,
+          -9.1
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          6,
+          2.3,
+          -9.1
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          2.3,
+          -9.1
+        ],
+        "colour": 3
+      },
+      {
+        "position": [
+          0,
+          2.3,
+          -4.6
+        ],
+        "colour": 1
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -2,
+          2.55,
+          -13.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          2,
+          2.55,
+          -13.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          6,
+          2.55,
+          -13.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          2.55,
+          -13.6
+        ],
+        "colour": 3
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -4.5,
+          2.3,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          0,
+          2.3,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          4.5,
+          2.3,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          -4.5,
+          2.3,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          0,
+          2.3,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          4.5,
+          2.3,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          -4.5,
+          2.3,
+          -9.1
+        ]
+      },
+      {
+        "position": [
+          0,
+          2.3,
+          -9.1
+        ]
+      },
+      {
+        "position": [
+          4.5,
+          2.3,
+          -9.1
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.4,
+          2.3,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          2.4,
+          2.3,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          3.5,
+          2.2,
+          -13.6
+        ]
+      },
+      {
+        "position": [
+          8,
+          2.2,
+          -13.6
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          2.38,
+          -4.35
+        ],
+        "length": 16,
+        "pixels": 64
+      },
+      {
+        "position": [
+          0,
+          2.38,
+          -8.85
+        ],
+        "length": 16,
+        "pixels": 64
+      },
+      {
+        "position": [
+          13.95,
+          0.0,
+          -6.0
+        ],
+        "length": 14,
+        "pixels": 48,
+        "rotationY": 90
+      }
+    ],
+    "haze": {
+      "colour": "#a8a4a0",
+      "height": 3.6
+    },
+    "shadowLight": [
+      0,
+      2.5,
+      -6.8
+    ],
+    "program": {
+      "washBelow": 25,
+      "fullFrom": 65,
+      "movingHeads": {
+        "patterns": [
+          "cross",
+          "sweep",
+          "fan",
+          "wave"
+        ],
+        "beatsPerCycle": 4
+      },
+      "lasers": {
+        "looks": [
+          "tunnel",
+          "fan",
+          "pattern"
+        ],
+        "dropLook": "tunnel",
+        "minEnergy": 40,
+        "holdBars": 8
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 16,
+        "flashesPerBeat": 4
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 8
+      },
+      "ledWalls": {
+        "chases": [
+          "pulse",
+          "sweep",
+          "checker"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "strobe-bar",
+        "from": [
+          -6,
+          2.3499999999999996,
+          -4.35
+        ],
+        "to": [
+          6,
+          2.3499999999999996,
+          -4.35
+        ],
+        "count": 4
+      },
+      {
+        "kind": "sharpy",
+        "from": [
+          -7.5,
+          2.3499999999999996,
+          -0.9
+        ],
+        "to": [
+          7.5,
+          2.3499999999999996,
+          -0.9
+        ],
+        "count": 6
+      },
+      {
+        "kind": "atomic-strobe",
+        "from": [
+          -6,
+          2.3499999999999996,
+          -9.1
+        ],
+        "to": [
+          6,
+          2.3499999999999996,
+          -9.1
+        ],
+        "count": 3
+      },
+      {
+        "kind": "led-strobe",
+        "from": [
+          -6,
+          2.3499999999999996,
+          -13.6
+        ],
+        "to": [
+          6,
+          2.3499999999999996,
+          -13.6
+        ],
+        "count": 4
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          -8.4,
+          1.5,
+          -2.1
+        ],
+        "colour": 0
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          8.4,
+          1.5,
+          -2.1
+        ],
+        "colour": 0
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          -7.0,
+          2.35,
+          -9.0
+        ],
+        "colour": 0
+      },
+      {
+        "kind": "acl-bar",
+        "from": [
+          -4.5,
+          2.4,
+          -6.85
+        ],
+        "to": [
+          4.5,
+          2.4,
+          -6.85
+        ],
+        "count": 3
+      },
+      {
+        "kind": "green-laser",
+        "position": [
+          -2,
+          2.6,
+          -13.6
+        ]
+      },
+      {
+        "kind": "green-laser",
+        "position": [
+          2,
+          2.6,
+          -13.6
+        ]
+      },
+      {
+        "kind": "mini-beam-head",
+        "from": [
+          -7.5,
+          2.3499999999999996,
+          -13.6
+        ],
+        "to": [
+          7.5,
+          2.3499999999999996,
+          -13.6
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -8.1,
+          -0.8,
+          -2.4
+        ],
+        "to": [
+          -8.1,
+          -0.8,
+          -11.35
+        ],
+        "count": 3,
+        "rotationY": 90
+      },
+      {
+        "kind": "blinder-4-lite",
+        "position": [
+          3.5,
+          2.2,
+          -13.6
+        ]
+      },
+      {
+        "kind": "laser-burst",
+        "position": [
+          0,
+          2.6,
+          -6.85
+        ],
+        "colour": 2
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.5,
+      "back": -12.4,
+      "halfWidth": 7.6,
+      "spacing": 0.54
+    },
+    "floor": -0.9,
+    "clothes": [
+      "#1a1a1a",
+      "#2a2a2a",
+      "#3a3a3a",
+      "#111111",
+      "#4a4a4a",
+      "#e8e8e0",
+      "#1f2a3a",
+      "#5a4a2a",
+      "#6a1a1a",
+      "#2a3a2a"
+    ],
+    "behaviour": {
+      "jump": 1.4,
+      "sway": 0.3,
+      "nod": 1.3,
+      "handsUp": 1,
+      "phones": 0.08,
+      "crowdSurfers": 1
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.5,
+      "decaySeconds": 2.9,
+      "preDelaySeconds": 0.025,
+      "damping": 0.35
+    },
+    "ambience": {
+      "level": 0.55,
+      "roomTone": 0.7,
+      "chatter": 0.5,
+      "glasses": 0.05,
+      "traffic": 0.55,
+      "wind": 0.2
+    },
+    "crowd": {
+      "level": 0.9
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Drum & Bass",
+      "Breakbeat",
+      "Techno"
+    ]
+  },
+  "reputation": {
+    "crowdEnergy": 3,
+    "drops": 2.5,
+    "combo": 1.5,
+    "noDeadAir": 1.5,
+    "genreFit": 1
+  }
+}

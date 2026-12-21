@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.asset-cache/
+dist-dev/
+build-report/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+.DS_Store
+.vite/
+.crowd-spike/

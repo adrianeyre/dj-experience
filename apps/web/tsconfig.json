@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "paths": {
+      "#fixtures": ["../../fixtures/src/index.ts"]
+    }
+  },
+  "include": ["src", "test", "scripts", "e2e", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
+}

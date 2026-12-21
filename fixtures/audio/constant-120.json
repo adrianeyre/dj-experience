@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "name": "constant-120",
+  "description": "Kick on every beat at a constant 120 BPM; the first downbeat is at 0.25 s.",
+  "file": "constant-120.wav.gz",
+  "sampleRate": 22050,
+  "channels": 1,
+  "durationSeconds": 16.5,
+  "bpm": 120,
+  "tempo": {
+    "kind": "constant",
+    "bpm": 120
+  },
+  "firstDownbeatSeconds": 0.25,
+  "beatsPerBar": 4,
+  "swing": null,
+  "beatTimes": [
+    0.25,
+    0.75,
+    1.25,
+    1.75,
+    2.25,
+    2.75,
+    3.25,
+    3.75,
+    4.25,
+    4.75,
+    5.25,
+    5.75,
+    6.25,
+    6.75,
+    7.25,
+    7.75,
+    8.25,
+    8.75,
+    9.25,
+    9.75,
+    10.25,
+    10.75,
+    11.25,
+    11.75,
+    12.25,
+    12.75,
+    13.25,
+    13.75,
+    14.25,
+    14.75,
+    15.25,
+    15.75
+  ],
+  "downbeatTimes": [
+    0.25,
+    2.25,
+    4.25,
+    6.25,
+    8.25,
+    10.25,
+    12.25,
+    14.25
+  ],
+  "offbeatTimes": [],
+  "sections": [
+    {
+      "kind": "main",
+      "fromBeat": 0,
+      "toBeat": 32,
+      "startTime": 0.25
+    }
+  ],
+  "drops": []
+}

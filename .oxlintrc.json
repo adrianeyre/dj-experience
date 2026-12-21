@@ -1,0 +1,148 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "react",
+    "react-perf"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/build-report/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "apps/web/src/info/stageshow/kit/**"
+  ],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-key": "error",
+    "react/rules-of-hooks": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": [
+          "**/*.css"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "packages/audio-engine/**",
+        "packages/game/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "message": "audio-engine and game must not depend on React (ADR-0004)."
+              },
+              {
+                "name": "react-dom",
+                "message": "audio-engine and game must not depend on React (ADR-0004)."
+              },
+              {
+                "name": "three",
+                "message": "audio-engine and game must not depend on the render loop (ADR-0004)."
+              },
+              {
+                "name": "@dj-experience/web",
+                "message": "Dependencies go web -> game -> audio-engine, never back (ADR-0004)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "react/*",
+                  "react-dom/*",
+                  "three/*",
+                  "@react-three/*",
+                  "@dj-experience/web/*"
+                ],
+                "message": "audio-engine and game must not depend on React, React Three Fiber, Three.js or apps/web (ADR-0004)."
+              },
+              {
+                "group": [
+                  "**/apps/web",
+                  "**/apps/web/**"
+                ],
+                "message": "Dependencies go web -> game -> audio-engine, never back (ADR-0004)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/audio-engine/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "message": "audio-engine and game must not depend on React (ADR-0004)."
+              },
+              {
+                "name": "react-dom",
+                "message": "audio-engine and game must not depend on React (ADR-0004)."
+              },
+              {
+                "name": "three",
+                "message": "audio-engine and game must not depend on the render loop (ADR-0004)."
+              },
+              {
+                "name": "@dj-experience/web",
+                "message": "Dependencies go web -> game -> audio-engine, never back (ADR-0004)."
+              },
+              {
+                "name": "@dj-experience/game",
+                "message": "audio-engine depends on nothing else in the workspace (ADR-0004)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "react/*",
+                  "react-dom/*",
+                  "three/*",
+                  "@react-three/*",
+                  "@dj-experience/web/*",
+                  "@dj-experience/game/*"
+                ],
+                "message": "audio-engine must not depend on React, React Three Fiber, Three.js, game or apps/web (ADR-0004)."
+              },
+              {
+                "group": [
+                  "**/apps/web",
+                  "**/apps/web/**",
+                  "**/packages/game",
+                  "**/packages/game/**"
+                ],
+                "message": "audio-engine depends on nothing else in the workspace (ADR-0004)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

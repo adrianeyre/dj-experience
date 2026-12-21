@@ -1,0 +1,851 @@
+{
+  "id": "silent-disco",
+  "name": "the Silent Disco",
+  "environment": {
+    "background": "#050508",
+    "fog": {
+      "colour": "#07070c",
+      "near": 5,
+      "far": 21
+    },
+    "ambient": {
+      "colour": "#6a6a8a",
+      "intensity": 0.2
+    },
+    "occlusion": 0.5,
+    "parts": [
+      {
+        "name": "Booth platform",
+        "position": [
+          0,
+          -0.45,
+          1.415
+        ],
+        "size": [
+          16,
+          0.9,
+          4.35
+        ],
+        "colour": "#1a1a20"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#121216"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "marble floor",
+        "position": [
+          0,
+          -0.95,
+          -6.5
+        ],
+        "size": [
+          16,
+          0.1,
+          11.5
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "back wall",
+        "position": [
+          0,
+          3.0,
+          -12.4
+        ],
+        "size": [
+          16.6,
+          8,
+          0.3
+        ],
+        "colour": "#24242c"
+      },
+      {
+        "name": "left wall",
+        "position": [
+          -8.15,
+          3.0,
+          -4.2
+        ],
+        "size": [
+          0.3,
+          8,
+          16.6
+        ],
+        "colour": "#22222a"
+      },
+      {
+        "name": "right wall",
+        "position": [
+          8.15,
+          3.0,
+          -4.2
+        ],
+        "size": [
+          0.3,
+          8,
+          16.6
+        ],
+        "colour": "#22222a"
+      },
+      {
+        "name": "wall behind the Booth",
+        "position": [
+          0,
+          3.0,
+          3.7
+        ],
+        "size": [
+          16.6,
+          8,
+          0.3
+        ],
+        "colour": "#1d1d24"
+      },
+      {
+        "name": "ceiling dome",
+        "position": [
+          0,
+          6.8,
+          -5
+        ],
+        "size": [
+          15,
+          1.6,
+          14
+        ],
+        "colour": "#1a1a22",
+        "shape": "sphere"
+      },
+      {
+        "name": "headphone charging rack",
+        "position": [
+          6.9,
+          0.0,
+          -1.5
+        ],
+        "size": [
+          0.8,
+          1.8,
+          2.4
+        ],
+        "colour": "#2e2e36"
+      },
+      {
+        "name": "column -6.5 -3",
+        "position": [
+          -6.5,
+          2.6,
+          -3
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "column -6.5 -7",
+        "position": [
+          -6.5,
+          2.6,
+          -7
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "column -6.5 -11",
+        "position": [
+          -6.5,
+          2.6,
+          -11
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "column 6.5 -3",
+        "position": [
+          6.5,
+          2.6,
+          -3
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "column 6.5 -7",
+        "position": [
+          6.5,
+          2.6,
+          -7
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "column 6.5 -11",
+        "position": [
+          6.5,
+          2.6,
+          -11
+        ],
+        "size": [
+          0.7,
+          7.2,
+          0.7
+        ],
+        "colour": "#3a3a44",
+        "shape": "cylinder"
+      },
+      {
+        "name": "charging light 0",
+        "position": [
+          6.48,
+          -0.6,
+          -2.4
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#3d7bff",
+        "glow": true
+      },
+      {
+        "name": "charging light 1",
+        "position": [
+          6.48,
+          -0.2,
+          -2.4
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "charging light 2",
+        "position": [
+          6.48,
+          0.2,
+          -2.4
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#ff4060",
+        "glow": true
+      },
+      {
+        "name": "charging light 3",
+        "position": [
+          6.48,
+          0.6,
+          -2.4
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#3d7bff",
+        "glow": true
+      },
+      {
+        "name": "charging light 4",
+        "position": [
+          6.48,
+          -0.6,
+          -1.6
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "charging light 5",
+        "position": [
+          6.48,
+          -0.2,
+          -1.6
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#ff4060",
+        "glow": true
+      },
+      {
+        "name": "charging light 6",
+        "position": [
+          6.48,
+          0.2,
+          -1.6
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#3d7bff",
+        "glow": true
+      },
+      {
+        "name": "charging light 7",
+        "position": [
+          6.48,
+          0.6,
+          -1.6
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "charging light 8",
+        "position": [
+          6.48,
+          -0.6,
+          -0.8
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#ff4060",
+        "glow": true
+      },
+      {
+        "name": "charging light 9",
+        "position": [
+          6.48,
+          -0.2,
+          -0.8
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#3d7bff",
+        "glow": true
+      },
+      {
+        "name": "charging light 10",
+        "position": [
+          6.48,
+          0.2,
+          -0.8
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "charging light 11",
+        "position": [
+          6.48,
+          0.6,
+          -0.8
+        ],
+        "size": [
+          0.02,
+          0.06,
+          0.15
+        ],
+        "colour": "#ff4060",
+        "glow": true
+      },
+      {
+        "name": "channel sign 0",
+        "position": [
+          -3.5,
+          4.6,
+          -12.22
+        ],
+        "size": [
+          2.4,
+          0.5,
+          0.04
+        ],
+        "colour": "#3d7bff",
+        "glow": true
+      },
+      {
+        "name": "channel sign 1",
+        "position": [
+          0.0,
+          4.6,
+          -12.22
+        ],
+        "size": [
+          2.4,
+          0.5,
+          0.04
+        ],
+        "colour": "#35e08a",
+        "glow": true
+      },
+      {
+        "name": "channel sign 2",
+        "position": [
+          3.5,
+          4.6,
+          -12.22
+        ],
+        "size": [
+          2.4,
+          0.5,
+          0.04
+        ],
+        "colour": "#ff4060",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -3.5,
+          4.4,
+          -11.5
+        ],
+        "colour": "#3d7bff",
+        "intensity": 1.2,
+        "range": 7
+      },
+      {
+        "position": [
+          0,
+          4.4,
+          -11.5
+        ],
+        "colour": "#35e08a",
+        "intensity": 1.2,
+        "range": 7
+      },
+      {
+        "position": [
+          3.5,
+          4.4,
+          -11.5
+        ],
+        "colour": "#ff4060",
+        "intensity": 1.2,
+        "range": 7
+      },
+      {
+        "position": [
+          0,
+          5,
+          -5
+        ],
+        "colour": "#8a8ab0",
+        "intensity": 0.6,
+        "range": 9
+      },
+      {
+        "position": [
+          6.5,
+          0.2,
+          -1.5
+        ],
+        "colour": "#8a8ab0",
+        "intensity": 0.6,
+        "range": 3
+      }
+    ],
+    "liveLights": {
+      "sky": "#b0b0d0",
+      "ground": "#101018",
+      "hemisphere": 1.3,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.2
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#3d7bff",
+      "#35e08a",
+      "#ff4060"
+    ],
+    "beams": [
+      {
+        "position": [
+          -4,
+          4.5,
+          -4
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          4,
+          4.5,
+          -4
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -4,
+          4.5,
+          -9
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          4,
+          4.5,
+          -9
+        ],
+        "colour": 0
+      }
+    ],
+    "lasers": [],
+    "strobes": [],
+    "blinders": [],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          4.2,
+          -12.2
+        ],
+        "length": 15,
+        "pixels": 48
+      }
+    ],
+    "haze": {
+      "colour": "#6a6a8a",
+      "height": 3
+    },
+    "shadowLight": [
+      0,
+      5,
+      -6
+    ],
+    "program": {
+      "washBelow": 50,
+      "fullFrom": 90,
+      "movingHeads": {
+        "patterns": [
+          "wave",
+          "circle"
+        ],
+        "beatsPerCycle": 16
+      },
+      "lasers": {
+        "looks": [
+          "fan"
+        ],
+        "dropLook": "fan",
+        "minEnergy": 100,
+        "holdBars": 1
+      },
+      "strobes": {
+        "onDrop": false,
+        "beats": 1,
+        "flashesPerBeat": 1
+      },
+      "blinders": {
+        "onDrop": false,
+        "beats": 1
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "mirror-ball",
+        "position": [
+          0,
+          6.0,
+          -6.5
+        ]
+      },
+      {
+        "kind": "pin-spot",
+        "position": [
+          -2.5,
+          5.8,
+          -4
+        ]
+      },
+      {
+        "kind": "pin-spot",
+        "position": [
+          2.5,
+          5.8,
+          -9
+        ]
+      },
+      {
+        "kind": "led-ring",
+        "position": [
+          0,
+          5.6,
+          -6.5
+        ]
+      },
+      {
+        "kind": "uv-cannon",
+        "from": [
+          -7.8,
+          4.5,
+          -2
+        ],
+        "to": [
+          -7.8,
+          4.5,
+          -10
+        ],
+        "count": 2
+      },
+      {
+        "kind": "uv-cannon",
+        "from": [
+          7.8,
+          4.5,
+          -2
+        ],
+        "to": [
+          7.8,
+          4.5,
+          -10
+        ],
+        "count": 2
+      },
+      {
+        "kind": "kinetic-ball",
+        "from": [
+          -5,
+          5.6,
+          -4
+        ],
+        "to": [
+          5,
+          5.6,
+          -4
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "kinetic-ball",
+        "from": [
+          -5,
+          5.6,
+          -9
+        ],
+        "to": [
+          5,
+          5.6,
+          -9
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "hex-panel",
+        "from": [
+          -6,
+          3.0,
+          -12.1
+        ],
+        "to": [
+          6,
+          3.0,
+          -12.1
+        ],
+        "count": 4
+      },
+      {
+        "kind": "pixel-tube",
+        "from": [
+          -7.5,
+          4.6,
+          -12.1
+        ],
+        "to": [
+          7.5,
+          4.6,
+          -12.1
+        ],
+        "count": 8
+      },
+      {
+        "kind": "moonflower",
+        "position": [
+          0,
+          5.0,
+          -3
+        ]
+      },
+      {
+        "kind": "rgb-laser",
+        "position": [
+          -3,
+          5.6,
+          -10.3
+        ],
+        "colour": 1
+      },
+      {
+        "kind": "fan-laser",
+        "position": [
+          3,
+          5.6,
+          -10.3
+        ],
+        "colour": 2
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.5,
+      "back": -10.6,
+      "halfWidth": 5.6,
+      "spacing": 0.6
+    },
+    "floor": -0.9,
+    "clothes": [
+      "#2b2f3a",
+      "#3a2440",
+      "#1f3b3a",
+      "#4a3324",
+      "#262626",
+      "#5b5f6e",
+      "#7a2e3b",
+      "#2e4a7a",
+      "#6b5b2e",
+      "#d8d4cc"
+    ],
+    "behaviour": {
+      "jump": 0.9,
+      "sway": 0.5,
+      "handsUp": 0.8,
+      "singAlong": 1,
+      "headphones": {
+        "colours": [
+          "#3d7bff",
+          "#35e08a",
+          "#ff4060"
+        ]
+      }
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.03,
+      "decaySeconds": 0.4,
+      "preDelaySeconds": 0.0,
+      "damping": 0.7
+    },
+    "ambience": {
+      "level": 0.4,
+      "roomTone": 0.2,
+      "chatter": 0.4,
+      "glasses": 0.05
+    },
+    "crowd": {
+      "level": 0.9
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Disco",
+      "House",
+      "UK Garage"
+    ]
+  },
+  "reputation": {
+    "crowdEnergy": 2,
+    "combo": 2,
+    "genreFit": 1,
+    "cleanTransitions": 1
+  }
+}

@@ -1,0 +1,88 @@
+name: Deploy
+
+# Every merge to main builds the site and deploys it to GitHub Pages at
+# https://dj-experience.adrianeyre.co.uk (ADR-0002, ADR-0006). The smoke test
+# runs in parallel shards, one set per browser, so it takes minutes (ADR-0055).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://dj-experience.adrianeyre.co.uk
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Build (includes the info page bundle assertion)
+        run: pnpm build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/web/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  smoke:
+    name: Smoke test the live site (${{ matrix.browser }} ${{ matrix.shard }})
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        # The shard total is read from the size of this list.
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - uses: ./.github/actions/playwright
+        with:
+          browser: ${{ matrix.browser }}
+
+      - name: Wait for the live site
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --output /dev/null "$SITE_URL/app/"; then exit 0; fi
+            echo "Attempt $attempt: not live yet"; sleep 10
+          done
+          exit 1
+
+      - name: Playwright against the live site
+        working-directory: apps/web
+        env:
+          BASE_URL: ${{ env.SITE_URL }}
+          BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}
+          JOBS: ${{ strategy.job-total }}
+        run: pnpm exec playwright test --project="$BROWSER" --shard="$SHARD/$((JOBS / 3))"

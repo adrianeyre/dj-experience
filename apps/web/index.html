@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Zoom is never disabled (WCAG 1.4.4); viewport-fit lets the sticky footer sit in the safe area. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- site-head -->
+    <link rel="stylesheet" href="/src/info/info.css" />
+    <!-- Without scripts there are no demos: their slots fold away rather than stand empty. -->
+    <noscript><style>.demo-slot { display: none; }</style></noscript>
+  </head>
+  <body class="info-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-brand" href="/" aria-label="DJ Experience, home">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span aria-hidden="true">DJ Experience</span>
+        </a>
+        <nav class="topbar-nav" aria-label="On this page">
+          <ul>
+            <li><a href="#about">The game</a></li>
+            <li><a href="#start">How to start</a></li>
+            <li><a href="#music">Your music</a></li>
+          </ul>
+        </nav>
+        <a class="button button-small" href="/app/">Play now</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">DJ Experience</h1>
+          <p class="hero-tagline">A free 3D DJ game: play a live set in a club, on gear that behaves like the real thing.</p>
+          <p class="lede">
+            A first-person 3D DJ game in the browser. Mix your own music on realistic gear in front of a
+            crowd that reacts to how well you play: they cheer a clean mix and boo a Trainwreck.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/app/">Launch the app</a>
+            <a class="button button-ghost" href="#start">How it works</a>
+          </div>
+          <ul class="hero-facts" aria-label="At a glance">
+            <li>Free</li>
+            <li>No account</li>
+            <li>Nothing to install</li>
+            <li>Best with a mouse and keyboard</li>
+          </ul>
+        </div>
+        <figure class="hero-demo">
+          <!-- An illustration that plays once: inert, so none of its drawn controls take focus. -->
+          <div class="demo-slot demo-slot-hero" data-demo="hero" inert aria-hidden="true"></div>
+          <figcaption>
+            <span>Beat match a second Track to the first, bring it in on the crossfader, and Crowd Energy climbs.</span>
+            <button class="replay" type="button" data-replay="hero" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+              Replay
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="band" aria-labelledby="about">
+        <div class="section-head">
+          <h2 id="about">The game</h2>
+          <p>
+            You stand in the Booth behind two Decks, CDJ-style or vinyl, and a Mixer. Beat match, EQ, filter, loop,
+            cue in your headphones, scratch and add effects. Crowd Energy rises and falls with how well you play,
+            and the lights and the crowd follow it.
+          </p>
+        </div>
+
+        <ul class="bento">
+          <li class="tile tile-lead">
+            <p class="tile-copy"><strong>Your own music.</strong> Load MP3, AAC, WAV or FLAC files. BPM, Beat Grid and Drops are worked out in your browser.</p>
+            <div class="demo-slot demo-slot-library" data-demo="library" inert aria-hidden="true"></div>
+          </li>
+          <li class="tile tile-photo">
+            <img
+              src="/images/booth-960.webp"
+              srcset="/images/booth-960.webp 960w, /images/booth-1600.webp 1600w"
+              sizes="(min-width: 64em) 24rem, (min-width: 40em) 50vw, 100vw"
+              width="960"
+              height="406"
+              loading="lazy"
+              decoding="async"
+              alt="The Booth in 3D: two Decks with waveforms on their screens either side of a Mixer, in front of a packed dance floor."
+            />
+            <p class="tile-copy"><strong>Gear that feels real.</strong> Jog wheels, platters, tonearms, faders and knobs you can grab, with key lock, slip, reverse and a Sampler.</p>
+          </li>
+          <li class="tile">
+            <p class="tile-copy"><strong>Play your way.</strong> Mouse, keyboard shortcuts, a MIDI controller, touch on a tablet, or a VR headset.</p>
+            <div class="demo-slot demo-slot-small" data-demo="keys" inert aria-hidden="true"></div>
+          </li>
+          <li class="tile tile-stat">
+            <p class="tile-copy"><strong>Lights and Venues.</strong> Lights, lasers and strobes on the beat, from a house party to a warehouse, a rooftop and a festival.</p>
+            <p class="stat"><span class="stat-number">11</span> <span class="stat-unit">Venues</span></p>
+          </li>
+          <li class="tile">
+            <p class="tile-copy"><strong>Record your Set.</strong> Record a whole Set, cut highlight clips and frame the perfect shot in Photo Mode.</p>
+            <div class="demo-slot demo-slot-small" data-demo="record" inert aria-hidden="true"></div>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Four ways to play</h3>
+        <ul class="modes">
+          <li><strong>Career</strong> Play up the Venue ladder to earn XP, Reputation and new gear.</li>
+          <li><strong>Challenges</strong> And a <strong class="inline">Daily Challenge</strong> that is the same for everyone each day.</li>
+          <li><strong>Free Play</strong> Everything unlocked, no Score.</li>
+          <li><strong>Tutorial</strong> Learn to beat match step by step.</li>
+        </ul>
+      </section>
+
+      <section class="band" aria-labelledby="start">
+        <div class="section-head">
+          <h2 id="start">How to start</h2>
+          <p>From this page to your first mix in about a minute.</p>
+        </div>
+        <ol class="steps">
+          <li>Choose <strong>Launch the app</strong> at the top of this page.</li>
+          <li>Press <strong>Start the night</strong>. Browsers only let a page play sound after you interact with it.</li>
+          <li>Pick a Mode, a Venue and the gear for your Booth.</li>
+          <li>Load a Track onto each Deck: one of your own audio files, or one of the Bundled Tracks.</li>
+          <li>Press play, mix from one Track into the next and keep the crowd dancing.</li>
+        </ol>
+        <p class="aside-note">New to DJing? Start the Tutorial when the app offers it.</p>
+      </section>
+
+      <div class="split">
+        <section class="band panel" aria-labelledby="devices">
+          <h2 id="devices">Computers, tablets, phones and headsets</h2>
+          <p>
+            DJ Experience is made for a computer with a mouse and keyboard. On a tablet held sideways you can play by
+            touch: drag off the gear to look around, pinch to zoom in on it, and use the controls with your fingers, two
+            at a time if you like. On a phone the controls are too small to play comfortably.
+          </p>
+          <p>
+            In a VR headset's browser, <strong>Enter VR (preview)</strong> puts you in the Booth. Point a controller at a
+            button, fader, knob or jog and pull the trigger to use it. The meters, menus and Track picker stay on the flat
+            screen.
+          </p>
+        </section>
+
+        <section class="band panel" aria-labelledby="music">
+          <h2 id="music">Your music</h2>
+          <p>
+            Play audio files you own, such as MP3, AAC, WAV or FLAC. <strong>Streaming services such as Spotify, Apple
+            Music, YouTube Music and Tidal can't be used.</strong> They protect their music with DRM (digital rights
+            management), which stops any other app from playing it through the Decks.
+          </p>
+          <p>
+            <strong>Your audio files never leave your device.</strong> Everything, including BPM and Beat Grid analysis,
+            runs in your browser. Nothing is uploaded and there is no server, account or tracking. The Library and your
+            progress are kept in this browser, so clearing its site data resets them.
+          </p>
+        </section>
+      </div>
+
+      <section aria-labelledby="photosensitivity" class="band warning">
+        <svg class="warning-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+        <div>
+          <h2 id="photosensitivity">Photosensitivity warning</h2>
+          <p>
+            This game has flashing lights and strobes, which can trigger seizures in people with photosensitive
+            epilepsy. Reduced-flash mode is on until you acknowledge the warning in the app: it keeps the lights but caps
+            every light at 3 flashes per second. You can change it at any time in Settings, where you can also turn
+            strobes off.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="credits">
+        <h2 id="credits">Bundled Tracks</h2>
+        <p>
+          The game comes with original Tracks made for DJ Experience, so you can play straight away. They are free to
+          share under the <a href="/tracks/LICENSE.txt">MIT Licence</a>.
+        </p>
+        <details class="credits">
+          <summary>Credits for each Track</summary>
+          <!-- bundled-track-credits -->
+        </details>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Ready for your first set?</h2>
+        <p>The crowd is waiting. It's free, and it runs right here in your browser.</p>
+        <a class="button" href="/app/">Play DJ Experience</a>
+      </section>
+    </main>
+
+    <!-- site-footer -->
+    <script type="module" src="/src/info/main.ts"></script>
+  </body>
+</html>

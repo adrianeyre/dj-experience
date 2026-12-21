@@ -1,0 +1,30 @@
+name: Install a Playwright browser
+description: Installs one Playwright browser, restoring its download from the cache. The system packages it needs are installed every time.
+inputs:
+  browser:
+    description: chromium, firefox or webkit
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Read the Playwright version
+      id: version
+      shell: bash
+      run: echo "version=$(pnpm --filter @dj-experience/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+    - name: Restore the ${{ inputs.browser }} download
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.version.outputs.version }}-${{ inputs.browser }}
+
+    - name: Install ${{ inputs.browser }} and its system packages
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: pnpm --filter @dj-experience/web exec playwright install --with-deps ${{ inputs.browser }}
+
+    - name: Install ${{ inputs.browser }}'s system packages
+      if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: pnpm --filter @dj-experience/web exec playwright install-deps ${{ inputs.browser }}

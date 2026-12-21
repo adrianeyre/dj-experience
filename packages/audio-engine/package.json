@@ -1,0 +1,21 @@
+{
+  "name": "@dj-experience/audio-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Plain TypeScript audio engine and AudioWorklets for DJ Experience. No React (ADR-0004).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worklet": "./src/playhead/worklet.ts",
+    "./analysis-worker": "./src/analysis/worker.ts",
+    "./moments": "./src/analysis/moments.ts",
+    "./testing": "./src/testing/fake-backend.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "signalsmith-stretch": "1.3.2"
+  }
+}

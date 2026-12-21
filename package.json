@@ -1,0 +1,36 @@
+{
+  "name": "dj-experience",
+  "description": "A first-person 3D DJ game in the browser: mix your own music on realistic gear in front of a crowd that reacts to how well you play.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:adrianeyre/dj-experience",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26.15.1",
+    "pnpm": ">=12.29.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @dj-experience/web dev",
+    "build": "pnpm --recursive build",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc --project tsconfig.json && pnpm --recursive typecheck",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @dj-experience/web test:e2e",
+    "lighthouse": "pnpm --filter @dj-experience/web lighthouse",
+    "check:licences": "node scripts/check-licences.ts",
+    "fixtures:generate": "node fixtures/src/cli.ts",
+    "fixtures:check": "node fixtures/src/cli.ts --check",
+    "tracks:render": "node tracks/src/cli.ts",
+    "tracks:check": "node tracks/src/cli.ts --check",
+    "tracks:moments": "node tracks/src/cli.ts --moments",
+    "spike:scratch": "node packages/audio-engine/scripts/scratch-spike.ts",
+    "spike:beat-grid": "node packages/audio-engine/scripts/beat-grid-spike.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

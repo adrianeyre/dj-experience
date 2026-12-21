@@ -1,0 +1,1675 @@
+{
+  "id": "new-years-eve",
+  "name": "the New Year's Eve party",
+  "environment": {
+    "background": "#07060f",
+    "fog": {
+      "colour": "#0c0a18",
+      "near": 5,
+      "far": 19
+    },
+    "ambient": {
+      "colour": "#8f88b8",
+      "intensity": 0.3
+    },
+    "occlusion": 0.55,
+    "parts": [
+      {
+        "name": "dance floor",
+        "position": [
+          0,
+          -0.95,
+          -6.125
+        ],
+        "size": [
+          15,
+          0.1,
+          10.75
+        ],
+        "colour": "#26232e"
+      },
+      {
+        "name": "Booth stage",
+        "position": [
+          0,
+          -0.45,
+          1.425
+        ],
+        "size": [
+          15,
+          0.9,
+          4.35
+        ],
+        "colour": "#1b1922"
+      },
+      {
+        "name": "stage edge strip",
+        "position": [
+          0,
+          -0.01,
+          -0.76
+        ],
+        "size": [
+          15,
+          0.03,
+          0.03
+        ],
+        "colour": "#ffd23f",
+        "glow": true
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#17161d"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#f2f2ff",
+        "glow": true
+      },
+      {
+        "name": "back wall",
+        "position": [
+          0,
+          1.85,
+          -11.65
+        ],
+        "size": [
+          15.6,
+          5.5,
+          0.3
+        ],
+        "colour": "#2a2633"
+      },
+      {
+        "name": "wall behind the Booth",
+        "position": [
+          0,
+          1.85,
+          3.75
+        ],
+        "size": [
+          15.6,
+          5.5,
+          0.3
+        ],
+        "colour": "#211e29"
+      },
+      {
+        "name": "left wall",
+        "position": [
+          -7.65,
+          1.85,
+          -3.95
+        ],
+        "size": [
+          0.3,
+          5.5,
+          15.1
+        ],
+        "colour": "#2a2633"
+      },
+      {
+        "name": "right wall",
+        "position": [
+          7.65,
+          1.85,
+          -3.95
+        ],
+        "size": [
+          0.3,
+          5.5,
+          15.1
+        ],
+        "colour": "#2a2633"
+      },
+      {
+        "name": "ceiling",
+        "position": [
+          0,
+          4.7,
+          -3.95
+        ],
+        "size": [
+          15,
+          0.2,
+          15.1
+        ],
+        "colour": "#0c0b10"
+      },
+      {
+        "name": "acoustic panel 1",
+        "position": [
+          -5,
+          1.6,
+          -11.44
+        ],
+        "size": [
+          1.8,
+          2.2,
+          0.12
+        ],
+        "colour": "#3a3442"
+      },
+      {
+        "name": "acoustic panel 5",
+        "position": [
+          5,
+          1.6,
+          -11.44
+        ],
+        "size": [
+          1.8,
+          2.2,
+          0.12
+        ],
+        "colour": "#3a3442"
+      },
+      {
+        "name": "back wall neon",
+        "position": [
+          0,
+          3.7,
+          -11.47
+        ],
+        "size": [
+          12,
+          0.06,
+          0.04
+        ],
+        "colour": "#ffd23f",
+        "glow": true
+      },
+      {
+        "name": "bar counter",
+        "position": [
+          6.55,
+          -0.35,
+          -6
+        ],
+        "size": [
+          1,
+          1.1,
+          5.2
+        ],
+        "colour": "#3b2a22"
+      },
+      {
+        "name": "bar top",
+        "position": [
+          6.5,
+          0.23,
+          -6
+        ],
+        "size": [
+          1.2,
+          0.06,
+          5.4
+        ],
+        "colour": "#6b4a36"
+      },
+      {
+        "name": "bar shelves",
+        "position": [
+          7.3,
+          0.7,
+          -6
+        ],
+        "size": [
+          0.3,
+          1.8,
+          5
+        ],
+        "colour": "#2b211c"
+      },
+      {
+        "name": "bar fridge glow",
+        "position": [
+          7.12,
+          -0.4,
+          -6
+        ],
+        "size": [
+          0.04,
+          0.6,
+          4.6
+        ],
+        "colour": "#ffcf7a",
+        "glow": true
+      },
+      {
+        "name": "bar front strip",
+        "position": [
+          6.03,
+          -0.82,
+          -6
+        ],
+        "size": [
+          0.02,
+          0.04,
+          5.1
+        ],
+        "colour": "#ffb347",
+        "glow": true
+      },
+      {
+        "name": "pillar -4.6 -4.2",
+        "position": [
+          -4.6,
+          1.85,
+          -4.2
+        ],
+        "size": [
+          0.5,
+          5.5,
+          0.5
+        ],
+        "colour": "#34303d"
+      },
+      {
+        "name": "pillar -4.6 -8.6",
+        "position": [
+          -4.6,
+          1.85,
+          -8.6
+        ],
+        "size": [
+          0.5,
+          5.5,
+          0.5
+        ],
+        "colour": "#34303d"
+      },
+      {
+        "name": "pillar +4.6 -4.2",
+        "position": [
+          4.6,
+          1.85,
+          -4.2
+        ],
+        "size": [
+          0.5,
+          5.5,
+          0.5
+        ],
+        "colour": "#34303d"
+      },
+      {
+        "name": "pillar +4.6 -8.6",
+        "position": [
+          4.6,
+          1.85,
+          -8.6
+        ],
+        "size": [
+          0.5,
+          5.5,
+          0.5
+        ],
+        "colour": "#34303d"
+      },
+      {
+        "name": "left speaker stack",
+        "position": [
+          -3.3,
+          0.9,
+          -0.35
+        ],
+        "size": [
+          1,
+          1.8,
+          0.8
+        ],
+        "colour": "#121117"
+      },
+      {
+        "name": "left sub",
+        "position": [
+          -3.3,
+          -0.45,
+          -1.4
+        ],
+        "size": [
+          1.2,
+          0.9,
+          0.9
+        ],
+        "colour": "#121117"
+      },
+      {
+        "name": "left speaker grille",
+        "position": [
+          -3.3,
+          0.9,
+          -0.76
+        ],
+        "size": [
+          0.8,
+          1.5,
+          0.02
+        ],
+        "colour": "#1e1d24"
+      },
+      {
+        "name": "right speaker stack",
+        "position": [
+          3.3,
+          0.9,
+          -0.35
+        ],
+        "size": [
+          1,
+          1.8,
+          0.8
+        ],
+        "colour": "#121117"
+      },
+      {
+        "name": "right sub",
+        "position": [
+          3.3,
+          -0.45,
+          -1.4
+        ],
+        "size": [
+          1.2,
+          0.9,
+          0.9
+        ],
+        "colour": "#121117"
+      },
+      {
+        "name": "right speaker grille",
+        "position": [
+          3.3,
+          0.9,
+          -0.76
+        ],
+        "size": [
+          0.8,
+          1.5,
+          0.02
+        ],
+        "colour": "#1e1d24"
+      },
+      {
+        "name": "truss -3.2",
+        "position": [
+          0,
+          4,
+          -3.2
+        ],
+        "size": [
+          13,
+          0.25,
+          0.25
+        ],
+        "colour": "#5a5866"
+      },
+      {
+        "name": "truss -7.2",
+        "position": [
+          0,
+          4,
+          -7.2
+        ],
+        "size": [
+          13,
+          0.25,
+          0.25
+        ],
+        "colour": "#5a5866"
+      },
+      {
+        "name": "front truss",
+        "position": [
+          0,
+          3.6,
+          -0.9
+        ],
+        "size": [
+          9,
+          0.25,
+          0.25
+        ],
+        "colour": "#5a5866"
+      },
+      {
+        "name": "exit sign",
+        "position": [
+          -7.33,
+          2.6,
+          -10.6
+        ],
+        "size": [
+          0.04,
+          0.25,
+          0.6
+        ],
+        "colour": "#2bd46b",
+        "glow": true
+      },
+      {
+        "name": "balloon 1.1",
+        "shape": "sphere",
+        "position": [
+          -5.8,
+          4.2,
+          -2.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 1.2",
+        "shape": "sphere",
+        "position": [
+          -5.4799999999999995,
+          3.98,
+          -2.25
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 1.3",
+        "shape": "sphere",
+        "position": [
+          -6.08,
+          4.2,
+          -2.1999999999999997
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 1.4",
+        "shape": "sphere",
+        "position": [
+          -5.75,
+          3.98,
+          -2.6999999999999997
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 2.1",
+        "shape": "sphere",
+        "position": [
+          5.8,
+          4.2,
+          -2.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 2.2",
+        "shape": "sphere",
+        "position": [
+          6.12,
+          3.98,
+          -2.25
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 2.3",
+        "shape": "sphere",
+        "position": [
+          5.52,
+          4.2,
+          -2.1999999999999997
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 2.4",
+        "shape": "sphere",
+        "position": [
+          5.85,
+          3.98,
+          -2.6999999999999997
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 3.1",
+        "shape": "sphere",
+        "position": [
+          -6.2,
+          4.2,
+          -9.6
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 3.2",
+        "shape": "sphere",
+        "position": [
+          -5.88,
+          3.98,
+          -9.45
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 3.3",
+        "shape": "sphere",
+        "position": [
+          -6.48,
+          4.2,
+          -9.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 3.4",
+        "shape": "sphere",
+        "position": [
+          -6.15,
+          3.98,
+          -9.9
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 4.1",
+        "shape": "sphere",
+        "position": [
+          6.2,
+          4.2,
+          -9.6
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 4.2",
+        "shape": "sphere",
+        "position": [
+          6.5200000000000005,
+          3.98,
+          -9.45
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 4.3",
+        "shape": "sphere",
+        "position": [
+          5.92,
+          4.2,
+          -9.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 4.4",
+        "shape": "sphere",
+        "position": [
+          6.25,
+          3.98,
+          -9.9
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 5.1",
+        "shape": "sphere",
+        "position": [
+          -2.6,
+          4.2,
+          -10.6
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 5.2",
+        "shape": "sphere",
+        "position": [
+          -2.2800000000000002,
+          3.98,
+          -10.45
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 5.3",
+        "shape": "sphere",
+        "position": [
+          -2.88,
+          4.2,
+          -10.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 5.4",
+        "shape": "sphere",
+        "position": [
+          -2.5500000000000003,
+          3.98,
+          -10.9
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 6.1",
+        "shape": "sphere",
+        "position": [
+          2.6,
+          4.2,
+          -10.6
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 6.2",
+        "shape": "sphere",
+        "position": [
+          2.92,
+          3.98,
+          -10.45
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "balloon 6.3",
+        "shape": "sphere",
+        "position": [
+          2.3200000000000003,
+          4.2,
+          -10.4
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#c9cbd6"
+      },
+      {
+        "name": "balloon 6.4",
+        "shape": "sphere",
+        "position": [
+          2.65,
+          3.98,
+          -10.9
+        ],
+        "size": [
+          0.36,
+          0.44,
+          0.36
+        ],
+        "colour": "#d4a72c"
+      },
+      {
+        "name": "countdown banner",
+        "position": [
+          0,
+          2.9,
+          -11.45
+        ],
+        "size": [
+          7,
+          0.9,
+          0.04
+        ],
+        "colour": "#14121e"
+      },
+      {
+        "name": "countdown banner glow",
+        "position": [
+          0,
+          2.9,
+          -11.42
+        ],
+        "size": [
+          6.6,
+          0.08,
+          0.02
+        ],
+        "colour": "#ffd23f",
+        "glow": true
+      },
+      {
+        "name": "streamer gold -3.2",
+        "position": [
+          0,
+          3.82,
+          -3.2
+        ],
+        "size": [
+          13,
+          0.05,
+          0.04
+        ],
+        "colour": "#ffd23f",
+        "glow": true
+      },
+      {
+        "name": "streamer silver -7.2",
+        "position": [
+          0,
+          3.82,
+          -7.2
+        ],
+        "size": [
+          13,
+          0.05,
+          0.04
+        ],
+        "colour": "#e8e8f4",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -3,
+          2.6,
+          -1.2
+        ],
+        "colour": "#ffcf5a",
+        "intensity": 2.4,
+        "range": 9
+      },
+      {
+        "position": [
+          3,
+          2.6,
+          -1.2
+        ],
+        "colour": "#c9d4ff",
+        "intensity": 2.4,
+        "range": 9
+      },
+      {
+        "position": [
+          0,
+          3.9,
+          -5.2
+        ],
+        "colour": "#7b5cff",
+        "intensity": 1.6,
+        "range": 8
+      },
+      {
+        "position": [
+          -4.5,
+          3.9,
+          -9.5
+        ],
+        "colour": "#ffcf5a",
+        "intensity": 1.1,
+        "range": 7
+      },
+      {
+        "position": [
+          4.5,
+          3.9,
+          -9.5
+        ],
+        "colour": "#c9d4ff",
+        "intensity": 1.1,
+        "range": 7
+      },
+      {
+        "position": [
+          6.2,
+          2.6,
+          -4.5
+        ],
+        "colour": "#ffb347",
+        "intensity": 1.6,
+        "range": 4.5
+      },
+      {
+        "position": [
+          6.2,
+          2.6,
+          -7.5
+        ],
+        "colour": "#ffb347",
+        "intensity": 1.6,
+        "range": 4.5
+      },
+      {
+        "position": [
+          0,
+          3.4,
+          1.8
+        ],
+        "colour": "#c9c5e6",
+        "intensity": 1,
+        "range": 5
+      },
+      {
+        "position": [
+          -7.1,
+          2.6,
+          -10.6
+        ],
+        "colour": "#2bd46b",
+        "intensity": 0.5,
+        "range": 2
+      }
+    ],
+    "liveLights": {
+      "sky": "#c9c5e6",
+      "ground": "#1a1822",
+      "hemisphere": 1.6,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.6
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ffd23f",
+      "#e8e8f4",
+      "#ff4f8b",
+      "#ffffff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -5,
+          3.85,
+          -3.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          5,
+          3.85,
+          -3.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -1.7,
+          3.85,
+          -7.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          1.7,
+          3.85,
+          -7.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -1.7,
+          3.85,
+          -3.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          1.7,
+          3.85,
+          -3.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          -5,
+          3.85,
+          -7.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          5,
+          3.85,
+          -7.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3.3,
+          3.85,
+          -3.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          3.3,
+          3.85,
+          -3.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -3.3,
+          3.85,
+          -7.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          3.3,
+          3.85,
+          -7.2
+        ],
+        "colour": 2
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -2.6,
+          4.25,
+          -11.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          2.6,
+          4.25,
+          -11.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          4.3,
+          -11.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          -6.8,
+          3.6,
+          -8.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          6.8,
+          3.6,
+          -8.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          0,
+          3.85,
+          -7.2
+        ],
+        "colour": 3
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -4.1,
+          3.8,
+          -3.2
+        ]
+      },
+      {
+        "position": [
+          4.1,
+          3.8,
+          -3.2
+        ]
+      },
+      {
+        "position": [
+          -4.1,
+          3.8,
+          -7.2
+        ]
+      },
+      {
+        "position": [
+          4.1,
+          3.8,
+          -7.2
+        ]
+      },
+      {
+        "position": [
+          0,
+          3.8,
+          -7.2
+        ]
+      },
+      {
+        "position": [
+          0,
+          3.8,
+          -3.2
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.4,
+          3.42,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          2.4,
+          3.42,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          -2.5,
+          3.75,
+          -7.2
+        ]
+      },
+      {
+        "position": [
+          2.5,
+          3.75,
+          -7.2
+        ]
+      }
+    ],
+    "ledWalls": [
+      {
+        "position": [
+          0,
+          2.05,
+          -11.42
+        ],
+        "size": [
+          7.2,
+          3
+        ],
+        "columns": 36,
+        "rows": 15
+      }
+    ],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          3.8,
+          -3.06
+        ],
+        "length": 12.4,
+        "pixels": 48
+      },
+      {
+        "position": [
+          0,
+          3.8,
+          -7.06
+        ],
+        "length": 12.4,
+        "pixels": 48
+      },
+      {
+        "position": [
+          0,
+          3.44,
+          -0.9
+        ],
+        "length": 8.6,
+        "pixels": 32
+      }
+    ],
+    "haze": {
+      "colour": "#d8cfae",
+      "height": 4.2
+    },
+    "shadowLight": [
+      0,
+      4.3,
+      -4.5
+    ],
+    "program": {
+      "washBelow": 35,
+      "fullFrom": 75,
+      "movingHeads": {
+        "patterns": [
+          "sweep",
+          "fan",
+          "circle",
+          "cross",
+          "wave"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "pattern",
+          "tunnel"
+        ],
+        "dropLook": "tunnel",
+        "minEnergy": 60,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 8,
+        "flashesPerBeat": 4
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 4
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse",
+          "checker",
+          "rainbow"
+        ],
+        "spectrum": true
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "co2-jet",
+        "from": [
+          -5.5,
+          -0.9,
+          -10.6
+        ],
+        "to": [
+          5.5,
+          -0.9,
+          -10.6
+        ],
+        "count": 4
+      },
+      {
+        "kind": "sparkular",
+        "from": [
+          -6.8,
+          -0.9,
+          -1.8
+        ],
+        "to": [
+          6.8,
+          -0.9,
+          -1.8
+        ],
+        "count": 2
+      },
+      {
+        "kind": "laser-burst",
+        "position": [
+          0,
+          4.5,
+          -9.5
+        ]
+      },
+      {
+        "kind": "mirror-ball",
+        "position": [
+          0,
+          4.6,
+          -6.5
+        ]
+      },
+      {
+        "kind": "pin-spot",
+        "position": [
+          -1.8,
+          4.55,
+          -4.6
+        ]
+      },
+      {
+        "kind": "pin-spot",
+        "position": [
+          1.8,
+          4.55,
+          -8.4
+        ]
+      },
+      {
+        "kind": "spot-head",
+        "from": [
+          -4.2,
+          3.8,
+          -5.2
+        ],
+        "to": [
+          4.2,
+          3.8,
+          -5.2
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -5.6,
+          3.8,
+          -8.4
+        ],
+        "to": [
+          5.6,
+          3.8,
+          -8.4
+        ],
+        "count": 4,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "sharpy",
+        "from": [
+          -5,
+          3.75,
+          -3.2
+        ],
+        "to": [
+          5,
+          3.75,
+          -3.2
+        ],
+        "count": 6
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          -7.2,
+          3.9,
+          -2.4
+        ],
+        "to": [
+          -7.2,
+          3.9,
+          -10.2
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          7.2,
+          3.9,
+          -2.4
+        ],
+        "to": [
+          7.2,
+          3.9,
+          -10.2
+        ],
+        "count": 4,
+        "colour": 2,
+        "colourStep": 1
+      },
+      {
+        "kind": "blinder-4-lite",
+        "position": [
+          -3.2,
+          3.3,
+          -11.3
+        ]
+      },
+      {
+        "kind": "blinder-4-lite",
+        "position": [
+          3.2,
+          3.3,
+          -11.3
+        ]
+      },
+      {
+        "kind": "strobe-bar",
+        "position": [
+          0,
+          2.75,
+          -11.3
+        ]
+      },
+      {
+        "kind": "pixel-tube",
+        "from": [
+          -6.6,
+          3.5,
+          -11.3
+        ],
+        "to": [
+          6.6,
+          3.5,
+          -11.3
+        ],
+        "count": 8
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -5.4,
+          4.4,
+          -11.3
+        ],
+        "to": [
+          5.4,
+          4.4,
+          -11.3
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "uv-bar",
+        "position": [
+          -7.35,
+          4.3,
+          -6.2
+        ],
+        "rotationY": 90
+      },
+      {
+        "kind": "uv-bar",
+        "position": [
+          7.35,
+          4.3,
+          -6.2
+        ],
+        "rotationY": 90
+      },
+      {
+        "kind": "scanner",
+        "position": [
+          -6.8,
+          4.45,
+          -4.4
+        ]
+      },
+      {
+        "kind": "scanner",
+        "position": [
+          6.8,
+          4.45,
+          -9.2
+        ]
+      },
+      {
+        "kind": "matrix-blinder",
+        "position": [
+          -5.6,
+          2.6,
+          -11.3
+        ]
+      },
+      {
+        "kind": "matrix-blinder",
+        "position": [
+          5.6,
+          2.6,
+          -11.3
+        ]
+      },
+      {
+        "kind": "hybrid-head",
+        "position": [
+          -2.4,
+          3.8,
+          -10.4
+        ]
+      },
+      {
+        "kind": "hybrid-head",
+        "position": [
+          2.4,
+          3.8,
+          -10.4
+        ],
+        "colour": 2
+      },
+      {
+        "kind": "blinder-8-lite",
+        "position": [
+          0,
+          4.0,
+          -11.3
+        ]
+      },
+      {
+        "kind": "spider",
+        "position": [
+          -3.6,
+          4.4,
+          -7
+        ]
+      },
+      {
+        "kind": "spider",
+        "position": [
+          3.6,
+          4.4,
+          -7
+        ]
+      },
+      {
+        "kind": "barrel-scanner",
+        "position": [
+          -6.8,
+          4.45,
+          -7
+        ]
+      },
+      {
+        "kind": "barrel-scanner",
+        "position": [
+          6.8,
+          4.45,
+          -7
+        ]
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.5,
+      "back": -9.2,
+      "halfWidth": 5.6,
+      "spacing": 0.58
+    },
+    "floor": -0.9,
+    "clothes": [
+      "#2b2f3a",
+      "#3a2440",
+      "#1f3b3a",
+      "#4a3324",
+      "#262626",
+      "#5b5f6e",
+      "#7a2e3b",
+      "#2e4a7a",
+      "#6b5b2e",
+      "#d8d4cc"
+    ]
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.2,
+      "decaySeconds": 1.3,
+      "preDelaySeconds": 0.015,
+      "damping": 0.65
+    },
+    "ambience": {
+      "level": 0.5,
+      "roomTone": 0.6,
+      "chatter": 0.9,
+      "glasses": 0.6
+    },
+    "crowd": {
+      "level": 0.8
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "House",
+      "Disco",
+      "Drum & Bass"
+    ]
+  },
+  "reputation": {
+    "crowdEnergy": 3,
+    "drops": 3,
+    "cleanTransitions": 1,
+    "noTrainwrecks": 1,
+    "combo": 1,
+    "noDeadAir": 1.5,
+    "genreFit": 1,
+    "requests": 1.5
+  }
+}

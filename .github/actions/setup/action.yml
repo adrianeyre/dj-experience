@@ -1,0 +1,15 @@
+name: Set up pnpm and Node
+description: Installs pnpm and the Node in .nvmrc, then the workspace's dependencies from the pnpm store cache.
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+
+    - name: Install
+      shell: bash
+      run: pnpm install --frozen-lockfile

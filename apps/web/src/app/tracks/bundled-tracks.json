@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 2,
+  "tracks": [
+    {
+      "id": "last-train-home",
+      "title": "Last Train Home",
+      "artist": "DJ Experience",
+      "genre": "House",
+      "key": "A minor",
+      "bpm": 124,
+      "durationSeconds": 124.871,
+      "files": {
+        "opus": {
+          "path": "tracks/last-train-home.opus",
+          "bytes": 2129022,
+          "sha256": "cc2ba9c6b92b901cd3c9ab4f54032d212e555c8a20644e932de44642f4013a67"
+        },
+        "aac": {
+          "path": "tracks/last-train-home.m4a",
+          "bytes": 2087470,
+          "sha256": "de9f195ef6abc081789dd65886fd0564499186d8ca8fa5ac3022876e4aea667a"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Last Train Home” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (last-train-home)",
+      "analysis": {
+        "opus": {
+          "bpm": 124,
+          "firstDownbeatSeconds": 0.0024,
+          "confidence": 0.911
+        },
+        "aac": {
+          "bpm": 124,
+          "firstDownbeatSeconds": 0.0023,
+          "confidence": 0.953
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "sunday-organ",
+      "title": "Sunday Organ",
+      "artist": "DJ Experience",
+      "genre": "House",
+      "key": "E♭ major",
+      "bpm": 122,
+      "durationSeconds": 126.902,
+      "files": {
+        "opus": {
+          "path": "tracks/sunday-organ.opus",
+          "bytes": 2049899,
+          "sha256": "0f3a76cf992f029522f01b9e0ccf4ce5836af2041b9a3555d51da6ff7735e423"
+        },
+        "aac": {
+          "path": "tracks/sunday-organ.m4a",
+          "bytes": 2157112,
+          "sha256": "b0742ae0cccd676315ec439747e6fecd5b70f044c38cd7de66886d57f2d200d8"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Sunday Organ” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (sunday-organ)",
+      "analysis": {
+        "opus": {
+          "bpm": 122,
+          "firstDownbeatSeconds": 0.0018,
+          "confidence": 0.945
+        },
+        "aac": {
+          "bpm": 122,
+          "firstDownbeatSeconds": 0.0019,
+          "confidence": 0.936
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "warehouse-steps",
+      "title": "Warehouse Steps",
+      "artist": "DJ Experience",
+      "genre": "Tech House",
+      "key": "G minor",
+      "bpm": 126,
+      "durationSeconds": 122.905,
+      "files": {
+        "opus": {
+          "path": "tracks/warehouse-steps.opus",
+          "bytes": 2104870,
+          "sha256": "7245b6c756426b50a235f8415390949aac67c8157b8ed1e4ebf875a5ff0f68dc"
+        },
+        "aac": {
+          "path": "tracks/warehouse-steps.m4a",
+          "bytes": 2098112,
+          "sha256": "cd8f216f808464e5d3bff5e5f34026ef6a10507390512964b02a7dc91cd82aef"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Warehouse Steps” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (warehouse-steps)",
+      "analysis": {
+        "opus": {
+          "bpm": 126,
+          "firstDownbeatSeconds": 0.0019,
+          "confidence": 0.81
+        },
+        "aac": {
+          "bpm": 126,
+          "firstDownbeatSeconds": 0.0019,
+          "confidence": 0.832
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "acid-rain-check",
+      "title": "Acid Rain Check",
+      "artist": "DJ Experience",
+      "genre": "Techno",
+      "key": "F minor",
+      "bpm": 130,
+      "durationSeconds": 119.154,
+      "files": {
+        "opus": {
+          "path": "tracks/acid-rain-check.opus",
+          "bytes": 2014550,
+          "sha256": "a480284fcf67426eda9c1a773bb5980b07d4b75891cbe6672df1a54975e33cda"
+        },
+        "aac": {
+          "path": "tracks/acid-rain-check.m4a",
+          "bytes": 2020057,
+          "sha256": "cd16d9bf0e3a124476a09c4a7a9e3a17b7d1f77a6d27fd90f43764efae77e511"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Acid Rain Check” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (acid-rain-check)",
+      "analysis": {
+        "opus": {
+          "bpm": 130,
+          "firstDownbeatSeconds": 0.0013,
+          "confidence": 0.959
+        },
+        "aac": {
+          "bpm": 130,
+          "firstDownbeatSeconds": 0.0014,
+          "confidence": 0.942
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 8
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "concrete-pulse",
+      "title": "Concrete Pulse",
+      "artist": "DJ Experience",
+      "genre": "Techno",
+      "key": "D minor",
+      "bpm": 134,
+      "durationSeconds": 115.627,
+      "files": {
+        "opus": {
+          "path": "tracks/concrete-pulse.opus",
+          "bytes": 1892553,
+          "sha256": "fd455c607bdab4d6aac59e13bf6b939268d4884e65e22fbcf6a7b5b408481898"
+        },
+        "aac": {
+          "path": "tracks/concrete-pulse.m4a",
+          "bytes": 1986681,
+          "sha256": "abd2edb1914c89cf545deb668d85abfba2686ac9428fe6c9a9bbb5633ede1c14"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Concrete Pulse” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (concrete-pulse)",
+      "analysis": {
+        "opus": {
+          "bpm": 134,
+          "firstDownbeatSeconds": 0.0015,
+          "confidence": 0.821
+        },
+        "aac": {
+          "bpm": 134,
+          "firstDownbeatSeconds": 0.0014,
+          "confidence": 0.811
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "glasswing",
+      "title": "Glasswing",
+      "artist": "DJ Experience",
+      "genre": "Trance",
+      "key": "E minor",
+      "bpm": 138,
+      "durationSeconds": 126.217,
+      "files": {
+        "opus": {
+          "path": "tracks/glasswing.opus",
+          "bytes": 2070119,
+          "sha256": "531bc694f5c38ce7a31610deb1e81dde14592bcf91e5e8f087c400a00b67652b"
+        },
+        "aac": {
+          "path": "tracks/glasswing.m4a",
+          "bytes": 2118265,
+          "sha256": "dd61337a87af18e5dd544645334d29576a04c4a3b6f9c2ef028de98f47f467e1"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Glasswing” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (glasswing)",
+      "analysis": {
+        "opus": {
+          "bpm": 138,
+          "firstDownbeatSeconds": 0.002,
+          "confidence": 0.889
+        },
+        "aac": {
+          "bpm": 138,
+          "firstDownbeatSeconds": 0.002,
+          "confidence": 0.881
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 40
+        },
+        {
+          "kind": "drop",
+          "bar": 48
+        }
+      ]
+    },
+    {
+      "id": "tunnel-vision",
+      "title": "Tunnel Vision",
+      "artist": "DJ Experience",
+      "genre": "Drum & Bass",
+      "key": "C minor",
+      "bpm": 174,
+      "durationSeconds": 122.379,
+      "files": {
+        "opus": {
+          "path": "tracks/tunnel-vision.opus",
+          "bytes": 1953902,
+          "sha256": "5bb993bf844e1f8e6638092fcd72cd140a25f97014d8504b2852f6881cc486d6"
+        },
+        "aac": {
+          "path": "tracks/tunnel-vision.m4a",
+          "bytes": 2067535,
+          "sha256": "b174a4c865c59b077e7fcc97eb1f22d0e0a5a8cfd9017ea9857e68f98d6a3453"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Tunnel Vision” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (tunnel-vision)",
+      "analysis": {
+        "opus": {
+          "bpm": 174,
+          "firstDownbeatSeconds": 0.0013,
+          "confidence": 1
+        },
+        "aac": {
+          "bpm": 174,
+          "firstDownbeatSeconds": 0.0012,
+          "confidence": 1
+        }
+      },
+      "moments": [
+        {
+          "kind": "breakdown",
+          "bar": 40
+        },
+        {
+          "kind": "build",
+          "bar": 44
+        },
+        {
+          "kind": "drop",
+          "bar": 48
+        }
+      ]
+    },
+    {
+      "id": "broken-neon",
+      "title": "Broken Neon",
+      "artist": "DJ Experience",
+      "genre": "Breakbeat",
+      "key": "B♭ minor",
+      "bpm": 128,
+      "durationSeconds": 121,
+      "files": {
+        "opus": {
+          "path": "tracks/broken-neon.opus",
+          "bytes": 2014918,
+          "sha256": "e487c4583cf3b8d06d238bb0d8c9bd62b051dac0bccaa516bb8755b5553fcdf0"
+        },
+        "aac": {
+          "path": "tracks/broken-neon.m4a",
+          "bytes": 2020187,
+          "sha256": "8a36fe630c4f9acfb02a494d358a0ed24b84887996f31b8cc80350eb690573bc"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Broken Neon” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (broken-neon)",
+      "analysis": {
+        "opus": {
+          "bpm": 128,
+          "firstDownbeatSeconds": 0.0016,
+          "confidence": 0.945
+        },
+        "aac": {
+          "bpm": 128,
+          "firstDownbeatSeconds": 0.0026,
+          "confidence": 0.896
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "southbound-shuffle",
+      "title": "Southbound Shuffle",
+      "artist": "DJ Experience",
+      "genre": "UK Garage",
+      "key": "F♯ minor",
+      "bpm": 132,
+      "durationSeconds": 117.364,
+      "files": {
+        "opus": {
+          "path": "tracks/southbound-shuffle.opus",
+          "bytes": 1967466,
+          "sha256": "e86613469aee29b75e28b8905506d98d39ee930ed5abd2ae851f04892bddaffc"
+        },
+        "aac": {
+          "path": "tracks/southbound-shuffle.m4a",
+          "bytes": 2031013,
+          "sha256": "887aed6a83c03051b26282c52fc8a759f00e8e6dbf3e5b1b5d071affe4e05d61"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Southbound Shuffle” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (southbound-shuffle)",
+      "analysis": {
+        "opus": {
+          "bpm": 132,
+          "firstDownbeatSeconds": 0.0013,
+          "confidence": 0.928
+        },
+        "aac": {
+          "bpm": 132,
+          "firstDownbeatSeconds": 0.0012,
+          "confidence": 1
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 32
+        },
+        {
+          "kind": "build",
+          "bar": 36
+        },
+        {
+          "kind": "drop",
+          "bar": 40
+        }
+      ]
+    },
+    {
+      "id": "mirrorball-sunrise",
+      "title": "Mirrorball Sunrise",
+      "artist": "DJ Experience",
+      "genre": "Disco",
+      "key": "G major",
+      "bpm": 118,
+      "durationSeconds": 114.898,
+      "files": {
+        "opus": {
+          "path": "tracks/mirrorball-sunrise.opus",
+          "bytes": 1792568,
+          "sha256": "1181dc011aa69057d3aa9299a2594a9b6dd3778541715c270bc5b54721e7bbbd"
+        },
+        "aac": {
+          "path": "tracks/mirrorball-sunrise.m4a",
+          "bytes": 1898481,
+          "sha256": "cde2f4732176909d795acde709717d398925f903af6b22713f22b5b6736824e5"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Mirrorball Sunrise” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (mirrorball-sunrise)",
+      "analysis": {
+        "opus": {
+          "bpm": 118,
+          "firstDownbeatSeconds": 0.0012,
+          "confidence": 0.957
+        },
+        "aac": {
+          "bpm": 118,
+          "firstDownbeatSeconds": 0.0013,
+          "confidence": 0.955
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 24
+        },
+        {
+          "kind": "build",
+          "bar": 28
+        },
+        {
+          "kind": "drop",
+          "bar": 32
+        }
+      ]
+    },
+    {
+      "id": "dusty-crates",
+      "title": "Dusty Crates",
+      "artist": "DJ Experience",
+      "genre": "Hip-Hop",
+      "key": "B minor",
+      "bpm": 92,
+      "durationSeconds": 126.217,
+      "files": {
+        "opus": {
+          "path": "tracks/dusty-crates.opus",
+          "bytes": 1935496,
+          "sha256": "3d7c16546c0debff5c67dda21e9995780e987f8e2d230bbae71dcf243e4b718b"
+        },
+        "aac": {
+          "path": "tracks/dusty-crates.m4a",
+          "bytes": 2129080,
+          "sha256": "2fd0c8660a0e8f649bb50eca9746aa10afc3d93701bd84c3a261b7010435c903"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Dusty Crates” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (dusty-crates)",
+      "analysis": {
+        "opus": {
+          "bpm": 92,
+          "firstDownbeatSeconds": 0.0003,
+          "confidence": 0.915
+        },
+        "aac": {
+          "bpm": 92,
+          "firstDownbeatSeconds": 0.0006,
+          "confidence": 0.901
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 20
+        },
+        {
+          "kind": "lead-in",
+          "bar": 36
+        }
+      ]
+    },
+    {
+      "id": "slow-tide",
+      "title": "Slow Tide",
+      "artist": "DJ Experience",
+      "genre": "Downtempo",
+      "key": "D major",
+      "bpm": 100,
+      "durationSeconds": 125.8,
+      "files": {
+        "opus": {
+          "path": "tracks/slow-tide.opus",
+          "bytes": 2091221,
+          "sha256": "58eec64824b9d2ab8551820c8115c6f142c46c5b3b6b4c98aec0d91637af7f1a"
+        },
+        "aac": {
+          "path": "tracks/slow-tide.m4a",
+          "bytes": 2139787,
+          "sha256": "909422d8bbb781a45af3442372d4d1af6b3beade30aaf3a5ea83f82fa655e5a8"
+        }
+      },
+      "licence": {
+        "spdx": "MIT",
+        "name": "MIT Licence",
+        "path": "tracks/LICENSE.txt"
+      },
+      "attribution": "“Slow Tide” by DJ Experience: an original composition made for DJ Experience, free to share under the MIT Licence.",
+      "source": "tracks/src/specs.ts (slow-tide)",
+      "analysis": {
+        "opus": {
+          "bpm": 100,
+          "firstDownbeatSeconds": 0.0016,
+          "confidence": 0.962
+        },
+        "aac": {
+          "bpm": 100,
+          "firstDownbeatSeconds": 0.0016,
+          "confidence": 0.932
+        }
+      },
+      "moments": [
+        {
+          "kind": "lead-in",
+          "bar": 8
+        },
+        {
+          "kind": "lead-in",
+          "bar": 16
+        },
+        {
+          "kind": "breakdown",
+          "bar": 24
+        },
+        {
+          "kind": "build",
+          "bar": 30
+        },
+        {
+          "kind": "drop",
+          "bar": 32
+        }
+      ]
+    }
+  ]
+}

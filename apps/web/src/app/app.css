@@ -1,0 +1,4379 @@
+:root {
+  --bg: #0d0d12;
+  --fg: #ecebf2;
+  --muted: #9a98a8;
+  --accent: #ff4f8b;
+  --line: #2a2933;
+  --surface: #16151d;
+  --on-accent: #16151c;
+  --error: #ff8a8a;
+  --jog-edge: #24232d;
+  --jog-top: #1c1b24;
+  --wave-low: #ff4f8b;
+  --wave-mid: #ffb14f;
+  --wave-high: #7fd4ff;
+  --grid-beat: rgb(236 235 242 / 0.22);
+  --grid-downbeat: rgb(236 235 242 / 0.75);
+  --drop-marker: #ffe14f;
+  --warning: #ffd166;
+  color-scheme: dark light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f5f9;
+    --fg: #16151c;
+    --muted: #5d5b6b;
+    --accent: #c4245b;
+    --line: #dddbe6;
+    --surface: #ffffff;
+    --on-accent: #ffffff;
+    --error: #b3261e;
+    --jog-edge: #e4e2ec;
+    --jog-top: #f1f0f5;
+    --wave-low: #c4245b;
+    --wave-mid: #c46a00;
+    --wave-high: #1f7fb3;
+    --grid-beat: rgb(22 21 28 / 0.2);
+    --grid-downbeat: rgb(22 21 28 / 0.7);
+    --drop-marker: #a37b00;
+    --warning: #8a5a00;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+a {
+  color: var(--accent);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-mode='game'] .app-header {
+  display: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.app-nav a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-nav a:hover,
+.app-nav a:focus-visible {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.app-nav a[aria-current='page'] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.app-main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.debug-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+.debug-list dt {
+  color: var(--muted);
+}
+
+.debug-list dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/*
+ * The app's dropdown (ui/Select.tsx): a button that shows the choice and a
+ * list drawn in a portal, used everywhere instead of the browser's <select>.
+ */
+.select-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--fg) 4%, var(--surface));
+  text-align: start;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.select-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--fg) 35%, var(--line));
+}
+
+.select-button[aria-expanded='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-value[data-placeholder] {
+  color: var(--muted);
+}
+
+.select-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: rotate 150ms ease;
+}
+
+.select-button[aria-expanded='true'] .select-chevron {
+  rotate: 180deg;
+  color: var(--accent);
+}
+
+.select-list {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow:
+    0 0.75rem 2rem rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+  list-style: none;
+  font-size: 0.9rem;
+  animation: select-in 120ms ease-out;
+}
+
+.select-list[data-placement='above'] {
+  animation-name: select-in-above;
+}
+
+@keyframes select-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@keyframes select-in-above {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.select-option[data-active] {
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+}
+
+.select-option[aria-selected='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.select-option[aria-disabled='true'] {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.select-option-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.select-option-detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.select-tick {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select-button,
+  .select-chevron {
+    transition: none;
+  }
+
+  .select-list {
+    animation: none;
+  }
+}
+
+/* Every focusable thing shows where keyboard focus is (PRD §10). */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.jog:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 0.25rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 600 0.85em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.app-main:has(.booth) {
+  max-width: 72rem;
+}
+
+.start {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.start-button {
+  padding: 0.8rem 1.6rem;
+  font-size: 1.15rem;
+}
+
+.notice {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.decks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+}
+
+.deck {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.deck[data-dragging] {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.deck-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.deck-track p {
+  margin: 0;
+}
+
+.deck-track-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.deck-error {
+  margin-top: 0.4rem !important;
+  color: var(--error);
+}
+
+.deck-readout {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-rate {
+  float: right;
+  font-size: 1rem;
+  line-height: 2.4rem;
+}
+
+.deck-progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.deck-analysis {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.deck-bpm {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-bpm [data-testid='bpm'] {
+  font-size: 1.3rem;
+}
+
+.deck-warning {
+  color: var(--warning);
+}
+
+.deck-waveform {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.deck-waveform canvas {
+  width: 100%;
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.deck-waveform-zoom {
+  height: 64px;
+}
+
+.deck-waveform-overview {
+  height: 32px;
+  cursor: pointer;
+}
+
+.deck-analysis .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.deck-drops ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.deck-tempo {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 0.6rem;
+}
+
+.deck-tempo label {
+  display: grid;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-tempo input[type='range'] {
+  accent-color: var(--accent);
+}
+
+.deck-tempo .toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.loop-by-position {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.loop-by-position label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.loop-by-position input {
+  width: 4.5rem;
+}
+
+.transport button {
+  flex: 1;
+  padding-block: 0.65rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.hot-cues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hot-cue {
+  display: inline-flex;
+}
+
+.hot-cue[data-set] > button:first-child {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hot-cue-clear {
+  margin-left: -1px;
+  padding-inline: 0.45rem;
+}
+
+.jog {
+  position: relative;
+  flex: 0 0 auto;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.6rem solid var(--jog-edge);
+  background: var(--jog-top);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.jog[data-touched] {
+  cursor: grabbing;
+  border-color: var(--accent);
+}
+
+.jog-platter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.jog-marker {
+  position: absolute;
+  top: 0.4rem;
+  left: calc(50% - 0.15rem);
+  width: 0.3rem;
+  height: 1.6rem;
+  border-radius: 0.2rem;
+  background: var(--fg);
+}
+
+.jog-centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.mixer {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.mixer h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.mixer-channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+}
+
+.mixer-channel {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.mixer-channel legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.mixer-control {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.mixer-control label,
+.mixer-master label {
+  display: grid;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.mixer input[type='range'],
+.mixer-meter {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.mixer .kill[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mixer-gain {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mixer-master {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- The 3D Booth ---- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/*
+ * The site footer floats over the bottom of the page on the menus and hides
+ * during a Set, so the Booth never resizes when a Set starts. The menus leave
+ * room for it, so it never covers a control or the focus (WCAG 2.4.11).
+ */
+.site-footer {
+  position: fixed;
+  inset: auto 0 0;
+}
+
+.booth3d-start {
+  padding-bottom: calc(1rem + var(--site-footer-height, 0px));
+  scroll-padding-bottom: calc(1rem + var(--site-footer-height, 0px));
+}
+
+.app-main:not(:has(.booth3d)) {
+  padding-bottom: calc(2rem + var(--site-footer-height, 0px));
+}
+
+.app-main:has(.booth3d) {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.booth3d {
+  position: relative;
+  flex: 1;
+  min-height: 28rem;
+  overflow: hidden;
+  background: #0b0a10;
+}
+
+.booth3d-canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.booth3d-hud {
+  position: absolute;
+  inset: 0.75rem 0.75rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.booth3d-hud > * {
+  pointer-events: auto;
+}
+
+.booth3d-hint {
+  max-width: 46ch;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.4rem;
+  background: rgb(13 13 18 / 0.72);
+  color: #c9c7d6;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Enter VR (#123): only there when the browser has a headset. */
+.booth3d-xr {
+  margin: 0;
+}
+
+/* The Crowd Energy meter (PRD §6.1, §10). The HUD sits over the dark 3D room in either theme, so it keeps dark colours. */
+.crowd-meter {
+  --meter-fill: #ff4f8b;
+  --meter-track: rgb(255 255 255 / 0.1);
+  --meter-text: #ecebf2;
+  --meter-muted: #b9b7c8;
+  display: grid;
+  gap: 0.35rem;
+  width: min(17rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.78);
+  color: var(--meter-text);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.crowd-meter-heading,
+.crowd-meter-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.crowd-meter-label {
+  color: var(--meter-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.crowd-meter-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd-meter-track {
+  position: relative;
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--meter-track);
+}
+
+.crowd-meter-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--meter-fill);
+  transform-origin: left center;
+}
+
+/* Where the crowd starts nodding and starts jumping. */
+.crowd-meter-notch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(13 13 18 / 0.9);
+}
+
+.crowd-meter-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.crowd-meter-mood-icon {
+  width: 1.1rem;
+  height: 0.85rem;
+}
+
+.crowd-meter-mood-icon .on {
+  fill: var(--meter-text);
+}
+
+.crowd-meter-mood-icon .off {
+  fill: none;
+  stroke: var(--meter-muted);
+  stroke-width: 1;
+}
+
+.crowd-meter-trend {
+  color: var(--meter-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd-meter-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.crowd-meter-alerts:empty {
+  display: none;
+}
+
+.crowd-meter-alert {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.25rem;
+  font-weight: 700;
+}
+
+.crowd-meter-alert-boo {
+  color: #ff8a8a;
+}
+
+.crowd-meter-alert-clash,
+.crowd-meter-alert-dead-air {
+  color: #ffd166;
+}
+
+.booth3d-settings {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+}
+
+.booth3d-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+}
+
+.booth3d-panel p {
+  margin: 0;
+}
+
+.booth3d-settings label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 14rem;
+}
+
+.booth3d-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(11 10 16 / 0.55);
+}
+
+.booth3d-start .booth3d-panel {
+  max-width: 30rem;
+  justify-items: start;
+}
+
+.booth3d-notice,
+.booth3d-errors {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  margin: 0;
+  max-width: min(40rem, calc(100% - 2rem));
+  background: var(--surface);
+}
+
+.booth3d-errors {
+  display: grid;
+  gap: 0.5rem;
+  background: none;
+}
+
+.booth3d-errors .deck-error {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--error);
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+
+.booth3d-error pre {
+  white-space: pre-wrap;
+  color: var(--error);
+}
+
+/* ---- Dev-only tools (never in production builds) ---- */
+
+.dev-toast {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 40;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.8rem;
+}
+
+.dev-toast:empty {
+  display: none;
+}
+
+.dev-debug-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  width: min(46rem, 100%);
+  overflow-y: auto;
+  padding: 1rem;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: -0.5rem 0 1.5rem rgb(0 0 0 / 0.35);
+}
+
+.dev-debug-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dev-debug-panel-header h2 {
+  margin: 0;
+}
+
+.debug-analysis {
+  margin-block: 1rem 1.5rem;
+}
+
+.debug-analysis h2 {
+  font-size: 1.05rem;
+}
+
+.dev-fps {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 25;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 22rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+
+.dev-fps dl {
+  display: grid;
+  grid-template-columns: repeat(3, auto 1fr);
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+}
+
+.dev-fps dt {
+  color: var(--muted);
+}
+
+.dev-fps dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.dev-fps-result p {
+  margin: 0 0 0.4rem;
+}
+
+.debug-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The Track picker (#49): bundled Tracks or the player's own file, for one Deck. */
+.track-picker {
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+}
+
+.track-picker[open] {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.track-picker::backdrop {
+  background: rgb(11 10 16 / 0.6);
+}
+
+.track-picker p {
+  margin: 0;
+}
+
+.track-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.track-picker-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.track-picker-scroll {
+  overflow: auto;
+  max-height: 50vh;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.track-picker-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.track-picker-table th,
+.track-picker-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.track-picker-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.track-picker-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* A row header stays a table cell, so its bottom border lines up with the rest of the row's; its parts stack inside it. */
+.track-picker-table tbody th {
+  font-weight: normal;
+}
+
+.track-picker-table tbody th > * {
+  display: block;
+}
+
+.track-picker-title {
+  font-weight: 600;
+}
+
+.track-picker-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.track-picker-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.track-picker-licence,
+.track-picker-credits {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.track-picker-credits summary {
+  cursor: pointer;
+}
+
+.track-picker-credits ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+/* The Library browser (#89): search, sort and the two lists of Tracks. */
+.track-picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+
+.track-picker-controls input[type='search'] {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.track-picker-table caption {
+  padding: 0.5rem 0.6rem 0.25rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.track-picker-table + .track-picker-table {
+  border-top: 1px solid var(--line);
+}
+
+.track-picker-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.track-picker-permission {
+  color: var(--warning);
+  font-size: 0.8rem;
+}
+
+/* Editing a Track's Genre, Key, Drops and Music Moments, saved to the Library. */
+.track-editor {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.track-editor h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.track-editor-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 16rem);
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.track-editor-drops {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.track-editor-drops ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.track-editor-drops input {
+  width: 7rem;
+}
+
+.track-editor-drops > button {
+  justify-self: start;
+}
+
+.track-editor-drops li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.track-editor-moment-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.track-editor-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* The Library in Settings (#88): storage used and the player's Tracks. */
+.library-settings {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.library-settings p {
+  margin: 0;
+}
+
+.library-settings-list {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.library-settings-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.library-settings-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The Venue loading screen (#62): what's loading and how far along it is. */
+.venue-loading {
+  position: relative;
+  flex: 1;
+  min-height: 28rem;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #0b0a10;
+  color: #ecebf2;
+}
+
+.venue-loading-panel {
+  display: grid;
+  gap: 0.75rem;
+  width: min(26rem, 100%);
+}
+
+.venue-loading-panel h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.venue-loading-bar {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.venue-loading-step {
+  margin: 0;
+  color: #c9c7d6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The FPS safeguard's suggestion of a lower Graphics Preset (#65). */
+.graphics-suggestion {
+  flex-basis: 100%;
+  max-width: 30rem;
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--warning);
+}
+
+.graphics-suggestion p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* The Settings screen (#54). */
+.settings-panel {
+  max-height: min(70vh, 34rem);
+  overflow-y: auto;
+}
+
+.settings-panel fieldset {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-panel legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.booth3d-settings .settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-panel .settings-hint {
+  max-width: 16rem;
+  font-size: 0.85rem;
+}
+
+/* The photosensitivity warning on the "Start the night" screen (#57). */
+.photosensitivity-warning {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--warning);
+  border-left-width: 0.3rem;
+  border-radius: 0.4rem;
+}
+
+.photosensitivity-warning h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.photosensitivity-warning p {
+  margin: 0;
+}
+
+.photosensitivity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Saving is unavailable, so settings are kept in memory (#53). */
+.storage-notice {
+  margin: 0.75rem 1rem 0;
+  border-color: var(--warning);
+}
+
+/* The Score in the HUD (#70). Like the Crowd Energy meter, it sits over the dark 3D room, so it keeps dark colours in either theme. */
+.score-hud {
+  display: grid;
+  gap: 0.35rem;
+  width: min(12rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.score-hud-heading,
+.score-hud-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.score-hud-label {
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.score-hud-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-hud-combo {
+  color: #b9b7c8;
+}
+
+.score-hud[data-combo]:not([data-combo='0']) .score-hud-combo {
+  color: #ecebf2;
+  font-weight: 600;
+}
+
+.score-hud-multiplier {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-hud-end {
+  margin-top: 0.2rem;
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.08);
+  color: #ecebf2;
+  font-size: 0.8rem;
+}
+
+.score-hud-end:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* The sampler (PRD §4.4): sample pads, the Drum Machine and the MC button, at the Booth's bottom left. Dark over the 3D room in either theme, like the rest of the HUD. */
+.extras-hud {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.45rem;
+  width: min(19rem, calc(100% - 1.5rem));
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.94);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.extras-hud-closed,
+.extras-hud-mc {
+  width: auto;
+  max-width: min(19rem, calc(100% - 1.5rem));
+  padding: 0.35rem;
+}
+
+.extras-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.extras-sync {
+  flex: 1;
+}
+
+.extras-hud .extras-close {
+  padding: 0 0.45rem;
+  line-height: 1.4;
+}
+
+.extras-open {
+  font-weight: 600;
+}
+
+.extras-label {
+  margin: 0;
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.extras-hud .extras-sync {
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.extras-pads {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.extras-hud button,
+.extras-hud select {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
+  color: #ecebf2;
+  font-size: 0.75rem;
+}
+
+.extras-hud button:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.extras-pad {
+  min-height: 2.6rem;
+  padding: 0.3rem 0.2rem;
+  font-weight: 600;
+}
+
+.extras-pad:active {
+  background: #ff4f8b;
+  color: #16151c;
+}
+
+.extras-drums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.extras-toggle[aria-pressed='true'] {
+  border-color: #ff4f8b;
+  background: rgb(255 79 139 / 0.25);
+}
+
+.extras-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #b9b7c8;
+}
+
+.extras-level input {
+  width: 5rem;
+  accent-color: #ff4f8b;
+}
+
+.extras-steps {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extras-steps li {
+  height: 0.35rem;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.extras-steps li[data-beat='true'] {
+  background: rgb(255 255 255 / 0.25);
+}
+
+.extras-steps li[data-on='true'] {
+  background: #ff4f8b;
+  /* The playing step stands taller, so it reads without colour. */
+  transform: scaleY(1.8);
+  outline: 1px solid #ecebf2;
+}
+
+.extras-mc {
+  font-weight: 700;
+}
+
+.extras-pad-samples {
+  margin-top: 0.35rem;
+}
+
+/* The player's own samples on a Sampler Model's pads (#184). */
+.pad-samples .track-picker-table td {
+  white-space: normal;
+}
+
+/* The dialog opens from inside the Sampler HUD: its buttons take the app's colours, not the HUD's light-on-dark ones. */
+.extras-hud .pad-samples button:not(.primary) {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+.extras-hud .pad-samples button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+}
+
+.extras-hud .pad-samples button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.pad-sample-cell {
+  min-width: 12rem;
+}
+
+.pad-sample {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pad-sample-problem {
+  color: #ffb4a8;
+  font-size: 0.85rem;
+}
+
+.extras-reaction {
+  min-height: 1.25em;
+  margin: 0;
+  color: #b9b7c8;
+}
+
+.extras-reaction[data-tone='good'] {
+  color: #7ee0a1;
+}
+
+.extras-reaction[data-tone='bad'] {
+  color: #ff8a8a;
+}
+
+/* The Difficulty picker (#71), on the "Start the night" screen and in Settings. */
+.difficulty-picker {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.difficulty-picker .settings-hint {
+  max-width: 28rem;
+  font-size: 0.85rem;
+}
+
+/* The Set Summary (#78). */
+.set-summary-backdrop {
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.booth3d-start .set-summary {
+  width: min(32rem, 100%);
+  max-width: none;
+  justify-items: stretch;
+  gap: 1rem;
+}
+
+.set-summary h2,
+.set-summary h3 {
+  margin: 0;
+}
+
+.set-summary h3 {
+  font-size: 0.95rem;
+}
+
+.set-summary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.set-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.set-summary-stats > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.set-summary-stats .set-summary-score {
+  grid-column: 1 / -1;
+}
+
+.set-summary-stats dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.set-summary-stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-summary-stats .set-summary-score dd {
+  font-size: 2rem;
+}
+
+.set-summary-graph {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.set-summary-graph svg {
+  width: 100%;
+  height: 7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.set-summary-graph-guide {
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.set-summary-graph-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.set-summary-graph figcaption {
+  font-size: 0.85rem;
+}
+
+.set-summary-unlocks {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.set-summary-unlocks ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.set-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 30rem) {
+  .set-summary-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Requests and Venue Genre fit (#73, #74). */
+.request-hud {
+  display: grid;
+  gap: 0.4rem;
+  width: min(13rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.request-hud p {
+  margin: 0;
+}
+
+.request-shout {
+  position: relative;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  background: #ecebf2;
+  color: #16151c;
+  font-weight: 700;
+  animation: request-pop 180ms ease-out;
+}
+
+.request-shout::after {
+  content: '';
+  position: absolute;
+  bottom: -0.4rem;
+  left: 1.2rem;
+  border: 0.4rem solid transparent;
+  border-top-color: #ecebf2;
+  border-bottom: 0;
+}
+
+.request-caller {
+  font-weight: 600;
+}
+
+/* A shouted Request (the wedding): a guest at the Booth, louder and warmer. */
+.request-shout[data-shouted='true'] {
+  background: #ffd166;
+  font-size: 0.95rem;
+}
+
+.request-shout[data-shouted='true']::after {
+  border-top-color: #ffd166;
+}
+
+@keyframes request-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .request-shout {
+    animation: none;
+  }
+}
+
+.request-open {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.request-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.request-label {
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.request-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.request-open[data-urgent='true'] .request-time {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+/* Urgency and a favoured Genre are marked with a symbol too, not only colour (PRD §10). */
+.request-open[data-urgent='true'] .request-time::before {
+  content: '⚠ ';
+}
+
+.request-fit[data-favoured='true']::before {
+  content: '★ ';
+}
+
+.request-genre {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.request-meter {
+  width: 100%;
+  height: 0.4rem;
+}
+
+.request-hint,
+.request-none {
+  color: #b9b7c8;
+}
+
+.request-outcome[data-kind='met'] {
+  color: #8ce99a;
+  font-weight: 600;
+}
+
+.request-outcome[data-kind='missed'] {
+  color: #ff8a8a;
+  font-weight: 600;
+}
+
+.request-fit {
+  padding-top: 0.35rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  color: #b9b7c8;
+}
+
+.request-fit[data-favoured='true'] {
+  color: #ffd166;
+  font-weight: 600;
+}
+
+/* The Tracks in this Set, with their Genre and Key (#72). */
+.set-tracks {
+  width: min(22rem, 100%);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.85);
+  color: #ecebf2;
+  font-size: 0.8rem;
+}
+
+.set-tracks summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.set-tracks .muted,
+.set-tracks-note {
+  margin: 0.5rem 0 0;
+  color: #b9b7c8;
+}
+
+.set-tracks-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.set-track {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.set-track-name {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.set-track select,
+.set-track input {
+  min-width: 0;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.3rem;
+  background: #1f1e27;
+  color: #ecebf2;
+  font-size: 0.8rem;
+}
+
+.set-track input::placeholder {
+  color: #8f8d9e;
+}
+
+.set-track-source {
+  grid-column: 2;
+  color: #b9b7c8;
+  font-size: 0.72rem;
+}
+
+/* The Music Folder: the player's own audio files as a tree, to drag onto a Deck. */
+.music-folder {
+  margin-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.music-folder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+}
+
+.music-folder-title {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.music-folder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.music-folder button {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0.3rem;
+  background: #1f1e27;
+  color: #ecebf2;
+  font-size: 0.75rem;
+}
+
+.music-folder button:hover,
+.music-folder button:focus-visible {
+  background: #2c2b38;
+}
+
+.music-folder button.primary {
+  border-color: var(--accent);
+}
+
+.music-folder-count,
+.music-folder-reconnect {
+  margin: 0.4rem 0 0;
+}
+
+.music-folder-problem {
+  margin: 0.4rem 0 0;
+  color: #ffb4a8;
+}
+
+.music-folder-tree,
+.music-folder-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-folder-tree {
+  max-height: 35vh;
+  margin-top: 0.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.music-folder-tree ul {
+  padding-left: 0.9rem;
+  border-left: 1px solid rgb(255 255 255 / 0.1);
+  margin-left: 0.3rem;
+}
+
+.music-folder-folder summary {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.15rem 0;
+  font-weight: 600;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.music-folder-folder summary::-webkit-details-marker {
+  display: none;
+}
+
+.music-folder-icon {
+  flex: none;
+  width: 0.8rem;
+  color: #b9b7c8;
+}
+
+.music-folder-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.1rem 0 0.1rem 0.15rem;
+  border-radius: 0.25rem;
+}
+
+.music-folder-file:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.music-folder-file-name {
+  display: flex;
+  gap: 0.35rem;
+  min-width: 0;
+  cursor: grab;
+  overflow-wrap: anywhere;
+}
+
+.music-folder-file-name:active {
+  cursor: grabbing;
+}
+
+.music-folder-load {
+  display: flex;
+  flex: none;
+  gap: 0.2rem;
+}
+
+.music-folder .music-folder-load button {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.7rem;
+}
+
+/* While a file is dragged over the Booth: which Deck it would load onto. */
+.booth3d-drop-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+
+.booth3d-drop-zone {
+  display: grid;
+  place-items: center;
+  border: 2px dashed transparent;
+  transition: background-color 120ms ease-out;
+}
+
+.booth3d-drop-zone span {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.4rem;
+  background: rgb(13 13 18 / 0.85);
+  color: #ecebf2;
+  font-weight: 600;
+  opacity: 0.55;
+}
+
+.booth3d-drop-zone[data-active='true'] {
+  border-color: var(--accent);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.booth3d-drop-zone[data-active='true'] span {
+  opacity: 1;
+}
+
+/* Hide the HUD and full screen, in the HUD beside Home. */
+.view-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.view-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.view-control:hover,
+.view-control:focus-visible {
+  background: rgb(40 40 52 / 0.9);
+}
+
+.view-control kbd {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+/* With the HUD hidden, only the faint button to bring it back is left, where Home was. */
+.view-show-hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  opacity: 0.35;
+  transition: opacity 150ms ease-out;
+}
+
+.view-show-hud:hover,
+.view-show-hud:focus-visible {
+  opacity: 1;
+}
+
+.booth3d[data-hud='hidden'] :is(.booth3d-hud, .booth3d-notice, .achievement-toast-region, .extras-hud, .capture-corner) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booth3d-drop-zone,
+  .view-show-hud {
+    transition: none;
+  }
+}
+
+/* The start screen can be taller than a small window now it shows the player's progress. */
+.booth3d-start {
+  overflow-y: auto;
+}
+
+.reputation-meter {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+/* Export and import of Progress (#91): the buttons, any error, and the confirmation before an import replaces Progress. */
+.progress-transfer {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.progress-transfer p {
+  font-size: 0.85rem;
+}
+
+.progress-transfer-error {
+  color: var(--error);
+}
+
+.progress-replace {
+  width: min(32rem, calc(100% - 2rem));
+}
+
+.progress-replace h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.progress-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+}
+
+.progress-compare section {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.progress-compare h3 {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.progress-figures {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.progress-figures div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.progress-figures dt {
+  color: var(--muted);
+}
+
+.progress-figures dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Reputation on the Set Summary (#76). */
+.set-summary-reputation {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.set-summary-reputation p {
+  margin: 0;
+}
+
+.set-summary-reputation-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-summary-reputation-change {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-summary-reputation-change[data-direction='up'] {
+  color: var(--accent);
+}
+
+/* A Daily Challenge Set's best Score for the date (#90). */
+.set-summary-daily {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.set-summary-daily h3,
+.set-summary-daily p {
+  margin: 0;
+}
+
+.set-summary-daily-best {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-summary-daily-new {
+  color: var(--accent);
+}
+
+/* An Achievement unlocking (#77). It sits over the dark 3D room and the Set Summary, so it keeps dark colours in either theme. */
+.achievement-toast-region {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  width: min(22rem, calc(100% - 2rem));
+  pointer-events: none;
+}
+
+.achievement-toast {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #ff4f8b;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.92);
+  color: #ecebf2;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4);
+  animation: achievement-in 220ms ease-out;
+}
+
+.achievement-toast-label {
+  color: #ff4f8b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.achievement-toast-name {
+  font-size: 1.05rem;
+}
+
+.achievement-toast-description {
+  color: #b9b7c8;
+  font-size: 0.85rem;
+}
+
+@keyframes achievement-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-toast {
+    animation: none;
+  }
+}
+
+.set-summary-achievements ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.set-summary-achievements strong::before {
+  content: '★ ';
+  color: var(--accent);
+}
+
+.tutorial-offer {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+.tutorial-offer h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tutorial-offer-actions,
+.tutorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tutorial-about p {
+  margin: 0.35rem 0 0;
+}
+
+/* Today's Daily Challenge on the menu (#90). */
+.daily-challenge {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.daily-challenge h3,
+.daily-challenge p {
+  margin: 0;
+}
+
+.daily-challenge-tracks {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-challenge-best strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Challenge Mode's progress in the HUD (#80). */
+.challenge-hud {
+  display: grid;
+  gap: 0.35rem;
+  width: min(15rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.challenge-hud p {
+  margin: 0;
+}
+
+.challenge-hud-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.challenge-hud-label {
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.challenge-hud-name {
+  font-weight: 600;
+  text-align: right;
+}
+
+.challenge-hud-bar {
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.challenge-hud-bar span {
+  display: block;
+  height: 100%;
+  background: #ff4f8b;
+}
+
+.challenge-hud[data-status='completed'] .challenge-hud-bar span {
+  background: #6fdc8c;
+}
+
+.challenge-hud[data-status='failed'] .challenge-hud-bar span {
+  background: #8f8d9e;
+}
+
+.challenge-hud-status {
+  font-weight: 600;
+}
+
+.challenge-hud[data-status='completed'] .challenge-hud-status {
+  color: #6fdc8c;
+}
+
+.challenge-hud[data-status='failed'] .challenge-hud-status {
+  color: #ff8a8a;
+}
+
+.challenge-hud-fails {
+  color: #b9b7c8;
+  font-size: 0.72rem;
+}
+
+.score-hud-note {
+  margin: 0;
+  color: #b9b7c8;
+}
+
+.set-summary-challenge {
+  margin: 0;
+}
+
+.set-summary-challenge[data-status='completed'] strong {
+  color: var(--accent);
+}
+
+/* The Tutorial in the HUD (#82). It sits over the dark 3D room, so it keeps dark colours. */
+.tutorial-panel {
+  display: grid;
+  gap: 0.5rem;
+  width: min(22rem, 100%);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #ff4f8b;
+  border-radius: 0.6rem;
+  background: rgb(13 13 18 / 0.88);
+  color: #ecebf2;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.tutorial-panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tutorial-panel p {
+  margin: 0;
+}
+
+.tutorial-panel .muted {
+  color: #b9b7c8;
+}
+
+.tutorial-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tutorial-check {
+  color: #6fdc8c;
+}
+
+.tutorial-steps {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding-left: 1.3rem;
+  color: #8f8d9e;
+  font-size: 0.8rem;
+}
+
+.tutorial-steps li[data-state='done'] {
+  color: #6fdc8c;
+}
+
+.tutorial-steps li[data-state='current'] {
+  color: #ecebf2;
+  font-weight: 600;
+}
+
+.tutorial-panel button {
+  border-color: rgb(255 255 255 / 0.3);
+  background: #1f1e27;
+  color: #ecebf2;
+}
+
+.tutorial-panel button.primary {
+  border-color: #ff4f8b;
+  background: #ff4f8b;
+  color: #16151c;
+}
+
+/* The Stream's chat (pirate radio): the audience when nobody is in the room. */
+.stream-chat {
+  display: grid;
+  gap: 0.4rem;
+  width: min(16rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.82);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.stream-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b9b7c8;
+}
+
+.stream-live {
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.25rem;
+  background: #e5484d;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stream-chat-lines {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stream-chat-name {
+  color: #7fd4ff;
+  font-weight: 600;
+}
+
+.stream-chat-lines [data-kind='request'] {
+  color: #ffd166;
+}
+
+/*
+ * Touch play on a phone (#122): a short touch screen, such as a phone held
+ * sideways. The Booth fits the screen instead of scrolling, the hint (which
+ * the info page repeats) gives way to the gear, and the HUD shrinks so it
+ * doesn't cover the Decks.
+ */
+@media (pointer: coarse) and (max-height: 32rem) {
+  .booth3d {
+    min-height: 0;
+  }
+
+  .booth3d-hint {
+    display: none;
+  }
+
+  .booth3d-hud {
+    inset: 0.4rem 0.4rem auto;
+    gap: 0.4rem;
+    zoom: 0.6;
+  }
+
+  .extras-hud {
+    zoom: 0.6;
+  }
+}
+
+/* Deck Focus and the keyboard shortcuts button (PRD §3.5). Over the dark 3D room in either theme, so dark colours. */
+.deck-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.85rem;
+}
+
+.deck-focus-label {
+  color: #b9b7c8;
+}
+
+.deck-focus button {
+  border-color: #3a3946;
+  background: #16151d;
+  color: #ecebf2;
+  font-size: 0.85rem;
+}
+
+.deck-focus kbd {
+  border-color: #3a3946;
+  background: #0d0d12;
+  color: #ecebf2;
+}
+
+/* The Deck with Deck Focus is marked by a ▶ and bold text, not only its colour. */
+.deck-focus-deck[aria-pressed='true'] {
+  border-color: #ff4f8b;
+  background: rgb(255 79 139 / 0.18);
+  font-weight: 700;
+}
+
+.deck-focus-notice {
+  flex-basis: 100%;
+  margin: 0;
+  color: #ffd166;
+}
+
+.deck-focus-notice:empty {
+  display: none;
+}
+
+.shortcuts-overlay,
+.midi-screen {
+  width: min(48rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
+}
+
+.shortcuts-overlay::backdrop,
+.midi-screen::backdrop {
+  background: rgb(11 10 16 / 0.6);
+}
+
+.shortcuts-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.shortcuts-overlay-header h2 {
+  margin: 0;
+}
+
+.shortcuts-overlay-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.shortcuts-overlay-groups h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.shortcuts-table th,
+.shortcuts-table td {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.shortcuts-table thead th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.shortcuts-table td:first-child {
+  white-space: nowrap;
+}
+
+.midi-field {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 24rem;
+}
+
+.midi-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.midi-table tbody th {
+  font-weight: 400;
+}
+
+.midi-table tr[data-learning] {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.midi-actions {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.midi-ticks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.5rem;
+}
+
+.midi-ticks input {
+  width: 5.5rem;
+}
+
+.midi-last {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Photo Mode and the recorder (PRD §8.6, §11, #112, #113), at the Booth's bottom right, opposite the Sampler. Dark over the 3D room in either theme, like the rest of the HUD. */
+.capture-corner {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.5rem);
+  pointer-events: none;
+}
+
+.capture-corner > * {
+  pointer-events: auto;
+}
+
+.capture-corner .photo-open {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(13 13 18 / 0.94);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.booth3d[data-photo] .capture-corner {
+  display: none;
+}
+
+.recording-hud {
+  display: grid;
+  gap: 0.45rem;
+  width: min(19rem, 100%);
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.94);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.recording-hud-closed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  padding: 0.35rem;
+}
+
+.recording-hud-closed .recording-live {
+  padding: 0 0.3rem;
+}
+
+.recording-open {
+  font-weight: 600;
+}
+
+.recording-hud .recording-close {
+  padding: 0 0.45rem;
+  line-height: 1.4;
+}
+
+.recording-hud button {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
+  color: #ecebf2;
+  font-size: 0.8rem;
+}
+
+.recording-hud button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.recording-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recording-heading .recording-close {
+  margin-left: auto;
+}
+
+.recording-label {
+  margin: 0;
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.recording-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.recording-elapsed {
+  font-variant-numeric: tabular-nums;
+}
+
+.recording-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #ff3b3b;
+  animation: recording-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes recording-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording-dot {
+    animation: none;
+  }
+}
+
+.recording-hud .recording-stop {
+  border-color: #ff3b3b;
+  font-weight: 600;
+}
+
+.recording-formats {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.recording-formats label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.recording-hud .muted,
+.recording-note {
+  margin: 0;
+  color: #b9b7c8;
+}
+
+.recording-error {
+  margin: 0;
+  color: #ff8a8a;
+}
+
+.recording-files {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recording-file {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.recording-file-name {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.recording-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.set-captures .recording-files {
+  padding-left: 0;
+}
+
+.set-captures p {
+  margin: 0;
+}
+
+/* Photo Mode (PRD §8.6, #113): the whole view is the viewfinder; the toolbar sits at the bottom. */
+.photo-viewfinder {
+  /* No z-index: it paints over the canvas and under the HUD, by document order. */
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25);
+}
+
+.photo-viewfinder:active {
+  cursor: grabbing;
+}
+
+.photo-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.9);
+  color: #ecebf2;
+  font-size: 0.8rem;
+  transform: translateX(-50%);
+}
+
+.photo-toolbar button {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
+  color: #ecebf2;
+  font-size: 0.8rem;
+}
+
+.photo-toolbar button[aria-pressed='true'] {
+  border-color: #7fd4ff;
+  background: rgb(127 212 255 / 0.2);
+}
+
+.photo-toolbar button.primary {
+  border-color: #ff4f8b;
+  background: #ff4f8b;
+  color: #16151c;
+  font-weight: 600;
+}
+
+.photo-label {
+  margin: 0;
+  color: #b9b7c8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.photo-hint,
+.photo-status {
+  margin: 0;
+  color: #b9b7c8;
+}
+
+.photo-status:empty {
+  display: none;
+}
+
+.photo-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.photo-show-hud {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  border-color: rgb(255 255 255 / 0.25);
+  background: rgb(13 13 18 / 0.5);
+  color: #ecebf2;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.photo-show-hud:hover,
+.photo-show-hud:focus-visible {
+  opacity: 1;
+}
+
+/* In Photo Mode the Booth's own hints and the Sampler step aside; hiding the HUD clears everything but the shot. */
+.booth3d[data-photo] .booth3d-hint,
+.booth3d[data-photo] .extras-hud {
+  display: none;
+}
+
+.booth3d[data-photo='hud-hidden'] :is(.booth3d-hud, .booth3d-errors, .booth3d-notice, .achievement-toast-region) {
+  display: none;
+}
+
+/* Random Events (#118): what has happened, and the button that recovers from it. */
+.random-event-region {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 4;
+  translate: -50% -50%;
+  width: min(24rem, calc(100% - 2rem));
+  pointer-events: none;
+}
+
+.random-event,
+.random-event-recovered {
+  pointer-events: auto;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #ffb347;
+  border-radius: 0.5rem;
+  background: rgb(13 13 18 / 0.94);
+  color: #ecebf2;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.45);
+}
+
+.random-event {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.random-event-name {
+  color: #ffb347;
+  font-size: 1.05rem;
+}
+
+.random-event-description {
+  margin: 0;
+  color: #c9c7d6;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.random-event-recovered {
+  border-color: var(--line);
+  text-align: center;
+}
+
+/* A power cut darkens the room over most of a second: a slow change, never a flash (ADR-0016). */
+.power-cut-dark {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+
+.power-cut-dark[data-on='true'] {
+  opacity: 0.82;
+}
+
+/* The Achievements page (#/achievements): each Achievement's 3D medal beside its details, dulled to greyscale until it is unlocked. */
+.app-main:has(> .achievements-page) {
+  width: 100%;
+  max-width: 72rem;
+}
+
+.achievements-page {
+  display: grid;
+  gap: 2rem;
+}
+
+.achievements-head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.achievements-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.achievements-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.achievements-count {
+  margin: 0;
+  color: var(--muted);
+}
+
+.achievements-count strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.achievements-meter {
+  width: min(100%, 24rem);
+  height: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  appearance: none;
+}
+
+.achievements-meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.achievements-meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.achievements-meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.achievements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.achievement[data-unlocked] {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background:
+    radial-gradient(circle at 4.5rem 50%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 9rem),
+    var(--surface);
+}
+
+.achievement-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0.6rem 0.8rem rgb(0 0 0 / 0.35));
+  transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+}
+
+/* Not yet earned: one dull colour. */
+.achievement:not([data-unlocked]) .achievement-art {
+  filter: grayscale(1) brightness(0.6) contrast(0.85);
+  opacity: 0.7;
+}
+
+.achievement[data-unlocked]:hover .achievement-art {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.achievement-info {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.achievement-info h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.achievement-info p {
+  margin: 0;
+}
+
+.achievement:not([data-unlocked]) .achievement-info h2,
+.achievement:not([data-unlocked]) .achievement-info p {
+  color: var(--muted);
+}
+
+.achievement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.achievement-tier,
+.achievement-status {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.achievement[data-tier='bronze'] .achievement-tier {
+  color: #c98a5a;
+}
+
+.achievement[data-tier='silver'] .achievement-tier {
+  color: #b9bfca;
+}
+
+.achievement[data-tier='gold'] .achievement-tier {
+  color: #e8b547;
+}
+
+.achievement:not([data-unlocked]) .achievement-tier {
+  color: var(--muted);
+}
+
+.achievement[data-unlocked] .achievement-status {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.achievement-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 40rem) {
+  .achievement {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .achievement[data-tier='bronze'] .achievement-tier {
+    color: #8a5326;
+  }
+
+  .achievement[data-tier='silver'] .achievement-tier {
+    color: #5d6470;
+  }
+
+  .achievement[data-tier='gold'] .achievement-tier {
+    color: #8a6400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-art {
+    transition: none;
+  }
+
+  .achievement[data-unlocked]:hover .achievement-art {
+    transform: none;
+  }
+}
+
+/* The way home from game mode: the HUD's Home link, since the app header is hidden while a Set plays. */
+.booth3d-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.booth3d-home-link:hover,
+.booth3d-home-link:focus-visible {
+  background: rgb(40 40 52 / 0.9);
+}
+
+/* The Laser Show switch: lights off, lasers on. */
+.booth3d-laser-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  width: fit-content;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(13 13 18 / 0.78);
+  color: #ecebf2;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booth3d-laser-show:hover,
+.booth3d-laser-show:focus-visible {
+  background: rgb(40 40 52 / 0.9);
+}
+
+.booth3d-laser-show[aria-pressed='true'] {
+  border-color: #2bff5a;
+  box-shadow: 0 0 0.6rem rgb(43 255 90 / 0.55);
+}
+
+.booth3d-laser-show-icon {
+  width: 1rem;
+  height: 2px;
+  background: linear-gradient(90deg, #ff2a6d, #2bff5a, #4ea8ff);
+  transform: rotate(-20deg);
+}
+
+/* The Settings page (`#/settings`): photosensitivity options and Progress export and import. */
+.app-main:has(> .settings-page) {
+  width: 100%;
+  max-width: 44rem;
+}
+
+.settings-page {
+  display: grid;
+  gap: 2rem;
+}
+
+.settings-page-head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.settings-page-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.settings-page-head p {
+  margin: 0;
+}
+
+.settings-page-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.settings-page-section {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+.settings-page-section h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.settings-page-section > p {
+  margin: 0;
+}
+
+.settings-page .settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.settings-page .settings-hint {
+  margin-top: -0.4rem;
+  font-size: 0.85rem;
+}
+
+.settings-page .difficulty-picker .select-button,
+.booth3d-settings .select-button {
+  width: min(100%, 20rem);
+}
+
+/*
+ * "Set up your night" (#79, #81): a full-screen page before a Set, not a card
+ * over the Booth. On a laptop or desktop every choice is in view at once:
+ * a top bar (title and XP), three columns in the order the player decides
+ * (1 Mode, 2 Venue, 3 Booth and Cosmetics), and a footer with what the night
+ * will be and the start button. A column scrolls on its own if the window is
+ * short. Below 64rem the columns stack and the page scrolls, with the footer
+ * pinned to the bottom.
+ */
+.night-page {
+  --night-gutter: clamp(1rem, 2.5vw, 2rem);
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(55rem 28rem at 0% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+    radial-gradient(45rem 26rem at 105% 110%, color-mix(in srgb, var(--wave-high) 12%, transparent), transparent 65%),
+    var(--bg);
+}
+
+.night {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding-bottom: var(--site-footer-height, 0px);
+  color: var(--fg);
+}
+
+.night p {
+  margin: 0;
+}
+
+/* The top bar: the title, and the XP towards the next unlock. */
+.night-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.9rem var(--night-gutter) 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.night-heading {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.night-eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.night .set-menu-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.night .career {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 30rem);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.career-xp {
+  display: grid;
+  flex: none;
+  line-height: 1.1;
+}
+
+.career-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.career-xp strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-next {
+  display: grid;
+  flex: 1;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+
+.career-xp-meter {
+  width: 100%;
+  height: 0.45rem;
+  accent-color: var(--accent);
+}
+
+/* The three columns. */
+.night-grid {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1.5fr) minmax(19rem, 1fr);
+  min-height: 0;
+}
+
+.night-col {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 1rem var(--night-gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.night-col + .night-col {
+  border-left: 1px solid var(--line);
+}
+
+.night-col-wide {
+  grid-column: span 2;
+}
+
+.night fieldset {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.night legend {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.night-step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.night-subheading {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.night-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.night-field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.night-field .select-button {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.night-field-hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Every option card hides its native radio or checkbox visually and shows the choice with its border instead; the focus ring goes on the card. */
+.mode-option,
+.venue-option,
+.cosmetic-option {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.mode-option input,
+.venue-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.mode-option:hover,
+.venue-option:hover:not(:has(input:disabled)),
+.cosmetic-option:hover:not(:has(input:disabled)) {
+  border-color: color-mix(in srgb, var(--fg) 35%, var(--line));
+}
+
+.mode-option[data-checked='true'],
+.venue-option[data-checked='true'],
+.cosmetic-option[data-checked='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.mode-option:has(input:focus-visible),
+.venue-option:has(input:focus-visible),
+.cosmetic-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 1. Mode */
+.mode-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  font-weight: 600;
+}
+
+.mode-option .mode-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+.mode-option[data-checked='true'] .mode-icon {
+  color: var(--accent);
+}
+
+.mode-about {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* The first-launch Tutorial offer, above the Modes. */
+.night .tutorial-offer {
+  gap: 0.4rem;
+  padding: 0.8rem 0.9rem;
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.night .tutorial-offer h2 {
+  font-size: 0.95rem;
+}
+
+.night .tutorial-offer p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.night .tutorial-offer-actions button {
+  min-height: 2.5rem;
+}
+
+/* 2. Venue */
+.venue-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+.venue-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.venue-more {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.venue-option {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  height: 100%;
+  min-height: 3.6rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.venue-option:has(input:disabled) {
+  border-style: dashed;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.venue-option-name {
+  display: flex;
+  align-items: start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.venue-option-title {
+  min-width: 0;
+}
+
+.venue-option:has(input:disabled) .venue-option-name {
+  color: var(--muted);
+}
+
+.venue-rung {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.venue-option[data-checked='true'] .venue-rung {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.venue-season {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.venue-option-detail {
+  align-self: end;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.venue-reputation {
+  display: grid;
+  grid-template-columns: auto minmax(2rem, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.venue-reputation strong {
+  color: var(--fg);
+}
+
+.venue-reputation .reputation-meter {
+  height: 0.3rem;
+}
+
+.venue-locked {
+  display: flex;
+  align-items: start;
+  gap: 0.3rem;
+  color: var(--muted);
+}
+
+.venue-locked .lock-icon,
+.cosmetic-detail .lock-icon {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.05rem;
+}
+
+.venue-about {
+  padding: 0.65rem 0.8rem;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.venue-about strong {
+  color: var(--fg);
+}
+
+/* 2. Today's Daily Challenge, in place of the Venue. */
+.night .daily-challenge {
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.night .daily-challenge h3 {
+  font-size: 1rem;
+}
+
+.night .daily-challenge-tracks li {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.night .daily-challenge-tracks {
+  gap: 0.35rem;
+}
+
+/* 2–3. The Tutorial, in place of the Venue and the Booth. */
+.night .tutorial-about {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.tutorial-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tutorial-step;
+}
+
+.tutorial-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  counter-increment: tutorial-step;
+}
+
+.tutorial-steps li::before {
+  content: counter(tutorial-step);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+/* 3. Booth and Cosmetics */
+.night-col-booth {
+  gap: 1.25rem;
+}
+
+.booth-builder-fields {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* The gear's labels sit beside their dropdowns, to keep the column short. */
+.booth-builder-fields .night-field {
+  grid-template-columns: 8.25rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.legend-note {
+  flex: 1;
+  min-width: 0;
+  text-align: end;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* The two sampler slots: side by side, each with a small caption. */
+.booth-builder-fields .night-field-samplers {
+  align-items: end;
+}
+
+.night-field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.night-field-side {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.night-field-caption {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.night-field-side .select-button {
+  width: 100%;
+  min-height: 2.75rem;
+}
+
+.booth-builder-fields .night-field-samplers > .night-field-label {
+  align-self: end;
+  padding-bottom: 0.8rem;
+}
+
+.cosmetics-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cosmetic-option {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.1rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.cosmetic-option input {
+  grid-row: span 2;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.cosmetic-option:has(input:disabled) {
+  border-style: dashed;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.cosmetic-swatch {
+  grid-row: span 2;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  border-radius: 0.4rem;
+}
+
+.cosmetic-preview {
+  grid-row: span 2;
+  width: 4.5rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
+  border-radius: 0.45rem;
+  background: radial-gradient(circle at 50% 40%, #2a2b36, #0d0d12);
+}
+
+.cosmetic-option:has(input:disabled) .cosmetic-swatch,
+.cosmetic-option:has(input:disabled) .cosmetic-preview {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.cosmetic-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cosmetic-option:has(input:disabled) .cosmetic-name {
+  color: var(--muted);
+}
+
+.cosmetic-slot {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cosmetic-detail {
+  display: flex;
+  align-items: start;
+  gap: 0.3rem;
+  grid-column: 3;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* The footer: what the night will be, then the start button. */
+.night-actions {
+  position: sticky;
+  bottom: var(--site-footer-height, 0px);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.85rem var(--night-gutter);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.night-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+}
+
+.night-summary div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.night-summary dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.night-summary dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.night-summary-change {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.night-start {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.night-start p {
+  max-width: 26rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: end;
+}
+
+.night .start-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 0.4rem 1.5rem color-mix(in srgb, var(--accent) 35%, transparent);
+  transition:
+    translate 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.night .start-button:hover:not(:disabled) {
+  translate: 0 -1px;
+  box-shadow: 0 0.6rem 2rem color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.night .start-button .arrow-icon {
+  transition: translate 150ms ease;
+}
+
+.night .start-button:hover:not(:disabled) .arrow-icon {
+  translate: 3px 0;
+}
+
+/* A tablet or phone: the columns stack and the whole page scrolls. */
+@media (max-width: 64rem) {
+  .night-page {
+    overflow-y: auto;
+  }
+
+  .night {
+    display: block;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .night-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .night-col {
+    overflow: visible;
+  }
+
+  .night-col-venue {
+    grid-column: span 1;
+  }
+
+  .night-col-booth,
+  .night-col-wide {
+    grid-column: 1 / -1;
+    border-left: 0 !important;
+    border-top: 1px solid var(--line);
+  }
+
+  .night-col-booth .booth-builder-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .venue-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .night-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .night-col + .night-col {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .night .career {
+    width: 100%;
+  }
+
+  .venue-more {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .night-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .night-summary {
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .night-start p {
+    display: none;
+  }
+
+  .night .start-button {
+    flex: 1;
+  }
+}
+
+/* A short window: the tighter spacing keeps every choice in view. */
+@media (min-width: 64.01rem) and (max-height: 50rem) {
+  .night-eyebrow,
+  .night-start p {
+    display: none;
+  }
+
+  .mode-option {
+    min-height: 2.4rem;
+    padding-block: 0.35rem;
+  }
+
+  .night .tutorial-offer p {
+    display: none;
+  }
+
+  .venue-option {
+    min-height: 0;
+    padding-block: 0.4rem;
+  }
+
+  .cosmetic-option {
+    padding-block: 0.35rem;
+  }
+
+  .night-col {
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+  }
+
+  .night-col-booth {
+    gap: 1rem;
+  }
+
+  .night-actions {
+    padding-block: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-option,
+  .venue-option,
+  .cosmetic-option,
+  .night .start-button,
+  .night .start-button .arrow-icon {
+    transition: none;
+  }
+}

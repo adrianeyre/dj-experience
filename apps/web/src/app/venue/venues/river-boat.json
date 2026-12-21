@@ -1,0 +1,3353 @@
+{
+  "id": "river-boat",
+  "name": "the River Boat",
+  "environment": {
+    "background": "#060c1c",
+    "fog": {
+      "colour": "#0a1428",
+      "near": 22,
+      "far": 130
+    },
+    "ambient": {
+      "colour": "#4a5a8a",
+      "intensity": 0.32
+    },
+    "occlusion": 0.3,
+    "parts": [
+      {
+        "name": "Booth platform",
+        "position": [
+          0,
+          -0.3,
+          1.415
+        ],
+        "size": [
+          9.2,
+          0.6,
+          4.35
+        ],
+        "colour": "#3a2a1e"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#1a1410"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#ffb860",
+        "glow": true
+      },
+      {
+        "name": "teak deck",
+        "position": [
+          0,
+          -0.625,
+          -3.7
+        ],
+        "size": [
+          9.2,
+          0.05,
+          14.6
+        ],
+        "colour": "#6a4428"
+      },
+      {
+        "name": "hull left",
+        "position": [
+          -4.6,
+          -1.7,
+          -3.7
+        ],
+        "size": [
+          0.12,
+          2.2,
+          14.6
+        ],
+        "colour": "#141c30"
+      },
+      {
+        "name": "hull stripe left",
+        "position": [
+          -4.67,
+          -0.95,
+          -3.7
+        ],
+        "size": [
+          0.02,
+          0.12,
+          14.6
+        ],
+        "colour": "#e8e8f0"
+      },
+      {
+        "name": "hull waterline left",
+        "position": [
+          -4.67,
+          -2.35,
+          -3.7
+        ],
+        "size": [
+          0.02,
+          0.1,
+          14.6
+        ],
+        "colour": "#a02a2a"
+      },
+      {
+        "name": "bow deck left",
+        "position": [
+          -1.15,
+          -0.625,
+          -13.5
+        ],
+        "size": [
+          4.6,
+          0.05,
+          6.115
+        ],
+        "colour": "#6a4428",
+        "rotationY": -42.614
+      },
+      {
+        "name": "bow hull left",
+        "position": [
+          -2.3,
+          -1.7,
+          -13.5
+        ],
+        "size": [
+          0.12,
+          2.2,
+          6.794
+        ],
+        "colour": "#141c30",
+        "rotationY": -42.614
+      },
+      {
+        "name": "bow rail left",
+        "position": [
+          -2.3,
+          0.4,
+          -13.5
+        ],
+        "size": [
+          0.06,
+          0.06,
+          6.794
+        ],
+        "colour": "#d8d8e0",
+        "rotationY": -42.614
+      },
+      {
+        "name": "bow rope light left",
+        "position": [
+          -2.3,
+          0.46,
+          -13.5
+        ],
+        "size": [
+          0.04,
+          0.04,
+          6.794
+        ],
+        "colour": "#ffb860",
+        "rotationY": -42.614,
+        "glow": true
+      },
+      {
+        "name": "top rail left",
+        "position": [
+          -4.55,
+          0.4,
+          -3.7
+        ],
+        "size": [
+          0.06,
+          0.06,
+          10.2
+        ],
+        "colour": "#d8d8e0"
+      },
+      {
+        "name": "mid rail left",
+        "position": [
+          -4.55,
+          -0.1,
+          -3.7
+        ],
+        "size": [
+          0.03,
+          0.03,
+          10.2
+        ],
+        "colour": "#9a9aa6"
+      },
+      {
+        "name": "rope light left",
+        "position": [
+          -4.55,
+          0.46,
+          -3.7
+        ],
+        "size": [
+          0.04,
+          0.04,
+          10.2
+        ],
+        "colour": "#ffb860",
+        "glow": true
+      },
+      {
+        "name": "lifebuoy left 0",
+        "position": [
+          -4.48,
+          0.0,
+          -3.0
+        ],
+        "size": [
+          0.1,
+          0.62,
+          0.62
+        ],
+        "colour": "#ff5a1f",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy left 0 middle",
+        "position": [
+          -4.43,
+          0.0,
+          -3.0
+        ],
+        "size": [
+          0.04,
+          0.3,
+          0.3
+        ],
+        "colour": "#0c1222",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy left 1",
+        "position": [
+          -4.48,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          0.1,
+          0.62,
+          0.62
+        ],
+        "colour": "#ff5a1f",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy left 1 middle",
+        "position": [
+          -4.43,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          0.04,
+          0.3,
+          0.3
+        ],
+        "colour": "#0c1222",
+        "shape": "sphere"
+      },
+      {
+        "name": "light pole left 0",
+        "position": [
+          -4.35,
+          1.0,
+          -1.1
+        ],
+        "size": [
+          0.08,
+          3.2,
+          0.08
+        ],
+        "colour": "#2a2a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "light pole left 1",
+        "position": [
+          -4.35,
+          1.0,
+          -10.6
+        ],
+        "size": [
+          0.08,
+          3.2,
+          0.08
+        ],
+        "colour": "#2a2a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "speaker stack left",
+        "position": [
+          -4.0,
+          0.55,
+          -0.5
+        ],
+        "size": [
+          0.7,
+          1.1,
+          0.6
+        ],
+        "colour": "#0c0c10"
+      },
+      {
+        "name": "hull right",
+        "position": [
+          4.6,
+          -1.7,
+          -3.7
+        ],
+        "size": [
+          0.12,
+          2.2,
+          14.6
+        ],
+        "colour": "#141c30"
+      },
+      {
+        "name": "hull stripe right",
+        "position": [
+          4.67,
+          -0.95,
+          -3.7
+        ],
+        "size": [
+          0.02,
+          0.12,
+          14.6
+        ],
+        "colour": "#e8e8f0"
+      },
+      {
+        "name": "hull waterline right",
+        "position": [
+          4.67,
+          -2.35,
+          -3.7
+        ],
+        "size": [
+          0.02,
+          0.1,
+          14.6
+        ],
+        "colour": "#a02a2a"
+      },
+      {
+        "name": "bow deck right",
+        "position": [
+          1.15,
+          -0.625,
+          -13.5
+        ],
+        "size": [
+          4.6,
+          0.05,
+          6.115
+        ],
+        "colour": "#6a4428",
+        "rotationY": 42.614
+      },
+      {
+        "name": "bow hull right",
+        "position": [
+          2.3,
+          -1.7,
+          -13.5
+        ],
+        "size": [
+          0.12,
+          2.2,
+          6.794
+        ],
+        "colour": "#141c30",
+        "rotationY": 42.614
+      },
+      {
+        "name": "bow rail right",
+        "position": [
+          2.3,
+          0.4,
+          -13.5
+        ],
+        "size": [
+          0.06,
+          0.06,
+          6.794
+        ],
+        "colour": "#d8d8e0",
+        "rotationY": 42.614
+      },
+      {
+        "name": "bow rope light right",
+        "position": [
+          2.3,
+          0.46,
+          -13.5
+        ],
+        "size": [
+          0.04,
+          0.04,
+          6.794
+        ],
+        "colour": "#ffb860",
+        "rotationY": 42.614,
+        "glow": true
+      },
+      {
+        "name": "top rail right",
+        "position": [
+          4.55,
+          0.4,
+          -3.7
+        ],
+        "size": [
+          0.06,
+          0.06,
+          10.2
+        ],
+        "colour": "#d8d8e0"
+      },
+      {
+        "name": "mid rail right",
+        "position": [
+          4.55,
+          -0.1,
+          -3.7
+        ],
+        "size": [
+          0.03,
+          0.03,
+          10.2
+        ],
+        "colour": "#9a9aa6"
+      },
+      {
+        "name": "rope light right",
+        "position": [
+          4.55,
+          0.46,
+          -3.7
+        ],
+        "size": [
+          0.04,
+          0.04,
+          10.2
+        ],
+        "colour": "#ffb860",
+        "glow": true
+      },
+      {
+        "name": "lifebuoy right 0",
+        "position": [
+          4.48,
+          0.0,
+          -3.0
+        ],
+        "size": [
+          0.1,
+          0.62,
+          0.62
+        ],
+        "colour": "#ff5a1f",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy right 0 middle",
+        "position": [
+          4.43,
+          0.0,
+          -3.0
+        ],
+        "size": [
+          0.04,
+          0.3,
+          0.3
+        ],
+        "colour": "#0c1222",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy right 1",
+        "position": [
+          4.48,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          0.1,
+          0.62,
+          0.62
+        ],
+        "colour": "#ff5a1f",
+        "shape": "sphere"
+      },
+      {
+        "name": "lifebuoy right 1 middle",
+        "position": [
+          4.43,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          0.04,
+          0.3,
+          0.3
+        ],
+        "colour": "#0c1222",
+        "shape": "sphere"
+      },
+      {
+        "name": "light pole right 0",
+        "position": [
+          4.35,
+          1.0,
+          -1.1
+        ],
+        "size": [
+          0.08,
+          3.2,
+          0.08
+        ],
+        "colour": "#2a2a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "light pole right 1",
+        "position": [
+          4.35,
+          1.0,
+          -10.6
+        ],
+        "size": [
+          0.08,
+          3.2,
+          0.08
+        ],
+        "colour": "#2a2a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "speaker stack right",
+        "position": [
+          4.0,
+          0.55,
+          -0.5
+        ],
+        "size": [
+          0.7,
+          1.1,
+          0.6
+        ],
+        "colour": "#0c0c10"
+      },
+      {
+        "name": "stern hull",
+        "position": [
+          0,
+          -1.7,
+          3.6
+        ],
+        "size": [
+          9.2,
+          2.2,
+          0.12
+        ],
+        "colour": "#141c30"
+      },
+      {
+        "name": "festoon bulb left 0",
+        "position": [
+          -4.35,
+          2.55,
+          -1.1
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 1",
+        "position": [
+          -3.756,
+          2.345,
+          -2.156
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 2",
+        "position": [
+          -3.161,
+          2.164,
+          -3.211
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 3",
+        "position": [
+          -2.567,
+          2.03,
+          -4.267
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 4",
+        "position": [
+          -1.972,
+          1.959,
+          -5.322
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 5",
+        "position": [
+          -1.378,
+          1.959,
+          -6.378
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 6",
+        "position": [
+          -0.783,
+          2.03,
+          -7.433
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 7",
+        "position": [
+          -0.189,
+          2.164,
+          -8.489
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 8",
+        "position": [
+          0.406,
+          2.345,
+          -9.544
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb left 9",
+        "position": [
+          1.0,
+          2.55,
+          -10.6
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 0",
+        "position": [
+          4.35,
+          2.55,
+          -1.1
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 1",
+        "position": [
+          3.756,
+          2.345,
+          -2.156
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 2",
+        "position": [
+          3.161,
+          2.164,
+          -3.211
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 3",
+        "position": [
+          2.567,
+          2.03,
+          -4.267
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 4",
+        "position": [
+          1.972,
+          1.959,
+          -5.322
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 5",
+        "position": [
+          1.378,
+          1.959,
+          -6.378
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 6",
+        "position": [
+          0.783,
+          2.03,
+          -7.433
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 7",
+        "position": [
+          0.189,
+          2.164,
+          -8.489
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ff9a5a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 8",
+        "position": [
+          -0.406,
+          2.345,
+          -9.544
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffe9b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "festoon bulb right 9",
+        "position": [
+          -1.0,
+          2.55,
+          -10.6
+        ],
+        "size": [
+          0.1,
+          0.13,
+          0.1
+        ],
+        "colour": "#ffcf8a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "wheelhouse",
+        "position": [
+          0,
+          0.5,
+          -12.6
+        ],
+        "size": [
+          3.8,
+          2.2,
+          2.6
+        ],
+        "colour": "#e8e4dc"
+      },
+      {
+        "name": "wheelhouse roof",
+        "position": [
+          0,
+          1.68,
+          -12.6
+        ],
+        "size": [
+          4.1,
+          0.16,
+          2.9
+        ],
+        "colour": "#141c30"
+      },
+      {
+        "name": "wheelhouse windows",
+        "position": [
+          0,
+          0.9,
+          -11.29
+        ],
+        "size": [
+          3.2,
+          0.55,
+          0.02
+        ],
+        "colour": "#ffd89a",
+        "glow": true
+      },
+      {
+        "name": "wheelhouse door",
+        "position": [
+          1.2,
+          0.25,
+          -11.29
+        ],
+        "size": [
+          0.7,
+          1.6,
+          0.02
+        ],
+        "colour": "#2a2a34"
+      },
+      {
+        "name": "mast",
+        "position": [
+          0,
+          3.0,
+          -12.6
+        ],
+        "size": [
+          0.1,
+          2.6,
+          0.1
+        ],
+        "colour": "#d8d8e0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "mast light",
+        "position": [
+          0,
+          4.35,
+          -12.6
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.14
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "port light",
+        "position": [
+          -2.0,
+          1.4,
+          -12.0
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#ff2a2a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "starboard light",
+        "position": [
+          2.0,
+          1.4,
+          -12.0
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#2aff6a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bow flagpole",
+        "position": [
+          0,
+          0.8,
+          -15.4
+        ],
+        "size": [
+          0.05,
+          2.8,
+          0.05
+        ],
+        "colour": "#d8d8e0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bow flag",
+        "position": [
+          0.35,
+          1.9,
+          -15.4
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.02
+        ],
+        "colour": "#c8202a"
+      },
+      {
+        "name": "funnel",
+        "position": [
+          2.6,
+          1.6,
+          2.6
+        ],
+        "size": [
+          0.9,
+          3.2,
+          0.9
+        ],
+        "colour": "#e8e4dc",
+        "shape": "cylinder"
+      },
+      {
+        "name": "funnel band",
+        "position": [
+          2.6,
+          2.6,
+          2.6
+        ],
+        "size": [
+          0.94,
+          0.4,
+          0.94
+        ],
+        "colour": "#c8202a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "funnel top",
+        "position": [
+          2.6,
+          3.3,
+          2.6
+        ],
+        "size": [
+          0.94,
+          0.3,
+          0.94
+        ],
+        "colour": "#101014",
+        "shape": "cylinder"
+      },
+      {
+        "name": "stern flagpole",
+        "position": [
+          -3.6,
+          1.6,
+          3.3
+        ],
+        "size": [
+          0.05,
+          3.2,
+          0.05
+        ],
+        "colour": "#d8d8e0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "stern flag",
+        "position": [
+          -3.25,
+          2.9,
+          3.3
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.02
+        ],
+        "colour": "#1f3aa0"
+      },
+      {
+        "name": "deck bar",
+        "position": [
+          -4.0,
+          -0.05,
+          -6.0
+        ],
+        "size": [
+          0.6,
+          1.1,
+          2.6
+        ],
+        "colour": "#1a1410"
+      },
+      {
+        "name": "deck bar top",
+        "position": [
+          -4.0,
+          0.52,
+          -6.0
+        ],
+        "size": [
+          0.75,
+          0.05,
+          2.7
+        ],
+        "colour": "#c89a5a"
+      },
+      {
+        "name": "deck bar glow",
+        "position": [
+          -3.68,
+          -0.55,
+          -6.0
+        ],
+        "size": [
+          0.02,
+          0.04,
+          2.5
+        ],
+        "colour": "#ffb860",
+        "glow": true
+      },
+      {
+        "name": "river",
+        "position": [
+          0,
+          -2.65,
+          -40
+        ],
+        "size": [
+          160,
+          0.1,
+          160
+        ],
+        "colour": "#0b1a33"
+      },
+      {
+        "name": "reflection left 0",
+        "position": [
+          -21.5,
+          -2.59,
+          -10.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffcf8a",
+        "glow": true
+      },
+      {
+        "name": "reflection left 1",
+        "position": [
+          -21.5,
+          -2.59,
+          -26.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffe0a0",
+        "glow": true
+      },
+      {
+        "name": "reflection left 2",
+        "position": [
+          -21.5,
+          -2.59,
+          -42.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#a8c8ff",
+        "glow": true
+      },
+      {
+        "name": "reflection left 3",
+        "position": [
+          -21.5,
+          -2.59,
+          -58.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffb070",
+        "glow": true
+      },
+      {
+        "name": "reflection left 4",
+        "position": [
+          -21.5,
+          -2.59,
+          6.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffcf8a",
+        "glow": true
+      },
+      {
+        "name": "reflection right 0",
+        "position": [
+          21.5,
+          -2.59,
+          -10.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffcf8a",
+        "glow": true
+      },
+      {
+        "name": "reflection right 1",
+        "position": [
+          21.5,
+          -2.59,
+          -26.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffe0a0",
+        "glow": true
+      },
+      {
+        "name": "reflection right 2",
+        "position": [
+          21.5,
+          -2.59,
+          -42.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#a8c8ff",
+        "glow": true
+      },
+      {
+        "name": "reflection right 3",
+        "position": [
+          21.5,
+          -2.59,
+          -58.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffb070",
+        "glow": true
+      },
+      {
+        "name": "reflection right 4",
+        "position": [
+          21.5,
+          -2.59,
+          6.0
+        ],
+        "size": [
+          0.25,
+          0.01,
+          8.0
+        ],
+        "colour": "#ffcf8a",
+        "glow": true
+      },
+      {
+        "name": "embankment wall left",
+        "position": [
+          -26.0,
+          -0.9,
+          -30
+        ],
+        "size": [
+          1.2,
+          3.4,
+          140
+        ],
+        "colour": "#3a3a40"
+      },
+      {
+        "name": "promenade left",
+        "position": [
+          -30.0,
+          0.7,
+          -30
+        ],
+        "size": [
+          7,
+          0.2,
+          140
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "embankment lamp left 0",
+        "position": [
+          -26.4,
+          3.3,
+          10
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 1",
+        "position": [
+          -26.4,
+          3.3,
+          -2
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 2",
+        "position": [
+          -26.4,
+          3.3,
+          -14
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 3",
+        "position": [
+          -26.4,
+          3.3,
+          -26
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 4",
+        "position": [
+          -26.4,
+          3.3,
+          -38
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 5",
+        "position": [
+          -26.4,
+          3.3,
+          -50
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp left 6",
+        "position": [
+          -26.4,
+          3.3,
+          -62
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "building left 0",
+        "position": [
+          -36.0,
+          6.8,
+          8
+        ],
+        "size": [
+          8,
+          12,
+          10
+        ],
+        "colour": "#141a2a"
+      },
+      {
+        "name": "building left 0 windows 0",
+        "position": [
+          -31.99,
+          2.6,
+          8
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 0 windows 1",
+        "position": [
+          -31.99,
+          5.6,
+          8
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building left 0 windows 2",
+        "position": [
+          -31.99,
+          8.6,
+          8
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 1",
+        "position": [
+          -40.0,
+          9.8,
+          -6
+        ],
+        "size": [
+          8,
+          18,
+          10
+        ],
+        "colour": "#1a2032"
+      },
+      {
+        "name": "building left 1 windows 0",
+        "position": [
+          -35.99,
+          2.6,
+          -6
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building left 1 windows 1",
+        "position": [
+          -35.99,
+          7.6,
+          -6
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 1 windows 2",
+        "position": [
+          -35.99,
+          12.6,
+          -6
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 2",
+        "position": [
+          -36.0,
+          5.3,
+          -20
+        ],
+        "size": [
+          8,
+          9,
+          10
+        ],
+        "colour": "#101624"
+      },
+      {
+        "name": "building left 2 windows 0",
+        "position": [
+          -31.99,
+          2.6,
+          -20
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 2 windows 1",
+        "position": [
+          -31.99,
+          4.6,
+          -20
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 2 windows 2",
+        "position": [
+          -31.99,
+          6.6,
+          -20
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building left 3",
+        "position": [
+          -40.0,
+          11.8,
+          -34
+        ],
+        "size": [
+          8,
+          22,
+          10
+        ],
+        "colour": "#141a2a"
+      },
+      {
+        "name": "building left 3 windows 0",
+        "position": [
+          -35.99,
+          2.6,
+          -34
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 3 windows 1",
+        "position": [
+          -35.99,
+          8.933,
+          -34
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building left 3 windows 2",
+        "position": [
+          -35.99,
+          15.267,
+          -34
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 4",
+        "position": [
+          -36.0,
+          7.8,
+          -48
+        ],
+        "size": [
+          8,
+          14,
+          10
+        ],
+        "colour": "#1a2032"
+      },
+      {
+        "name": "building left 4 windows 0",
+        "position": [
+          -31.99,
+          2.6,
+          -48
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building left 4 windows 1",
+        "position": [
+          -31.99,
+          6.267,
+          -48
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 4 windows 2",
+        "position": [
+          -31.99,
+          9.933,
+          -48
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 5",
+        "position": [
+          -40.0,
+          5.8,
+          -62
+        ],
+        "size": [
+          8,
+          10,
+          10
+        ],
+        "colour": "#101624"
+      },
+      {
+        "name": "building left 5 windows 0",
+        "position": [
+          -35.99,
+          2.6,
+          -62
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building left 5 windows 1",
+        "position": [
+          -35.99,
+          4.933,
+          -62
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building left 5 windows 2",
+        "position": [
+          -35.99,
+          7.267,
+          -62
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "embankment wall right",
+        "position": [
+          26.0,
+          -0.9,
+          -30
+        ],
+        "size": [
+          1.2,
+          3.4,
+          140
+        ],
+        "colour": "#3a3a40"
+      },
+      {
+        "name": "promenade right",
+        "position": [
+          30.0,
+          0.7,
+          -30
+        ],
+        "size": [
+          7,
+          0.2,
+          140
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "embankment lamp right 0",
+        "position": [
+          26.4,
+          3.3,
+          10
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 1",
+        "position": [
+          26.4,
+          3.3,
+          -2
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 2",
+        "position": [
+          26.4,
+          3.3,
+          -14
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 3",
+        "position": [
+          26.4,
+          3.3,
+          -26
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 4",
+        "position": [
+          26.4,
+          3.3,
+          -38
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 5",
+        "position": [
+          26.4,
+          3.3,
+          -50
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "embankment lamp right 6",
+        "position": [
+          26.4,
+          3.3,
+          -62
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "colour": "#ffd89a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "building right 0",
+        "position": [
+          36.0,
+          6.8,
+          2
+        ],
+        "size": [
+          8,
+          12,
+          10
+        ],
+        "colour": "#141a2a"
+      },
+      {
+        "name": "building right 0 windows 0",
+        "position": [
+          31.99,
+          2.6,
+          2
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 0 windows 1",
+        "position": [
+          31.99,
+          5.6,
+          2
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building right 0 windows 2",
+        "position": [
+          31.99,
+          8.6,
+          2
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 1",
+        "position": [
+          40.0,
+          9.8,
+          -12
+        ],
+        "size": [
+          8,
+          18,
+          10
+        ],
+        "colour": "#1a2032"
+      },
+      {
+        "name": "building right 1 windows 0",
+        "position": [
+          35.99,
+          2.6,
+          -12
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building right 1 windows 1",
+        "position": [
+          35.99,
+          7.6,
+          -12
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 1 windows 2",
+        "position": [
+          35.99,
+          12.6,
+          -12
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 2",
+        "position": [
+          36.0,
+          5.3,
+          -26
+        ],
+        "size": [
+          8,
+          9,
+          10
+        ],
+        "colour": "#101624"
+      },
+      {
+        "name": "building right 2 windows 0",
+        "position": [
+          31.99,
+          2.6,
+          -26
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 2 windows 1",
+        "position": [
+          31.99,
+          4.6,
+          -26
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 2 windows 2",
+        "position": [
+          31.99,
+          6.6,
+          -26
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building right 3",
+        "position": [
+          40.0,
+          11.8,
+          -40
+        ],
+        "size": [
+          8,
+          22,
+          10
+        ],
+        "colour": "#141a2a"
+      },
+      {
+        "name": "building right 3 windows 0",
+        "position": [
+          35.99,
+          2.6,
+          -40
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 3 windows 1",
+        "position": [
+          35.99,
+          8.933,
+          -40
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building right 3 windows 2",
+        "position": [
+          35.99,
+          15.267,
+          -40
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 4",
+        "position": [
+          36.0,
+          7.8,
+          -54
+        ],
+        "size": [
+          8,
+          14,
+          10
+        ],
+        "colour": "#1a2032"
+      },
+      {
+        "name": "building right 4 windows 0",
+        "position": [
+          31.99,
+          2.6,
+          -54
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "building right 4 windows 1",
+        "position": [
+          31.99,
+          6.267,
+          -54
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 4 windows 2",
+        "position": [
+          31.99,
+          9.933,
+          -54
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 5",
+        "position": [
+          40.0,
+          5.8,
+          -68
+        ],
+        "size": [
+          8,
+          10,
+          10
+        ],
+        "colour": "#101624"
+      },
+      {
+        "name": "building right 5 windows 0",
+        "position": [
+          35.99,
+          2.6,
+          -68
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#ffd08a",
+        "glow": true
+      },
+      {
+        "name": "building right 5 windows 1",
+        "position": [
+          35.99,
+          4.933,
+          -68
+        ],
+        "size": [
+          0.02,
+          0.45,
+          5.5
+        ],
+        "colour": "#ffe2a8",
+        "glow": true
+      },
+      {
+        "name": "building right 5 windows 2",
+        "position": [
+          35.99,
+          7.267,
+          -68
+        ],
+        "size": [
+          0.02,
+          0.45,
+          8.0
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "bridge deck",
+        "position": [
+          0,
+          7.4,
+          -62.0
+        ],
+        "size": [
+          62.0,
+          1.4,
+          5
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge parapet lights",
+        "position": [
+          0,
+          8.25,
+          -59.48
+        ],
+        "size": [
+          62.0,
+          0.16,
+          0.06
+        ],
+        "colour": "#ffd89a",
+        "glow": true
+      },
+      {
+        "name": "bridge pier 0",
+        "position": [
+          -25.4,
+          2.05,
+          -62.0
+        ],
+        "size": [
+          2.2,
+          9.3,
+          5.4
+        ],
+        "colour": "#7a7062"
+      },
+      {
+        "name": "bridge pier 1",
+        "position": [
+          -8.7,
+          2.05,
+          -62.0
+        ],
+        "size": [
+          2.2,
+          9.3,
+          5.4
+        ],
+        "colour": "#7a7062"
+      },
+      {
+        "name": "bridge pier 2",
+        "position": [
+          8.7,
+          2.05,
+          -62.0
+        ],
+        "size": [
+          2.2,
+          9.3,
+          5.4
+        ],
+        "colour": "#7a7062"
+      },
+      {
+        "name": "bridge pier 3",
+        "position": [
+          25.4,
+          2.05,
+          -62.0
+        ],
+        "size": [
+          2.2,
+          9.3,
+          5.4
+        ],
+        "colour": "#7a7062"
+      },
+      {
+        "name": "bridge arch 0 0",
+        "position": [
+          -9.698,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 1",
+        "position": [
+          -11.224,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 2",
+        "position": [
+          -13.972,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 3",
+        "position": [
+          -17.4,
+          6.6,
+          -62.0
+        ],
+        "size": [
+          3.982,
+          0.6,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 4",
+        "position": [
+          -20.828,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 5",
+        "position": [
+          -23.576,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 6",
+        "position": [
+          -25.102,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 0 reflection",
+        "position": [
+          -17.4,
+          -2.59,
+          -54.0
+        ],
+        "size": [
+          0.5,
+          0.01,
+          12
+        ],
+        "colour": "#ffd89a",
+        "glow": true
+      },
+      {
+        "name": "bridge arch 1 0",
+        "position": [
+          7.702,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 1",
+        "position": [
+          6.176,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 2",
+        "position": [
+          3.428,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 3",
+        "position": [
+          0.0,
+          6.6,
+          -62.0
+        ],
+        "size": [
+          3.982,
+          0.6,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 4",
+        "position": [
+          -3.428,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 5",
+        "position": [
+          -6.176,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 6",
+        "position": [
+          -7.702,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 1 reflection",
+        "position": [
+          0.0,
+          -2.59,
+          -54.0
+        ],
+        "size": [
+          0.5,
+          0.01,
+          12
+        ],
+        "colour": "#ffd89a",
+        "glow": true
+      },
+      {
+        "name": "bridge arch 2 0",
+        "position": [
+          25.102,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 1",
+        "position": [
+          23.576,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 2",
+        "position": [
+          20.828,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 3",
+        "position": [
+          17.4,
+          6.6,
+          -62.0
+        ],
+        "size": [
+          3.982,
+          0.6,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 4",
+        "position": [
+          13.972,
+          6.184,
+          -62.0
+        ],
+        "size": [
+          3.647,
+          1.411,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 5",
+        "position": [
+          11.224,
+          5.019,
+          -62.0
+        ],
+        "size": [
+          2.709,
+          2.061,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 6",
+        "position": [
+          9.698,
+          3.335,
+          -62.0
+        ],
+        "size": [
+          1.353,
+          2.422,
+          5.2
+        ],
+        "colour": "#8a8070"
+      },
+      {
+        "name": "bridge arch 2 reflection",
+        "position": [
+          17.4,
+          -2.59,
+          -54.0
+        ],
+        "size": [
+          0.5,
+          0.01,
+          12
+        ],
+        "colour": "#ffd89a",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 0",
+        "position": [
+          -20,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 1",
+        "position": [
+          -12,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 2",
+        "position": [
+          -4,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 3",
+        "position": [
+          4,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 4",
+        "position": [
+          12,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bridge lamp 5",
+        "position": [
+          20,
+          8.7,
+          -59.6
+        ],
+        "size": [
+          0.6,
+          0.7,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -2.0,
+          2.4,
+          -3.0
+        ],
+        "colour": "#ffcf8a",
+        "intensity": 1.3,
+        "range": 6
+      },
+      {
+        "position": [
+          2.0,
+          2.4,
+          -3.0
+        ],
+        "colour": "#ff9a5a",
+        "intensity": 1.2,
+        "range": 6
+      },
+      {
+        "position": [
+          -2.0,
+          2.4,
+          -8.5
+        ],
+        "colour": "#ff9a5a",
+        "intensity": 1.2,
+        "range": 6
+      },
+      {
+        "position": [
+          2.0,
+          2.4,
+          -8.5
+        ],
+        "colour": "#ffcf8a",
+        "intensity": 1.3,
+        "range": 6
+      },
+      {
+        "position": [
+          0,
+          0.9,
+          -10.399999999999999
+        ],
+        "colour": "#ffd89a",
+        "intensity": 1.0,
+        "range": 3.5
+      },
+      {
+        "position": [
+          -3.1999999999999997,
+          1.0,
+          -6.0
+        ],
+        "colour": "#ffb860",
+        "intensity": 0.9,
+        "range": 3
+      },
+      {
+        "position": [
+          0,
+          2.6,
+          2.0
+        ],
+        "colour": "#c8d0ff",
+        "intensity": 0.8,
+        "range": 4.5
+      },
+      {
+        "position": [
+          0,
+          2.0,
+          -56.0
+        ],
+        "colour": "#ffcf80",
+        "intensity": 2.4,
+        "range": 22
+      },
+      {
+        "position": [
+          0,
+          10,
+          -52.0
+        ],
+        "colour": "#ffd89a",
+        "intensity": 1.6,
+        "range": 24
+      },
+      {
+        "position": [
+          -24.0,
+          4,
+          -12
+        ],
+        "colour": "#ffd89a",
+        "intensity": 1.6,
+        "range": 16
+      },
+      {
+        "position": [
+          24.0,
+          4,
+          -30
+        ],
+        "colour": "#ffd89a",
+        "intensity": 1.6,
+        "range": 16
+      },
+      {
+        "position": [
+          -24.0,
+          4,
+          -42
+        ],
+        "colour": "#a8c8ff",
+        "intensity": 1.2,
+        "range": 16
+      },
+      {
+        "position": [
+          24.0,
+          4,
+          2
+        ],
+        "colour": "#ffd89a",
+        "intensity": 1.4,
+        "range": 14
+      }
+    ],
+    "liveLights": {
+      "sky": "#9aaee0",
+      "ground": "#1a1410",
+      "hemisphere": 1.4,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.3
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ffcf8a",
+      "#ff4f7a",
+      "#3fa8ff",
+      "#ffffff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -4.35,
+          2.65,
+          -1.1
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          4.35,
+          2.65,
+          -1.1
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -4.35,
+          2.65,
+          -10.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          4.35,
+          2.65,
+          -10.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -1.6,
+          1.85,
+          -12.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          1.6,
+          1.85,
+          -12.6
+        ],
+        "colour": 0
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -1.0,
+          1.85,
+          -11.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          1.0,
+          1.85,
+          -11.6
+        ],
+        "colour": 2
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -4.3,
+          2.4,
+          -6
+        ]
+      },
+      {
+        "position": [
+          4.3,
+          2.4,
+          -6
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -1.4,
+          1.9,
+          -11.299999999999999
+        ]
+      },
+      {
+        "position": [
+          1.4,
+          1.9,
+          -11.299999999999999
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          -4.55,
+          0.35,
+          -4.7
+        ],
+        "length": 9.6,
+        "pixels": 40,
+        "rotationY": 90
+      },
+      {
+        "position": [
+          4.55,
+          0.35,
+          -4.7
+        ],
+        "length": 9.6,
+        "pixels": 40,
+        "rotationY": 90
+      },
+      {
+        "position": [
+          0,
+          1.5,
+          -11.28
+        ],
+        "length": 3.6,
+        "pixels": 24
+      }
+    ],
+    "haze": {
+      "colour": "#8090b0",
+      "height": 2.2
+    },
+    "shadowLight": [
+      0,
+      3.0,
+      -6.0
+    ],
+    "program": {
+      "washBelow": 40,
+      "fullFrom": 82,
+      "movingHeads": {
+        "patterns": [
+          "sweep",
+          "wave",
+          "fan",
+          "circle"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "tunnel"
+        ],
+        "dropLook": "fan",
+        "minEnergy": 72,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 2,
+        "flashesPerBeat": 2
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 2
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "skytracker",
+        "position": [
+          0,
+          1.9,
+          -13.2
+        ]
+      },
+      {
+        "kind": "fan-laser",
+        "position": [
+          0,
+          1.9,
+          -11.5
+        ],
+        "colour": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -4.35,
+          2.65,
+          -1.1
+        ],
+        "to": [
+          -4.35,
+          2.65,
+          -10.6
+        ],
+        "count": 2,
+        "colourStep": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          4.35,
+          2.65,
+          -1.1
+        ],
+        "to": [
+          4.35,
+          2.65,
+          -10.6
+        ],
+        "count": 2,
+        "colour": 2,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          -4.449999999999999,
+          -0.5,
+          -1.6
+        ],
+        "to": [
+          -4.449999999999999,
+          -0.5,
+          -10.4
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          4.449999999999999,
+          -0.5,
+          -1.6
+        ],
+        "to": [
+          4.449999999999999,
+          -0.5,
+          -10.4
+        ],
+        "count": 6,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          0,
+          4.5,
+          -12.6
+        ],
+        "colour": 1
+      },
+      {
+        "kind": "acl-bar",
+        "from": [
+          -1.4,
+          1.85,
+          -11.4
+        ],
+        "to": [
+          1.4,
+          1.85,
+          -11.4
+        ],
+        "count": 2,
+        "colour": 0
+      },
+      {
+        "kind": "blinder-2-lite",
+        "position": [
+          0,
+          1.6,
+          -11.25
+        ]
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.5,
+      "back": -10.6,
+      "halfWidth": 3.5,
+      "spacing": 0.7
+    },
+    "floor": -0.6,
+    "clothes": [
+      "#f2f2f2",
+      "#1c2a4a",
+      "#2a2a2a",
+      "#ff6a8a",
+      "#d8c89a",
+      "#3a6aa0",
+      "#c8202a",
+      "#e8d8b8",
+      "#111111"
+    ],
+    "behaviour": {
+      "jump": 0.8,
+      "sway": 0.6,
+      "handsUp": 0.8,
+      "phones": 0.25,
+      "singAlong": 0.5
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.04,
+      "decaySeconds": 0.45,
+      "preDelaySeconds": 0.02,
+      "damping": 0.5
+    },
+    "ambience": {
+      "level": 0.55,
+      "roomTone": 0.05,
+      "chatter": 0.6,
+      "glasses": 0.5,
+      "waves": 0.6,
+      "wind": 0.5,
+      "traffic": 0.2
+    },
+    "crowd": {
+      "level": 0.7
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "House",
+      "UK Garage",
+      "Disco"
+    ]
+  },
+  "reputation": {
+    "crowdEnergy": 2,
+    "genreFit": 2,
+    "combo": 1.5,
+    "cleanTransitions": 1
+  }
+}

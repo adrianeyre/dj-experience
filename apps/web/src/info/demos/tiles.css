@@ -1,0 +1,210 @@
+/* Feature tiles (references/bento.md). Each picture is its own stage on the
+   tile's ground, pinned bottom bleed: the panel starts at the copy's gutter,
+   runs off the right and the bottom, and only filler is cut. */
+
+.tl .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.tl-panel {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  border-radius: 12px 0 0;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-ground);
+}
+
+.tl .ss-stage[data-layout='compact'] .tl-panel {
+  left: 20px;
+}
+
+/* ---- Your Library ---- */
+
+.lib {
+  width: 812px;
+  height: 340px;
+  padding: 18px 112px 0 20px;
+}
+
+.tl .ss-stage[data-layout='compact'] .lib {
+  width: 380px;
+  padding: 16px 40px 0 16px;
+}
+
+.lib-caption {
+  margin-bottom: 10px;
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lib-head,
+.lib-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.tl .ss-stage[data-layout='compact'] :is(.lib-head, .lib-row) {
+  gap: 12px;
+}
+
+.lib-head {
+  height: 28px;
+  border-bottom: 1px solid var(--ss-line);
+  color: var(--ss-text-faint);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lib-row {
+  height: 44px;
+  padding: 0 0;
+  border-bottom: 1px solid var(--ss-line-faint);
+  color: var(--ss-text);
+  font-size: 13px;
+}
+
+.lib-row--new {
+  margin: 0 -10px;
+  padding: 0 10px;
+  border-bottom-color: transparent;
+  border-radius: 8px;
+  background: var(--ss-accent-soft);
+}
+
+.lib-title {
+  overflow: hidden;
+  color: var(--ss-text-strong);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.lib-title--quiet {
+  font-weight: 500;
+}
+
+.lib-num {
+  display: flex;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-row--new .lib-num {
+  color: var(--ss-text-strong);
+  font-weight: 600;
+}
+
+.lib-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ss-text);
+  font-weight: 500;
+}
+
+/* ---- Keyboard shortcuts ---- */
+
+.keys {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 380px;
+  height: 260px;
+  padding: 18px 20px 0;
+}
+
+.keys-title {
+  margin-bottom: 2px;
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.keys-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 28px;
+  white-space: nowrap;
+}
+
+.keys-label {
+  color: var(--ss-text);
+  font-size: 13px;
+}
+
+.keys-cap-filler {
+  width: 26px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--ss-ink-2);
+}
+
+/* ---- Record ---- */
+
+.rec {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 380px;
+  height: 260px;
+  padding: 18px 20px 0;
+}
+
+.rec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.rec-title {
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rec-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5a5f;
+  box-shadow: 0 0 0 3px rgb(255 90 95 / 0.2);
+}
+
+.rec .ss-button {
+  justify-self: start;
+}
+
+.rec-file {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ss-line);
+}
+
+.rec-file__name {
+  color: var(--ss-text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-file__actions {
+  display: flex;
+  gap: 16px;
+}
