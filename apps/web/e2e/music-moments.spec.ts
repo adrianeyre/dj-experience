@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { choose, CROWDS, send, snapshot, startTheNight, useCrowd, waitForCrowd } from './helpers.ts';
+import { boothSettled, choose, CROWDS, send, snapshot, startTheNight, useCrowd, waitForCrowd } from './helpers.ts';
+
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 
 /**
  * The crowd reacts to Music Moments (#205, ADR-0060): on a bundled Track it
@@ -20,6 +23,7 @@ const NODDING_ENERGY = 55;
 /** Loads a bundled Track onto the left Deck from the Track picker, as a player would. */
 async function loadBundled(page: Page, title: string): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.djBooth?.controls().length ?? 0)).toBeGreaterThan(60);
+  await boothSettled(page);
   const at = await page.evaluate(() => window.djBooth!.screenPoint('left/load'));
   await page.mouse.move(at.x, at.y);
   await page.mouse.down();
@@ -62,6 +66,7 @@ const kinds = (moments: readonly { kind: string }[]) => moments.filter((each) =>
 
 /** Opens the left Deck's Track picker and the editor for a Track in it. */
 async function editTrack(page: Page, title: string) {
+  await boothSettled(page);
   const at = await page.evaluate(() => window.djBooth!.screenPoint('left/load'));
   await page.mouse.move(at.x, at.y);
   await page.mouse.down();

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { loadThroughEngine, openDebugPanel, send, snapshot, startTheNight, toneWav, waitForDevTools } from './helpers.ts';
+import { drawEveryFrame, loadThroughEngine, openDebugPanel, send, snapshot, startTheNight, toneWav, waitForDevTools } from './helpers.ts';
 
 /** The dev-only tools on a dev build: the Engine Debug Panel (#41) and the FPS overlay (#42). */
 
@@ -52,6 +52,7 @@ test.describe('Engine Debug Panel (#41)', () => {
 
 test.describe('FPS overlay (#42)', () => {
   test('shows current, average and 5th-percentile fps, and captures a run', async ({ page }) => {
+    await drawEveryFrame(page);
     await page.goto('/app/');
     await waitForDevTools(page);
     await expect(page.getByRole('complementary', { name: 'FPS overlay' })).toHaveCount(0);

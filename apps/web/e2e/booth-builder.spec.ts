@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { choose, send, snapshot } from './helpers.ts';
+import { boothSettled, choose, send, snapshot } from './helpers.ts';
+
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 
 /**
  * The Booth builder and Venue selection (#81): the player picks a Deck Model
@@ -77,6 +80,7 @@ test.describe('the Booth builder (#81)', () => {
 
     // The battle Mixer's controls drive the engine: its crossfader, from the 3D Booth.
     const before = (await snapshot(page)).mixer.crossfader.position;
+    await boothSettled(page);
     const from = await page.evaluate(() => window.djBooth!.screenPoint('mixer/crossfader'));
     const to = await page.evaluate(() => window.djBooth!.panelPoint('mixer', 0.03, 0.17));
     await page.mouse.move(from.x, from.y);

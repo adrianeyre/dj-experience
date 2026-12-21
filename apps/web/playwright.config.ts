@@ -23,7 +23,7 @@ const CROWD_ASSETS_SWITCH = 'dj-experience:crowd-assets';
 // `RENDER_SCALE_SWITCH` in src/app/graphics/presets.ts: a quarter of the pixels
 // each way, because CI draws WebGL on the CPU (ADR-0055).
 const RENDER_SCALE_SWITCH = 'dj-experience:render-scale';
-// `DRAW_EVERY_SWITCH` in src/app/booth3d/DrawLessOften.tsx: four pictures a
+// `DRAW_EVERY_SWITCH` in src/app/graphics/presets.ts: one picture a
 // second. The Booth's logic, which the tests check, still runs every frame.
 const DRAW_EVERY_SWITCH = 'dj-experience:draw-every';
 const primitivesOnly = (url: string) => ({
@@ -35,7 +35,7 @@ const primitivesOnly = (url: string) => ({
         { name: GEAR_ASSETS_SWITCH, value: 'off' },
         { name: CROWD_ASSETS_SWITCH, value: 'off' },
         { name: RENDER_SCALE_SWITCH, value: '0.25' },
-        { name: DRAW_EVERY_SWITCH, value: '250' },
+        { name: DRAW_EVERY_SWITCH, value: '1000' },
       ],
     },
   ],

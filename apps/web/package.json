@@ -19,7 +19,9 @@
     "spike:crowd": "node scripts/crowd-spike.ts",
     "perf:crowd": "node scripts/crowd-frame-times.ts",
     "brand:render": "node scripts/brand-assets.ts",
-    "achievements:render": "node scripts/achievement-art.ts"
+    "achievements:render": "node scripts/achievement-art.ts",
+    "docs:images": "node scripts/docs-images.ts",
+    "docs:pages": "node scripts/docs-models.ts"
   },
   "dependencies": {
     "@dj-experience/audio-engine": "workspace:*",

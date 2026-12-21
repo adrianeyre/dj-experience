@@ -2,7 +2,7 @@ import { expect, test, type Page, type Request } from '@playwright/test';
 import { CROWD_ASSETS_SWITCH } from '../src/app/assets/crowd.ts';
 import { GEAR_ASSETS_SWITCH } from '../src/app/assets/load.ts';
 import { ASSET_VERSION } from '../src/app/assets/manifest.ts';
-import { assetSite, choose, snapshot, waitForSavedSetting } from './helpers.ts';
+import { assetSite, boothSettled, choose, drawLightly, snapshot, waitForSavedSetting } from './helpers.ts';
 
 // The crowd's assets load lazily with a Venue that has a crowd in the room,
 // from the pinned asset version on the app's own site, and the Mannequin
@@ -12,7 +12,10 @@ import { assetSite, choose, snapshot, waitForSavedSetting } from './helpers.ts';
 // gear drawn from primitives.
 
 test.use({ storageState: { cookies: [], origins: [] } });
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 test.beforeEach(async ({ page }) => {
+  await drawLightly(page);
   await page.addInitScript((key) => localStorage.setItem(key, 'off'), GEAR_ASSETS_SWITCH);
 });
 // Rigged people are slow to draw in software-rendered test browsers.
@@ -57,6 +60,7 @@ test.describe("the crowd's assets", () => {
     await expect.poll(() => crowd(page)).toMatchObject({ crowd: 'mannequins' });
     expect((await crowd(page))!.people).toBeGreaterThan(0);
     await expect.poll(() => page.evaluate(() => window.djBooth?.controls().includes('left/play'))).toBe(true);
+    await boothSettled(page);
     const vinyl = await page.evaluate(() => window.djBooth!.screenPoint('left/vinyl'));
     const before = (await snapshot(page)).decks.left.vinylMode;
     await page.mouse.click(vinyl.x, vinyl.y);
@@ -149,7 +153,16 @@ test.describe("the crowd's assets", () => {
     await expect.poll(() => crowdStatus(page), { timeout: 30_000 }).toBe('failed');
     await expect.poll(() => crowd(page)).toMatchObject({ crowd: 'mannequins' });
     // Their reactions still read: at high Crowd Energy they jump with hands up.
-    await page.evaluate(() => window.djGame!.send({ type: 'game.setCrowdEnergy', value: 95 }));
+    await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          // The game takes the command only once its Set is running.
+          window.djGame!.send({ type: 'game.setCrowdEnergy', value: 95 });
+          return window.djGame!.getSnapshot()?.crowdEnergy ?? 0;
+        }),
+      )
+      .toBeGreaterThan(90);
     await expect.poll(() => crowd(page).then((view) => (view ? view.jumping + view.handsUp : 0)), { timeout: 30_000 }).toBeGreaterThan(0);
     expect((await crowd(page))!.crowd).toBe('mannequins');
   });

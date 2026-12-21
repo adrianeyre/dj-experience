@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { GEAR_ASSETS_SWITCH } from '../src/app/assets/load.ts';
-import { browserFixture, loadThroughEngine, send, snapshot } from './helpers.ts';
+import { browserFixture, drawLightly, loadThroughEngine, send, snapshot } from './helpers.ts';
 
 // The crowd from its assets dances in time to the Lead Deck (#160,
 // ADR-0054): its loops follow the Track's Beat Grid, switch to half-time for
@@ -11,6 +11,7 @@ import { browserFixture, loadThroughEngine, send, snapshot } from './helpers.ts'
 
 test.use({ storageState: { cookies: [], origins: [] } });
 test.beforeEach(async ({ page }) => {
+  await drawLightly(page);
   await page.addInitScript((key) => localStorage.setItem(key, 'off'), GEAR_ASSETS_SWITCH);
 });
 // Rigged people are slow to draw in software-rendered test browsers.
@@ -74,12 +75,14 @@ test.describe('the crowd dances in time to the Lead Deck', () => {
     await setEnergy(page, 95);
     const pulse = await crowd(page);
     expect(pulse.beat).toMatchObject({ lead: null, bpm: 120 });
-    // The pulse moves on at two beats a second.
-    const [before, at] = await page.evaluate(() => [window.djBooth!.crowd().beat!.crowd, performance.now()] as const);
-    await page.waitForTimeout(2_000);
-    const [after, then] = await page.evaluate(() => [window.djBooth!.crowd().beat!.crowd, performance.now()] as const);
-    expect((after - before) / ((then - at) / 1000)).toBeGreaterThan(1.5);
-    expect((after - before) / ((then - at) / 1000)).toBeLessThan(2.5);
+    // The pulse moves on at two beats a second, once the people's first pictures, which hold everything up, are drawn.
+    await expect(async () => {
+      const [before, at] = await page.evaluate(() => [window.djBooth!.crowd().beat!.crowd, performance.now()] as const);
+      await page.waitForTimeout(2_000);
+      const [after, then] = await page.evaluate(() => [window.djBooth!.crowd().beat!.crowd, performance.now()] as const);
+      expect((after - before) / ((then - at) / 1000)).toBeGreaterThan(1.5);
+      expect((after - before) / ((then - at) / 1000)).toBeLessThan(2.5);
+    }).toPass({ timeout: 30_000 });
 
     await playOnLeft(page, 'constant-128');
     await expect.poll(() => crowd(page).then((view) => view.beat?.bpm)).toBeCloseTo(128, 0);

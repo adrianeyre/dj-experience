@@ -1,6 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import type { DeckId, EngineEvent } from '@dj-experience/audio-engine';
-import { type BrowserFixture, browserFixture, choose, snapshot } from './helpers.ts';
+import { boothSettled, type BrowserFixture, browserFixture, choose, snapshot } from './helpers.ts';
+
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 
 /**
  * The Library (#83): Tracks the player loads are kept on the device by
@@ -52,6 +55,7 @@ async function openBooth(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.djBooth?.controls().length ?? 0)).toBeGreaterThan(60);
   await page.getByRole('button', { name: 'Start the night' }).click();
   await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
+  await boothSettled(page);
   // Muted browsers still render audio; keep the master low anyway.
   await page.evaluate(() => window.djEngine!.send({ type: 'mixer.setMasterLevel', level: 0.2 }));
   await page.evaluate(() => {
@@ -141,7 +145,7 @@ test.describe('the Library (#83)', () => {
     await stubFilePicker(page, browserName);
     await openBooth(page);
     await chooseOwnFile(page, browserName, 'right', fixture);
-    await savedInLibrary(page, 'right');
+    const trackId = await savedInLibrary(page, 'right');
 
     await page.getByRole('button', { name: 'Settings' }).click();
     const settings = page.getByRole('group', { name: 'Settings' });
@@ -152,7 +156,8 @@ test.describe('the Library (#83)', () => {
     await expect(settings.getByText('Your Library is empty.', { exact: false })).toBeVisible();
     expect(await page.evaluate(() => window.djLibrary!.entries().length)).toBe(0);
 
-    // Gone after a reload too.
+    // Gone after a reload too, once the browser has deleted it.
+    await expect.poll(() => page.evaluate((id) => window.djLibrary!.analysis(id), trackId)).toBeNull();
     await page.reload();
     await openBooth(page);
     const picker = await openPicker(page, 'left');

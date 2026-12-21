@@ -1,5 +1,5 @@
 import { devices, expect, test, type CDPSession, type Page } from '@playwright/test';
-import { browserFixture, loadThroughEngine, snapshot } from './helpers.ts';
+import { boothSettled, browserFixture, loadThroughEngine, snapshot } from './helpers.ts';
 
 /**
  * Touch play on the 3D Booth (#122), on a phone held in landscape. Fingers
@@ -77,13 +77,14 @@ async function openBooth(page: Page): Promise<void> {
   const start = page.getByRole('button', { name: 'Start the night' });
   await start.tap();
   await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
+  await boothSettled(page);
   await page.evaluate(() => window.djEngine!.send({ type: 'mixer.setMasterLevel', level: 0.2 }));
 }
 
 /** A spot on the canvas with no gear or HUD over it: the floor to the right of the Booth, low down. */
 async function emptySpot(page: Page): Promise<Point> {
   const box = (await page.getByLabel('The Booth in 3D').locator('canvas').boundingBox())!;
-  return { x: box.x + box.width - 60, y: box.y + box.height - 30 };
+  return { x: box.x + box.width - 60, y: box.y + box.height - 60 };
 }
 
 test('a finger off the gear looks around', async ({ page }) => {

@@ -9,7 +9,7 @@
 
 ## Local setup
 
-See the [README](README.md#getting-started). Before opening a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. CI runs these plus Playwright, a Lighthouse run on the info page (`pnpm lighthouse`, performance at least 90), the fixture check and the licence check, and `main` requires CI to pass.
+See [Getting started](docs/getting-started.md) and [Development](docs/development.md). Before opening a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. CI runs these plus Playwright, a Lighthouse run on the info page (`pnpm lighthouse`, performance at least 90), the fixture check and the licence check, and `main` requires CI to pass.
 
 ## How work is tracked
 

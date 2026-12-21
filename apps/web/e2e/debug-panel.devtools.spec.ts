@@ -320,6 +320,30 @@ test.describe('Engine Debug Panel', () => {
     await expect.poll(() => snapshot(page).then((s) => s.decks.left.drops[0])).toBeCloseTo(5, 1);
     await deck.getByRole('button', { name: 'Delete Drop 1' }).click();
     await expect.poll(() => snapshot(page).then((s) => s.decks.left.drops.length)).toBe(0);
+    // Music Moments are edited in the Track picker (#221), which L opens for the Deck in focus: add one to a
+    // bundled Track on the right Deck, then go back to the Track's own.
+    const picker = page.getByRole('dialog', { name: 'Load a Track onto the Right Deck' });
+    await page.keyboard.press('2');
+    await page.keyboard.press('l');
+    await picker.getByRole('button', { name: 'Load “Last Train Home” onto the Right Deck' }).click();
+    await expect.poll(() => snapshot(page).then((s) => s.decks.right.moments.length > 0 && s.decks.right.beatGrid !== null)).toBe(true);
+    const editMoments = async (): Promise<Locator> => {
+      await page.keyboard.press('l');
+      await picker.getByRole('button', { name: 'Edit “Last Train Home”' }).first().click();
+      return picker.getByRole('region', { name: 'Edit “Last Train Home”' });
+    };
+    const momentsEdited = () => snapshot(page).then((s) => s.decks.right.momentsEdited);
+    let editor = await editMoments();
+    await editor.getByRole('button', { name: 'Add a Music Moment' }).click();
+    await editor.getByLabel(/Music Moment \d+, in seconds/).last().fill('4');
+    await editor.getByRole('button', { name: 'Save' }).click();
+    await expect.poll(momentsEdited).toBe(true);
+    await page.keyboard.press('Escape');
+    editor = await editMoments();
+    await editor.getByRole('button', { name: "Use the Track's own Music Moments" }).click();
+    await expect.poll(momentsEdited).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(picker).toBeHidden();
 
     // Mixer: its layout (#101), then every Channel control, the crossfader and its curve.
     await choose(mixer.getByRole('combobox', { name: 'EQ bands' }), '3');

@@ -94,7 +94,7 @@ test.describe('Modes (#79)', () => {
     // The Venues off the ladder follow, without rung numbers, with the Seasonal New Year's Eve Venue last (#119).
     await expect(ladder.getByRole('heading', { name: 'Off the ladder' })).toBeVisible();
     const others = ladder.locator('ul.venue-more > li');
-    await expect(others).toHaveCount(8);
+    await expect(others).toHaveCount(17);
     await expect(others.first()).toContainText('The Pirate Radio stream');
     await expect(others.last()).toContainText('Seasonal');
     await expect(ladder.locator('[data-venue="arena"]')).toContainText('Reach 20,000 XP to unlock');

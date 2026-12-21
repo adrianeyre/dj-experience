@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { BoothChoice } from '../src/app/gear/booth.ts';
 import { GEAR_BUDGETS } from '../src/app/gear/budgets.ts';
-import { choose, loadThroughEngine, send, snapshot, toneWav } from './helpers.ts';
+import { boothSettled, choose, loadThroughEngine, send, snapshot, toneWav } from './helpers.ts';
 
 /**
  * The production gear (#94): the vinyl Deck Models' platter, tonearm,
@@ -31,6 +31,7 @@ async function startWith(page: Page, booth: BoothChoice): Promise<void> {
   await page.getByRole('button', { name: 'Start the night' }).click();
   await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
   await send(page, { type: 'mixer.setMasterLevel', level: 0.2 });
+  await boothSettled(page);
 }
 
 /** Where a control is on screen, turning to look at it first when it is out of view. */

@@ -22,6 +22,7 @@ test('every setting applies at once and survives a reload', async ({ page }) => 
   await expect.poll(() => page.evaluate(() => window.djBooth?.graphics().preset)).toBe('low');
   await panel.getByLabel('Strobes').uncheck();
 
+  await waitForSavedSetting(page, 'strobes', false);
   await page.reload();
   await expect.poll(() => page.evaluate(() => window.djBooth?.graphics().preset)).toBe('low');
   expect(await outputVolume(page)).toBe(0.4);
@@ -65,6 +66,7 @@ test('the photosensitivity warning is on the Settings page, not the "Start the n
   await expect(reducedFlash).toBeEnabled();
   await expect(reducedFlash).not.toBeChecked();
   await reducedFlash.check();
+  await waitForSavedSetting(page, 'reducedFlash', true);
   await page.reload();
   await page.getByRole('button', { name: 'Start the night' }).click();
   panel = await openSettings(page);

@@ -1,8 +1,7 @@
 import { DEFAULT_GAME_PARAMS, topPriorities } from '@dj-experience/game';
 import { describe, expect, it } from 'vitest';
 import { ambienceLevel, crowdLayerLevels, crowdLevel, ease } from '../src/app/audio/levels.ts';
-import { canvasPixelRatio, GRAPHICS, GRAPHICS_PRESETS, GraphicsSafeguard, lowerPreset, RENDER_SCALE_SWITCH, renderScale, SAFEGUARD_SLOW_WINDOWS, SAFEGUARD_WARM_UP_SECONDS, SAFEGUARD_WINDOW_SECONDS } from '../src/app/graphics/presets.ts';
-import { DRAW_EVERY_SWITCH, drawEvery } from '../src/app/booth3d/DrawLessOften.tsx';
+import { canvasPixelRatio, DRAW_EVERY_SWITCH, drawEvery, GRAPHICS, GRAPHICS_PRESETS, GraphicsSafeguard, lowerPreset, RENDER_SCALE_SWITCH, renderScale, SAFEGUARD_SLOW_WINDOWS, SAFEGUARD_WARM_UP_SECONDS, SAFEGUARD_WINDOW_SECONDS } from '../src/app/graphics/presets.ts';
 import { bakedLight, bakeVertexColours, linearRgb, segmentsFor, type BakeLighting } from '../src/app/venue/bake.ts';
 import { parseVenueConfig, type VenueConfig } from '../src/app/venue/config.ts';
 import { buildPart, loadVenue } from '../src/app/venue/load.ts';

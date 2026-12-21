@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { DeckId } from '@dj-experience/audio-engine';
-import { snapshot } from './helpers.ts';
+import { boothSettled, snapshot } from './helpers.ts';
+
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 
 /**
  * Bundled Tracks (#49): a player with no files of their own loads a bundled
@@ -15,6 +18,7 @@ async function openBooth(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.djBooth?.controls().length ?? 0)).toBeGreaterThan(60);
   await page.getByRole('button', { name: 'Start the night' }).click();
   await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
+  await boothSettled(page);
   // Muted browsers still render audio; keep the master low anyway.
   await page.evaluate(() => window.djEngine!.send({ type: 'mixer.setMasterLevel', level: 0.2 }));
 }

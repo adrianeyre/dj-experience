@@ -1,34 +1,34 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 
+/** Drawing takes about one part in this many of the time. */
+const DRAW_SHARE = 10;
+/** The longest wait between pictures: the first one, which prepares every material, takes far longer than the rest. */
+const LONGEST_WAIT_MS = 10_000;
+
 /**
- * Set this localStorage key to a number of milliseconds to draw the 3D view
- * only that often. The browser tests do: CI draws WebGL on the CPU, where
- * drawing is nearly all of a frame and starves the page. Everything the Booth
- * does each frame still runs every frame; only the picture waits (ADR-0055).
+ * Draws the scene every `interval` milliseconds in place of every frame, and
+ * less often still when a picture takes long to draw, so drawing
+ * doesn't starve the page. Mounted inside the Canvas, only when the
+ * switch is on.
  */
-export const DRAW_EVERY_SWITCH = 'dj-experience:draw-every';
-
-/** How long to leave between pictures, in milliseconds: 0, every frame, unless `DRAW_EVERY_SWITCH` says otherwise. */
-export function drawEvery(storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): number {
-  try {
-    const interval = Number(storage?.getItem(DRAW_EVERY_SWITCH) ?? 0);
-    return interval > 0 && interval <= 1000 ? interval : 0;
-  } catch {
-    return 0;
-  }
-}
-
-/** Draws the scene every `interval` milliseconds in place of every frame. Mounted inside the Canvas, only when the switch is on. */
 export function DrawLessOften({ interval }: { interval: number }) {
-  const drawnAt = useRef(Number.NEGATIVE_INFINITY);
+  const drawNextAt = useRef(0);
   // A positive priority takes drawing over from React Three Fiber.
   useFrame(({ gl, scene, camera }) => {
-    const now = performance.now();
     // A headset needs every frame.
-    if (gl.xr.isPresenting || now - drawnAt.current >= interval) {
-      drawnAt.current = now;
+    if (gl.xr.isPresenting) {
       gl.render(scene, camera);
+      return;
+    }
+    const start = performance.now();
+    if (start >= drawNextAt.current) {
+      gl.render(scene, camera);
+      // Reading a pixel back waits for the picture, which the browser otherwise draws behind the page's back.
+      const context = gl.getContext();
+      context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, new Uint8Array(4));
+      const now = performance.now();
+      drawNextAt.current = now + Math.max(interval, Math.min(LONGEST_WAIT_MS, (now - start) * (DRAW_SHARE - 1)));
       return;
     }
     // Drawing also places everything, which pointing at a control relies on.

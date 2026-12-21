@@ -70,6 +70,24 @@ export function renderScale(storage: Pick<Storage, 'getItem'> | undefined = glob
   }
 }
 
+/**
+ * Set this localStorage key to a number of milliseconds to draw the 3D view
+ * only that often. The browser tests do: CI draws WebGL on the CPU, where
+ * drawing is nearly all of a frame and starves the page. Everything the Booth
+ * does each frame still runs every frame; only the picture waits (ADR-0055).
+ */
+export const DRAW_EVERY_SWITCH = 'dj-experience:draw-every';
+
+/** How long to leave between pictures, in milliseconds: 0, every frame, unless `DRAW_EVERY_SWITCH` says otherwise. */
+export function drawEvery(storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): number {
+  try {
+    const interval = Number(storage?.getItem(DRAW_EVERY_SWITCH) ?? 0);
+    return interval > 0 && interval <= 1000 ? interval : 0;
+  } catch {
+    return 0;
+  }
+}
+
 /** Below this average frame rate, the FPS safeguard counts a window as slow. */
 export const SAFEGUARD_MIN_FPS = 45;
 /** Each window the safeguard averages over, in seconds. */

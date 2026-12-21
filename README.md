@@ -2,67 +2,77 @@
 
 A first-person 3D DJ game in the browser: mix your own music on realistic gear in front of a crowd that reacts to how well you play.
 
-**Live:** https://dj-experience.adrianeyre.co.uk
+**[Play it now](https://dj-experience.adrianeyre.co.uk)**. It's free, with no account and nothing to install.
 
-- Product requirements: [`docs/product-requirements-document/dj-experience.md`](docs/product-requirements-document/dj-experience.md)
-- Architecture decisions: [`docs/architectural-decision-record/`](docs/architectural-decision-record/)
-- Domain language: [`GLOSSARY.md`](GLOSSARY.md)
-- How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+![Two Decks and a Mixer in the Club, in front of a dancing crowd](apps/web/public/images/booth-1600.webp)
 
-## Workspace
+## What you can do
 
-A pnpm workspace (ADR-0004). Dependencies only point one way: `web` → `game` → `audio-engine`.
+- **Mix for real.** Beat match, EQ, filter, loop, scratch, cue in your headphones and add effects on CDJ-style Decks, turntables, Mixers and a Sampler.
+- **Play your own music.** Load MP3, AAC, WAV or FLAC files, or use the twelve Tracks that come with the game. Your files are analysed in your browser and never uploaded.
+- **Win over the crowd.** Crowd Energy rises with a clean mix and falls with a Trainwreck, and the lights follow the beat.
+- **Build a career.** Earn XP, Reputation and 17 Achievements, and unlock gear, Cosmetics and 21 Venues, from a house party to a festival main stage.
+- **Play your way.** Use a mouse, the keyboard, a MIDI controller, touch on a tablet, or a VR headset (preview).
+- **Keep the moment.** Record your Set, save highlight clips and take pictures in Photo Mode.
 
-| Package | Path | What it is |
-| --- | --- | --- |
-| `@dj-experience/audio-engine` | `packages/audio-engine` | Plain TypeScript and AudioWorklets. No React. |
-| `@dj-experience/game` | `packages/game` | The deterministic game simulation. No React. |
-| `@dj-experience/web` | `apps/web` | The info page (`/`) and the app SPA (`/app/`), built with Vite and React. |
+> [!WARNING]
+> The game has flashing lights and strobes, which can trigger seizures in people with photosensitive epilepsy. Reduced-flash mode is on until you acknowledge the warning in Settings.
 
-Synthetic audio fixtures for tests live in [`fixtures/`](fixtures/README.md). The bundled Tracks are composed and rendered by [`tracks/`](tracks/README.md).
+## Screenshots
 
-## Getting started
+| Set up your night | Mix in the Club |
+| --- | --- |
+| ![The start screen: Mode, Venue, Booth and Cosmetics](docs/images/screenshots/start-the-night.webp) | ![Behind two digital Decks and a Mixer, with the crowd jumping](docs/images/screenshots/club.webp) |
+| **Turntables at the Festival** | **Achievements** |
+| ![Two turntables and a battle Mixer on the Festival main stage](docs/images/screenshots/festival-turntables.webp) | ![The Achievements page, with some medals unlocked](docs/images/screenshots/achievements.webp) |
+| **The Roller Disco** | **The Forest Rave** |
+| ![A neon rink full of skaters under a mirror ball](docs/images/venues/roller-disco.webp) | ![Lasers over a crowd in a woodland clearing](docs/images/venues/forest-rave.webp) |
 
-You need the Node version in [`.nvmrc`](.nvmrc) and the pnpm version in `package.json` (`packageManager`).
+See every Deck, Mixer, Venue and medal in [3D models](docs/3d-models.md).
+
+## Run it on your computer
+
+It works the same on Windows, macOS and Linux. You need [Git](https://git-scm.com/downloads), [Node](https://nodejs.org) 26.15.1 or later, and pnpm 12.30.1 or later.
 
 ```sh
-nvm use
+npm install --global pnpm@12.30.1
+git clone https://github.com/adrianeyre/dj-experience.git
+cd dj-experience
 pnpm install
-pnpm dev          # the site at http://localhost:5173 (app at /app/)
+pnpm dev
 ```
 
-## Scripts
+Then open http://localhost:5173. The game itself is at http://localhost:5173/app/.
 
-| Command | What it does |
-| --- | --- |
-| `pnpm lint` | oxlint, including the package boundary rule (ADR-0004) |
-| `pnpm typecheck` | TypeScript across the workspace |
-| `pnpm test` | Vitest for every package |
-| `pnpm build` | Builds the site and asserts the info page ships no 3D or audio code, and the app no dev tools |
-| `pnpm test:e2e` | Playwright on Chromium, Firefox and WebKit against the built site, plus the dev-tools specs against a dev build |
-| `pnpm lighthouse` | Runs Lighthouse on the built info page and fails if performance, accessibility, best practices or SEO is below 90. Run `pnpm build` first |
-| `pnpm check:licences` | Fails on GPL, AGPL, LGPL or other non-permissive production dependencies (ADR-0001) |
-| `pnpm fixtures:generate` | Regenerates the synthetic audio fixtures |
-| `pnpm fixtures:check` | Fails if the committed fixtures differ from a fresh render |
-| `pnpm tracks:render` | Renders the bundled Tracks from `tracks/src`, encodes them (needs `ffmpeg`), analyses them and rewrites the manifest (ADR-0035). `--only <id>` renders one |
-| `pnpm tracks:check` | Fails if the committed bundled Tracks, their manifest or their licence differ from what the specs say |
-| `pnpm spike:scratch` | Renders scratches through the playhead against reference clips and prints how closely they follow (ADR-0028) |
-| `pnpm spike:beat-grid` | Runs the Beat Grid detector over the fixtures (and, with `--tracks <dir>`, your own Tracks) and prints BPM, downbeat and confidence against ground truth (ADR-0034) |
+[Getting started](docs/getting-started.md) has step-by-step instructions for each system, and fixes for common problems.
 
-Run `pnpm --filter @dj-experience/web exec playwright install` once before `pnpm test:e2e`.
+## Documentation
 
-### Dev tools
+**Playing**
 
-Dev builds (`pnpm dev`, or `pnpm --filter @dj-experience/web build:dev-tools`) have tools that production builds leave out (ADR-0032):
+- [How to play](docs/how-to-play.md): your first mix, Modes, scoring and progress
+- [Keyboard shortcuts](docs/keyboard-shortcuts.md)
+- [3D models](docs/3d-models.md): gear, Venues, lights, Cosmetics and Achievement medals
 
-- <kbd>`</kbd> toggles the **Engine Debug Panel**: the build and audio details (sample rate, latencies, Deck rates), the Phase 1 2D controls plus Beat Grid, Drops, Lead Deck, Crowd Energy and the game's Transition, Clash, Trainwreck and Dead Air tracking, with buttons that trigger each crowd reaction. The 3D Booth pauses while it's open.
-- <kbd>F8</kbd> toggles the **FPS overlay**: current, average and 5th-percentile frame rate over the last 5 seconds. **Capture 60 s** records a run on the Booth and reports it against the PRD §12.6 target (also logged to the console and downloadable as JSON).
-- <kbd>~</kbd> on the "Start the night" screen unlocks every Deck Model, Mixer Model, Venue and Cosmetic; press it again to lock what was locked before. It's never saved, so a reload locks them again too.
+**Developing**
 
-## Deployment
+- [Getting started](docs/getting-started.md): set up and run on Windows, macOS and Linux
+- [Development](docs/development.md): how the code is organised, commands, tests and dev tools
+- [CI and deployment](docs/ci-and-deployment.md)
+- [Contributing](CONTRIBUTING.md)
 
-CI (`.github/workflows/ci.yml`) runs on every PR and push to `main` as parallel jobs, with Playwright split into shards per browser (ADR-0055), and `main` requires its `CI` check to pass. Every merge to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`) and then smoke-tests the live site.
+**Reference**
+
+- [Product requirements](docs/product-requirements-document/dj-experience.md)
+- [Architecture decisions](docs/architectural-decision-record/)
+- [Glossary](GLOSSARY.md)
+- [Sound sources and licences](docs/sound-sources.md)
+- [Changelog](CHANGELOG.md)
+
+## Built with
+
+TypeScript, React, Three.js with React Three Fiber, the Web Audio API with AudioWorklets, and Vite, in a pnpm workspace. It's a static site on GitHub Pages, with no server or database.
 
 ## Licence
 
-[MIT](LICENSE). Only permissively licensed dependencies may ship in the bundle (ADR-0001).
+[MIT](LICENSE). Only permissively licensed dependencies may ship with the game ([ADR-0001](docs/architectural-decision-record/0001-mit-licence-permissive-dependencies-only.md)).

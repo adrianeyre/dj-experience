@@ -3,6 +3,7 @@ import { encodeWav, loadFixture, type FixtureTruth } from '#fixtures';
 import type { DeckId, EngineCommand, EngineSnapshot } from '@dj-experience/audio-engine';
 import { CROWD_ASSETS_SWITCH } from '../src/app/assets/crowd.ts';
 import { DEFAULT_ASSET_SITE } from '../src/app/assets/manifest.ts';
+import { DRAW_EVERY_SWITCH, RENDER_SCALE_SWITCH } from '../src/app/graphics/presets.ts';
 
 /**
  * Where the build under test loads gear assets from: `/gear-assets` on its
@@ -54,7 +55,6 @@ export function toneWav(frequency: number, seconds: number, sampleRate = 44_100)
   return { base64: Buffer.from(encodeWav(samples, sampleRate)).toString('base64'), fileName: `tone-${frequency}.wav` };
 }
 
-/** Opens the Booth and presses "Start the night". */
 /** The two crowds a Venue can draw (ADR-0054): the Mannequin Crowd the tests draw by default, and the people drawn from the crowd's assets. */
 export const CROWDS = ['mannequins', 'people'] as const;
 export type CrowdKind = (typeof CROWDS)[number];
@@ -73,6 +73,26 @@ export async function waitForCrowd(page: Page, crowd: CrowdKind): Promise<void> 
   await expect.poll(() => page.evaluate(() => window.djBooth?.crowd().crowd ?? null), { timeout: 90_000 }).toBe(crowd);
 }
 
+/**
+ * Draws small and seldom, as playwright.config.ts does by default, in a spec
+ * that starts from an empty `storageState` of its own. Call before the first `goto`.
+ */
+export async function drawLightly(page: Page): Promise<void> {
+  await page.addInitScript(
+    ([scale, every]) => {
+      localStorage.setItem(scale!, '0.25');
+      localStorage.setItem(every!, '1000');
+    },
+    [RENDER_SCALE_SWITCH, DRAW_EVERY_SWITCH],
+  );
+}
+
+/** Draws every frame, as players see it, for a test about the pictures themselves. Call before the first `goto`. */
+export async function drawEveryFrame(page: Page): Promise<void> {
+  await page.addInitScript((every) => localStorage.removeItem(every), DRAW_EVERY_SWITCH);
+}
+
+/** Opens the Booth and presses "Start the night". */
 export async function startTheNight(page: Page): Promise<void> {
   await page.goto('/app/');
   await page.getByRole('button', { name: 'Start the night' }).click();
@@ -274,6 +294,27 @@ export async function settledPoint(page: Page, key: string): Promise<{ x: number
     })
     .toBe(true);
   return JSON.parse(last) as { x: number; y: number };
+}
+
+/**
+ * Waits until the Booth has stopped moving on screen. Starting the night
+ * swaps the menu for the HUD and the 3D view grows to fill the page, so a
+ * control's position read straight away is stale by the time it's pressed.
+ */
+export async function boothSettled(page: Page): Promise<void> {
+  let last = '';
+  await expect
+    .poll(async () => {
+      await page.waitForTimeout(300);
+      const now = await page.evaluate(() => {
+        const { width, height } = document.querySelector('.booth3d-canvas canvas')!.getBoundingClientRect();
+        return JSON.stringify([Math.round(height) === window.innerHeight, width, height, window.djBooth?.screenPoint('left/jog'), window.djBooth?.screenPoint('right/jog')]);
+      });
+      const settled = now.startsWith('[true') && now === last;
+      last = now;
+      return settled;
+    })
+    .toBe(true);
 }
 
 /**

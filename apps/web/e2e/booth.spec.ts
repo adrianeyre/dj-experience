@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { EngineCommandType } from '@dj-experience/audio-engine';
-import { browserFixture, snapshot, startTheNight, type BrowserFixture } from './helpers.ts';
+import { boothSettled, browserFixture, drawEveryFrame, snapshot, startTheNight, type BrowserFixture } from './helpers.ts';
 
 /**
  * The 3D Booth (#26): first-person camera, shared gear controls, the
@@ -8,6 +8,9 @@ import { browserFixture, snapshot, startTheNight, type BrowserFixture } from './
  * the mouse on the canvas, as a player would, and checked against the engine
  * snapshot. `window.djBooth` only says where controls are on screen.
  */
+
+// Big enough that the HUD is clear of the gear: in a smaller window it covers some of the Mixer's knobs.
+test.use({ viewport: { width: 1600, height: 1000 } });
 
 type Point = { x: number; y: number };
 
@@ -33,6 +36,7 @@ async function openBooth(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => window.djBooth?.controls().length ?? 0)).toBeGreaterThan(60);
   await page.getByRole('button', { name: 'Start the night' }).click();
   await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
+  await boothSettled(page);
 }
 
 async function click(page: Page, key: string, modifiers: { shift?: boolean } = {}): Promise<void> {
@@ -110,6 +114,7 @@ async function quieten(page: Page): Promise<void> {
 
 test.describe('3D Booth scene (#37)', () => {
   test('renders the Booth in first person and looks around with the mouse', async ({ page }) => {
+    await drawEveryFrame(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await openBooth(page);
@@ -142,12 +147,12 @@ test.describe('3D Booth scene (#37)', () => {
     // A left drag off the controls steps the DJ along the Booth, moving the viewpoint without turning it.
     expect(await page.evaluate(() => window.djBooth!.step())).toBe(0);
     const stepping = await canvas.screenshot();
-    await drag(page, { x: box.x + 20, y: box.y + box.height - 20 }, { x: box.x + 220, y: box.y + box.height - 60 });
+    await drag(page, { x: box.x + 200, y: box.y + box.height - 20 }, { x: box.x + 400, y: box.y + box.height - 60 });
     const right = await page.evaluate(() => window.djBooth!.step());
     expect(right).toBeGreaterThan(0);
     expect(await page.evaluate(() => window.djBooth!.look())).toEqual(after);
     await expect.poll(async () => Buffer.compare(await canvas.screenshot(), stepping)).not.toBe(0);
-    await drag(page, { x: box.x + 220, y: box.y + box.height - 20 }, { x: box.x + 20, y: box.y + box.height - 20 });
+    await drag(page, { x: box.x + 400, y: box.y + box.height - 20 }, { x: box.x + 200, y: box.y + box.height - 20 });
     expect(await page.evaluate(() => window.djBooth!.step())).toBeLessThan(right);
     const stepped = await page.evaluate(() => window.djBooth!.step());
     // A left drag on a control works the control and leaves the DJ where they are.

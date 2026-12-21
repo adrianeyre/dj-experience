@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { GEAR_ASSETS_SWITCH } from '../src/app/assets/load.ts';
-import { browserFixture, choose, loadThroughEngine, send, snapshot } from './helpers.ts';
+import { browserFixture, choose, drawLightly, loadThroughEngine, send, snapshot } from './helpers.ts';
 
 // Genre-specific Dance Styles (#164, ADR-0054): the Lead Deck's Genre picks
 // the crowd's style, and people move into that style's loops over a few
@@ -10,6 +10,7 @@ import { browserFixture, choose, loadThroughEngine, send, snapshot } from './hel
 
 test.use({ storageState: { cookies: [], origins: [] } });
 test.beforeEach(async ({ page }) => {
+  await drawLightly(page);
   await page.addInitScript((key) => localStorage.setItem(key, 'off'), GEAR_ASSETS_SWITCH);
 });
 // Rigged people are slow to draw in software-rendered test browsers.

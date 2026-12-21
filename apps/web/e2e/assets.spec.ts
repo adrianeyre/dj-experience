@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { CROWD_ASSETS_SWITCH } from '../src/app/assets/crowd.ts';
 import { ASSET_VERSION } from '../src/app/assets/manifest.ts';
 import { GEAR_BUDGETS } from '../src/app/gear/budgets.ts';
-import { assetSite, choose, settledPoint, snapshot } from './helpers.ts';
+import { assetSite, boothSettled, choose, drawLightly, settledPoint, snapshot } from './helpers.ts';
 
 // Gear assets load through the pinned asset manifest, from `/gear-assets/` on
 // the app's own site, where the build copies them from the assets repo
@@ -10,8 +10,11 @@ import { assetSite, choose, settledPoint, snapshot } from './helpers.ts';
 
 // The other tests switch the assets off (playwright.config.ts); these turn them on.
 test.use({ storageState: { cookies: [], origins: [] } });
+// Wide enough that the HUD's buttons stay clear of the Booth's controls.
+test.use({ viewport: { width: 1600, height: 1000 } });
 // The crowd's assets stay off here: `crowd-assets.spec.ts` covers them.
 test.beforeEach(async ({ page }) => {
+  await drawLightly(page);
   await page.addInitScript((key) => localStorage.setItem(key, 'off'), CROWD_ASSETS_SWITCH);
 });
 
@@ -41,6 +44,7 @@ test.describe('3D assets', () => {
     await page.goto('/app/');
     await page.getByRole('button', { name: 'Start the night' }).click();
     await expect.poll(() => page.evaluate(() => window.djAssets?.drawn['left']), { timeout: 30_000 }).toBe('compact-digital-deck');
+    await boothSettled(page);
     const vinyl = await page.evaluate(() => window.djBooth!.screenPoint('left/vinyl'));
     const before = (await snapshot(page)).decks.left.vinylMode;
     await page.mouse.click(vinyl.x, vinyl.y);

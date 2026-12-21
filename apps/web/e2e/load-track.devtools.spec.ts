@@ -33,7 +33,8 @@ test.describe('loading a local file into a Deck', () => {
     // An untagged WAV: no Genre or Key, which come only from tags (ADR-0021).
     expect(decks.left.track).toEqual({
       fileName: left.fileName,
-      durationSeconds: left.truth.durationSeconds,
+      // WebKit on Linux decodes to a few samples' worth of rounding.
+      durationSeconds: expect.closeTo(left.truth.durationSeconds, 3),
       tags: { title: null, artist: null, genre: null, key: null },
       // The SHA-256 of the file's bytes (ADR-0018).
       trackId: expect.stringMatching(/^[0-9a-f]{64}$/),
