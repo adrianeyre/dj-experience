@@ -152,6 +152,15 @@ jobs:
           path: apps/web/playwright-report
           retention-days: 7
 
+      - name: Upload how long each test took
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-timings-${{ matrix.browser }}-${{ matrix.shard }}
+          path: apps/web/test-results/timings.json
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Branch protection requires one check called "CI". It passes only when every job above passed.
   ci:
     name: CI

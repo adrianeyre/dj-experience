@@ -1,16 +1,8 @@
 import { DEFAULT_GAME_PARAMS, topPriorities } from '@dj-experience/game';
 import { describe, expect, it } from 'vitest';
 import { ambienceLevel, crowdLayerLevels, crowdLevel, ease } from '../src/app/audio/levels.ts';
-import {
-  canvasPixelRatio,
-  GRAPHICS,
-  GRAPHICS_PRESETS,
-  GraphicsSafeguard,
-  lowerPreset,
-  SAFEGUARD_SLOW_WINDOWS,
-  SAFEGUARD_WARM_UP_SECONDS,
-  SAFEGUARD_WINDOW_SECONDS,
-} from '../src/app/graphics/presets.ts';
+import { canvasPixelRatio, GRAPHICS, GRAPHICS_PRESETS, GraphicsSafeguard, lowerPreset, RENDER_SCALE_SWITCH, renderScale, SAFEGUARD_SLOW_WINDOWS, SAFEGUARD_WARM_UP_SECONDS, SAFEGUARD_WINDOW_SECONDS } from '../src/app/graphics/presets.ts';
+import { DRAW_EVERY_SWITCH, drawEvery } from '../src/app/booth3d/DrawLessOften.tsx';
 import { bakedLight, bakeVertexColours, linearRgb, segmentsFor, type BakeLighting } from '../src/app/venue/bake.ts';
 import { parseVenueConfig, type VenueConfig } from '../src/app/venue/config.ts';
 import { buildPart, loadVenue } from '../src/app/venue/load.ts';
@@ -229,5 +221,31 @@ describe('the graphics FPS safeguard', () => {
     expect(run(safeguard, 20, stay)).toBeNull();
     safeguard.reset();
     expect(run(safeguard, 20, stay, 'low' as never)).toBeNull();
+  });
+});
+
+/** Storage holding a value for the browser tests' drawing switches. */
+const stored = (value: string | null) => ({ getItem: (key: string) => ([RENDER_SCALE_SWITCH, DRAW_EVERY_SWITCH].includes(key) ? value : null) });
+
+describe('the render scale the browser tests use', () => {
+  it('is every pixel unless the switch holds a share of them', () => {
+    expect(renderScale(stored(null))).toBe(1);
+    expect(renderScale(stored('0.25'))).toBe(0.25);
+    for (const bad of ['0', '-1', '4', 'off', '']) expect(renderScale(stored(bad))).toBe(1);
+    expect(
+      renderScale({
+        getItem: () => {
+          throw new Error('Storage is blocked');
+        },
+      }),
+    ).toBe(1);
+  });
+});
+
+describe('how often the browser tests draw', () => {
+  it('is every frame unless the switch holds up to a second', () => {
+    expect(drawEvery(stored(null))).toBe(0);
+    expect(drawEvery(stored('250'))).toBe(250);
+    for (const bad of ['0', '-5', '60000', 'off', '']) expect(drawEvery(stored(bad))).toBe(0);
   });
 });

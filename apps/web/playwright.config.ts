@@ -20,6 +20,12 @@ const DEV_TOOLS_SPECS = /\.devtools\.spec\.ts$/;
 // src/app/assets/crowd.ts, written out so the config loads no app code.
 const GEAR_ASSETS_SWITCH = 'dj-experience:gear-assets';
 const CROWD_ASSETS_SWITCH = 'dj-experience:crowd-assets';
+// `RENDER_SCALE_SWITCH` in src/app/graphics/presets.ts: a quarter of the pixels
+// each way, because CI draws WebGL on the CPU (ADR-0055).
+const RENDER_SCALE_SWITCH = 'dj-experience:render-scale';
+// `DRAW_EVERY_SWITCH` in src/app/booth3d/DrawLessOften.tsx: four pictures a
+// second. The Booth's logic, which the tests check, still runs every frame.
+const DRAW_EVERY_SWITCH = 'dj-experience:draw-every';
 const primitivesOnly = (url: string) => ({
   cookies: [],
   origins: [
@@ -28,6 +34,8 @@ const primitivesOnly = (url: string) => ({
       localStorage: [
         { name: GEAR_ASSETS_SWITCH, value: 'off' },
         { name: CROWD_ASSETS_SWITCH, value: 'off' },
+        { name: RENDER_SCALE_SWITCH, value: '0.25' },
+        { name: DRAW_EVERY_SWITCH, value: '250' },
       ],
     },
   ],
@@ -44,8 +52,12 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: isCI,
-  retries: isCI ? 2 : 0,
-  reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  retries: isCI ? 1 : 0,
+  // A CI runner draws the Booth on the CPU, so everything on screen takes longer to happen.
+  timeout: isCI ? 60_000 : 30_000,
+  expect: { timeout: isCI ? 15_000 : 5_000 },
+  // The JSON report has how long each test took, for balancing the shards.
+  reporter: isCI ? [['github'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/timings.json' }]] : 'list',
   use: {
     baseURL: baseURL ?? 'http://localhost:4173',
     trace: 'on-first-retry',

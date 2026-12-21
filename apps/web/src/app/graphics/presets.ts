@@ -52,6 +52,24 @@ export function canvasPixelRatio(preset: GraphicsPreset, devicePixelRatio: numbe
   return Math.max(preset.minPixelRatio, screen * preset.resolutionScale);
 }
 
+/**
+ * Set this localStorage key to a number from 0 to 1 to draw the 3D view with
+ * that share of its pixels each way. The browser tests do: CI draws WebGL on
+ * the CPU, where the pixels take most of a frame, and the controls behave the
+ * same at any resolution (ADR-0055).
+ */
+export const RENDER_SCALE_SWITCH = 'dj-experience:render-scale';
+
+/** The share of its pixels the 3D view is drawn with: 1 unless `RENDER_SCALE_SWITCH` says otherwise. */
+export function renderScale(storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): number {
+  try {
+    const scale = Number(storage?.getItem(RENDER_SCALE_SWITCH) ?? 1);
+    return scale > 0 && scale <= 1 ? scale : 1;
+  } catch {
+    return 1;
+  }
+}
+
 /** Below this average frame rate, the FPS safeguard counts a window as slow. */
 export const SAFEGUARD_MIN_FPS = 45;
 /** Each window the safeguard averages over, in seconds. */

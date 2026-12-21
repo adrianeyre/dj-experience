@@ -35,27 +35,27 @@ for (const crowdKind of CROWDS) {
 
     await trigger(page, 'Jumping (85)');
     await expect(page.getByRole('meter', { name: 'Crowd Energy' })).toHaveAttribute('aria-valuenow', '85');
-    await expect.poll(() => share(page, 'handsUp'), { timeout: 5_000 }).toBeGreaterThan(0.5);
+    await expect.poll(() => share(page, 'handsUp')).toBeGreaterThan(0.5);
 
     await trigger(page, 'Idle (Crowd Energy 15)');
-    await expect.poll(() => crowd(page).then((view) => view.handsUp + view.nodding + view.jumping), { timeout: 5_000 }).toBe(0);
+    await expect.poll(() => crowd(page).then((view) => view.handsUp + view.nodding + view.jumping)).toBe(0);
 
     await trigger(page, 'Nodding (50)');
-    if (crowdKind === 'mannequins') await expect.poll(() => share(page, 'nodding'), { timeout: 5_000 }).toBeGreaterThan(0.9);
+    if (crowdKind === 'mannequins') await expect.poll(() => share(page, 'nodding')).toBeGreaterThan(0.9);
     else {
       // The people blend between nodding and two-stepping and full dancing, each in their own loop.
-      await expect.poll(() => share(page, 'nodding'), { timeout: 5_000 }).toBeGreaterThan(0.3);
-      await expect.poll(() => crowd(page).then((view) => (view.nodding + view.swaying) / view.people), { timeout: 5_000 }).toBeGreaterThan(0.9);
+      await expect.poll(() => share(page, 'nodding')).toBeGreaterThan(0.3);
+      await expect.poll(() => crowd(page).then((view) => (view.nodding + view.swaying) / view.people)).toBeGreaterThan(0.9);
     }
     expect((await crowd(page)).handsUp).toBe(0);
 
     await trigger(page, 'Boo');
-    await expect.poll(() => share(page, 'booing'), { timeout: 5_000 }).toBeGreaterThan(0.5);
+    await expect.poll(() => share(page, 'booing')).toBeGreaterThan(0.5);
     await expect(page.locator('.crowd-meter')).toContainText('Booing');
     await expect.poll(() => page.evaluate(() => window.djCrowdAudio!.boos)).toBe(1);
 
     await trigger(page, 'Turn away');
-    await expect.poll(() => share(page, 'facingAway'), { timeout: 5_000 }).toBeGreaterThan(0.3);
+    await expect.poll(() => share(page, 'facingAway')).toBeGreaterThan(0.3);
 
     // Murmurs are a crowd layer that follows the simulation's unease (#64).
     await trigger(page, 'Murmur');

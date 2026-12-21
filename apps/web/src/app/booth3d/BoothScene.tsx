@@ -10,7 +10,7 @@ import type { BoothGear } from '../gear/booth.ts';
 import { applyBoothToEngine } from '../gear/engine-capabilities.ts';
 import { boothIds, buildBooth } from '../gear/load.ts';
 import { useEngineEvents, useEngineSnapshot } from '../use-engine.ts';
-import { canvasPixelRatio, GRAPHICS, type GraphicsPresetId } from '../graphics/presets.ts';
+import { canvasPixelRatio, GRAPHICS, renderScale, type GraphicsPresetId } from '../graphics/presets.ts';
 import { setGraphicsSuggestion, useGraphicsSuggestion } from '../graphics/suggestion.ts';
 import { useSetState } from '../game.ts';
 import { ChallengeDisplay } from '../hud/ChallengeDisplay.tsx';
@@ -48,6 +48,7 @@ import { screenModels } from './DeckScreen.tsx';
 import type { SamplerScreenModel } from './sampler-screen.ts';
 import { samplerScreenModels } from './SamplerScreen.tsx';
 import { Cosmetics, cosmeticsView, type CosmeticsView } from './Cosmetics.tsx';
+import { DrawLessOften, drawEvery } from './DrawLessOften.tsx';
 import type { ShotVenue } from './drop-camera.ts';
 import { dropCameraState, EYE_POSITION, FirstPersonCamera, fovState, lookState, stepState, type DropCameraView } from './FirstPersonCamera.tsx';
 import { boothFraming, DEFAULT_FRAMING } from './framing.ts';
@@ -68,6 +69,9 @@ import { updateSettings, useSettings } from '../settings/settings.ts';
 /** The baked-animation crowd spike (#155): dev builds only, with `?crowdSpike=<variant>` in the URL. Throwaway. */
 const SpikeCrowd = DJ_DEV_TOOLS ? lazy(() => import('../dev/crowd-spike/SpikeCrowd.tsx')) : null;
 const crowdSpike = DJ_DEV_TOOLS && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('crowdSpike') ? window.location.search : null;
+
+/** Milliseconds between pictures: 0, every frame, outside the browser tests. */
+const DRAW_EVERY = drawEvery();
 
 /** The top of the Booth's table (the table itself is part of the Venue). */
 export const TABLE_HEIGHT = 0.9;
@@ -324,7 +328,7 @@ function Booth({ venue }: { venue: LoadedVenue }) {
   const stopped = paused || (photo.active && photo.frozen);
   const settings = useSettings();
   const preset = GRAPHICS[settings.graphics];
-  const pixelRatio = canvasPixelRatio(preset, window.devicePixelRatio);
+  const pixelRatio = canvasPixelRatio(preset, window.devicePixelRatio) * renderScale();
   const started = snapshot.sampleRate !== null;
   const { phase } = useSetState();
   const { booth: choice } = playedBooth(useSetSetup());
@@ -447,6 +451,7 @@ function Booth({ venue }: { venue: LoadedVenue }) {
           <XrControllers />
           <TestHook preset={preset.id} gear={boothLoad.gear} />
           <CaptureRig />
+          {DRAW_EVERY > 0 && <DrawLessOften interval={DRAW_EVERY} />}
         </Canvas>
       ) : null,
     [stopped, pixelRatio, preset, venue, boothLoad, shotVenue, framing],

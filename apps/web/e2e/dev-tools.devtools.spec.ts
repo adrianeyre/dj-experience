@@ -64,7 +64,8 @@ test.describe('FPS overlay (#42)', () => {
     // A short scripted capture: the 60-second button runs the same code.
     const result = await page.evaluate(() => window.djFps!.capture(2));
     expect(result.seconds).toBeGreaterThanOrEqual(2);
-    expect(result.frames).toBeGreaterThan(10);
+    // The tests draw four pictures a second (playwright.config.ts), and the overlay counts pictures.
+    expect(result.frames).toBeGreaterThan(3);
     expect(result.averageFps).toBeGreaterThan(0);
     expect(result.p5Fps).toBeGreaterThan(0);
     expect(result.p5Fps).toBeLessThanOrEqual(result.averageFps * 1.5);

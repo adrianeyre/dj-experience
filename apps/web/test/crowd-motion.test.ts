@@ -88,18 +88,20 @@ describe('the crowd drifts around its spots', () => {
     // The crowd drawn from its assets stands in the life-size layout.
     const crowd = crowdLayout(lifeSizeArea(area), undefined, LIFE_SIZE_JITTER);
     const drifting = crowdDrift(crowd);
+    // Tracked and asserted once: an `expect` per pair is slow enough to time out on a CI runner.
+    let closest = Infinity;
     for (const seconds of TIMES) {
       const places = placesAt(crowd, drifting, seconds);
       for (let i = 0; i < places.length; i += 1) {
         for (let j = i + 1; j < places.length; j += 1) {
           const dx = places[i]!.x - places[j]!.x;
           if (dx > 1 || dx < -1) continue;
-          const apart = Math.hypot(dx, places[i]!.z - places[j]!.z);
-          // Never closer than two bodies' width, shoulder to shoulder.
-          expect(apart).toBeGreaterThanOrEqual(2 * BODY_RADIUS - 1e-9);
+          closest = Math.min(closest, Math.hypot(dx, places[i]!.z - places[j]!.z));
         }
       }
     }
+    // Never closer than two bodies' width, shoulder to shoulder.
+    expect(closest).toBeGreaterThanOrEqual(2 * BODY_RADIUS - 1e-9);
   });
 
   it.each(ROOMS)('lays life-size people out at least 0.56 m apart in %s, on the same floor as the mannequins', (_, area) => {

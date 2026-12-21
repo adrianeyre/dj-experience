@@ -5,7 +5,7 @@
 - **Owner:** Adi
 - **Stack:** TypeScript, React (React Three Fiber), Vite, in a pnpm workspace. Fully static, hosted on GitHub Pages (no backend or database).
 - **URL:** https://dj-experience.adrianeyre.co.uk
-- **Repo:** `adrianeyre/dj-experience` (to be renamed from `temp` once coding is done)
+- **Repo:** `adrianeyre/dj-experience`
 
 Capitalised domain terms (Booth, Deck, Venue, Set, Trainwreck…) are defined in [`GLOSSARY.md`](../../GLOSSARY.md). Architecture decisions are recorded in [`docs/architectural-decision-record/`](../architectural-decision-record/) and cited here as ADR-NNNN.
 
