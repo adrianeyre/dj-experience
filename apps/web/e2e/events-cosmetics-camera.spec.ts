@@ -91,16 +91,16 @@ test.describe('Cosmetics (#120)', () => {
     const trim = picker.getByRole('checkbox', { name: /Neon Booth trim/ });
     const tape = picker.getByRole('checkbox', { name: /Hazard tape/ });
     await trim.check();
-    await expect.poll(() => page.evaluate(() => window.djBooth!.cosmetics().worn)).toEqual(['neon-booth-trim']);
+    await expect.poll(() => page.evaluate(() => window.djBooth?.cosmetics().worn)).toEqual(['neon-booth-trim']);
     // Both go on the front of the Booth, so wearing the tape takes off the trim.
     await tape.check();
     await expect(trim).not.toBeChecked();
-    await expect.poll(() => page.evaluate(() => window.djBooth!.cosmetics().worn)).toEqual(['hazard-tape']);
+    await expect.poll(() => page.evaluate(() => window.djBooth?.cosmetics().worn)).toEqual(['hazard-tape']);
     await waitForSavedSetting(page, 'cosmetics', ['hazard-tape']);
 
     await page.reload();
     await expect(page.getByRole('group', { name: 'Cosmetics' }).getByRole('checkbox', { name: /Hazard tape/ })).toBeChecked();
-    await expect.poll(() => page.evaluate(() => window.djBooth!.cosmetics().worn)).toEqual(['hazard-tape']);
+    await expect.poll(() => page.evaluate(() => window.djBooth?.cosmetics().worn)).toEqual(['hazard-tape']);
   });
 });
 

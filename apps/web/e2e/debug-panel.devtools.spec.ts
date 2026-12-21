@@ -180,12 +180,12 @@ test.describe('Engine Debug Panel', () => {
     await left.getByRole('button', { name: 'Play' }).click();
     await expect.poll(() => snapshot(page).then((s) => s.decks.left.positionSeconds)).toBeGreaterThan(0.5);
 
-    // Read what's on screen each animation frame for a second.
+    // Read what's on screen each animation frame for a second, and longer if the browser is slow, for enough frames to tell.
     const frames = await page.evaluate(async () => {
       const deck = document.querySelector('[data-deck="left"]')!;
       const found: { rotation: string; position: string; rate: string; snapshot: number }[] = [];
       const end = performance.now() + 1000;
-      while (performance.now() < end) {
+      while (performance.now() < end || found.length < 25) {
         await new Promise(requestAnimationFrame);
         found.push({
           rotation: (deck.querySelector('.jog-platter') as HTMLElement).style.transform,
@@ -196,7 +196,7 @@ test.describe('Engine Debug Panel', () => {
       }
       return found;
     });
-    expect(frames.length).toBeGreaterThan(20);
+    expect(frames.length).toBeGreaterThanOrEqual(25);
 
     // The platter turns on nearly every frame: no stalls waiting for the worklet's reports.
     const moved = frames.slice(1).filter((frame, i) => frame.rotation !== frames[i]!.rotation).length;

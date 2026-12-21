@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { BoothChoice } from '../src/app/gear/booth.ts';
 import { GEAR_BUDGETS } from '../src/app/gear/budgets.ts';
-import { boothSettled, choose, loadThroughEngine, send, snapshot, toneWav } from './helpers.ts';
+import { boothSettled, choose, loadThroughEngine, send, settledPoint, snapshot, toneWav } from './helpers.ts';
 
 /**
  * The production gear (#94): the vinyl Deck Models' platter, tonearm,
@@ -47,10 +47,8 @@ async function point(page: Page, key: string): Promise<{ x: number; y: number }>
     await page.mouse.down({ button: 'right' });
     await page.mouse.move(viewport.width / 2 + dx, viewport.height / 2 + dy, { steps: 4 });
     await page.mouse.up({ button: 'right' });
-    // The camera turns on the next frame.
-    await nextFrame(page);
-    await nextFrame(page);
-    at = await page.evaluate((k) => window.djBooth!.screenPoint(k), key);
+    // The camera turns on the next frame, and WebKit can deliver the last moves late.
+    at = await settledPoint(page, key);
   }
   expect(inView(at), `${key} is in view`).toBe(true);
   return at;

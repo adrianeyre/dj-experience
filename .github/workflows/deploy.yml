@@ -55,7 +55,7 @@ jobs:
     name: Smoke test the live site (${{ matrix.browser }} ${{ matrix.shard }})
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -85,4 +85,8 @@ jobs:
           BROWSER: ${{ matrix.browser }}
           SHARD: ${{ matrix.shard }}
           JOBS: ${{ strategy.job-total }}
-        run: pnpm exec playwright test --project="$BROWSER" --shard="$SHARD/$((JOBS / 3))"
+        run: |
+          # Firefox on Linux has no WebGL without a display, even headless.
+          display=()
+          if [ "$BROWSER" = firefox ]; then display=(xvfb-run --auto-servernum); fi
+          "${display[@]}" node scripts/e2e-shard.ts "$SHARD/$((JOBS / 3))" --project="$BROWSER"

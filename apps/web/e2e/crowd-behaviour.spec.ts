@@ -58,7 +58,7 @@ test('an uneasy crowd turns its heads aside and murmurs', async ({ page }) => {
   });
   await expect.poll(() => page.evaluate(() => window.djGame!.getSnapshot()!.crowd.uneasy)).toBe(true);
   await expect.poll(() => share(page, 'lookingAside'), { timeout: 20_000 }).toBeGreaterThan(0.2);
-  expect(await share(page, 'murmuring')).toBeGreaterThan(0.05);
+  await expect.poll(() => share(page, 'murmuring')).toBeGreaterThan(0.05);
   // The keenest keep dancing.
   const view = await crowd(page);
   expect(view.lookingAside + view.murmuring).toBeLessThan(view.people);

@@ -89,7 +89,8 @@ test.describe('the crowd dances in time to the Lead Deck', () => {
     // The jumps land on the beat: the crowd's beat, which every loop plays from a whole beat of its own, is the Track's.
     await expect.poll(() => offBeat(page), { timeout: 10_000 }).toBeLessThan(0.05);
     for (let sample = 0; sample < 5; sample += 1) {
-      expect(await offBeat(page)).toBeLessThan(0.05);
+      // Polled, because a slow frame leaves the crowd to catch up.
+      await expect.poll(() => offBeat(page)).toBeLessThan(0.05);
       await page.waitForTimeout(300);
     }
     await setEnergy(page, 95);

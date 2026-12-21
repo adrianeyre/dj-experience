@@ -110,7 +110,7 @@ jobs:
     name: Playwright (${{ matrix.browser }} ${{ matrix.shard }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -142,10 +142,13 @@ jobs:
         run: |
           projects=(--project="$BROWSER (dev tools)")
           if [ "$EVENT" != push ]; then projects+=(--project="$BROWSER"); fi
-          pnpm exec playwright test "${projects[@]}" --shard="$SHARD/$((JOBS / 3))"
+          # Firefox on Linux has no WebGL without a display, even headless.
+          display=()
+          if [ "$BROWSER" = firefox ]; then display=(xvfb-run --auto-servernum); fi
+          "${display[@]}" node scripts/e2e-shard.ts "$SHARD/$((JOBS / 3))" "${projects[@]}"
 
       - name: Upload the Playwright report
-        if: ${{ failure() }}
+        if: ${{ failure() || cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report-${{ matrix.browser }}-${{ matrix.shard }}

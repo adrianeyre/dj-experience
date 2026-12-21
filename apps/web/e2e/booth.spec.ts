@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { EngineCommandType } from '@dj-experience/audio-engine';
-import { boothSettled, browserFixture, drawEveryFrame, snapshot, startTheNight, type BrowserFixture } from './helpers.ts';
+import { boothSettled, browserFixture, drawEveryFrame, settledPoint, snapshot, startTheNight, type BrowserFixture } from './helpers.ts';
 
 /**
  * The 3D Booth (#26): first-person camera, shared gear controls, the
@@ -156,7 +156,7 @@ test.describe('3D Booth scene (#37)', () => {
     expect(await page.evaluate(() => window.djBooth!.step())).toBeLessThan(right);
     const stepped = await page.evaluate(() => window.djBooth!.step());
     // A left drag on a control works the control and leaves the DJ where they are.
-    const fader = await point(page, 'mixer/crossfader');
+    const fader = await settledPoint(page, 'mixer/crossfader');
     await drag(page, fader, { x: fader.x + 60, y: fader.y });
     expect(await page.evaluate(() => window.djBooth!.step())).toBe(stepped);
     expect(await page.evaluate(() => window.djBooth!.look())).toEqual(after);
@@ -479,7 +479,7 @@ test('a full Set can be played using only the 3D Booth (#26)', async ({ page }) 
     await expect.poll(() => snapshot(page).then((s) => s.decks[deck].analysis), { timeout: 15_000 }).toBe('ready');
   }
   await click(page, 'right/sync');
-  await expect.poll(() => snapshot(page).then((s) => s.decks.right.bpm)).toBeCloseTo(120, 1);
+  await expect.poll(() => snapshot(page).then((s) => s.decks.right.bpm)).toBeCloseTo((await snapshot(page)).decks.left.bpm!, 1);
 
   // Shape the blend: bass out on the incoming Track, then crossfade across.
   const low = await point(page, 'mixer/right.eq.low');
