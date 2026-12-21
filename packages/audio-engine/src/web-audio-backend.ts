@@ -70,6 +70,22 @@ export interface WebAudioBackend extends AudioBackend {
 /** How quickly the master volume glides to a new value, in seconds (a time constant). */
 const OUTPUT_VOLUME_SMOOTHING = 0.02;
 
+/**
+ * How long audio takes to reach the speakers, in seconds, or 0 where it isn't
+ * safe to ask. Firefox on Linux asks PulseAudio the first time, and waits
+ * holding a lock that a running audio callback may need, while that callback
+ * holds the one PulseAudio needs. Neither lets go, and the page freezes: about
+ * one start in 20 in our tests. The latency only lines the lights up with the
+ * music, so there they run that little bit early instead.
+ */
+export function readOutputLatency(context: Pick<AudioContext, 'outputLatency'>, browser: { firefox: boolean; platform: string } = currentBrowser()): number {
+  if (browser.firefox && browser.platform.startsWith('Linux')) return 0;
+  return context.outputLatency ?? 0;
+}
+
+/** Told by a property only Firefox has, not the user agent, which people and tests change. */
+const currentBrowser = () => ({ firefox: 'mozInnerScreenX' in globalThis, platform: globalThis.navigator?.platform ?? '' });
+
 export function createWebAudioBackend({ workletUrl, createContext }: WebAudioBackendOptions): WebAudioBackend {
   let context: AudioContext | null = null;
   const voices = new Map<DeckId, DeckVoice>();
@@ -120,7 +136,7 @@ export function createWebAudioBackend({ workletUrl, createContext }: WebAudioBac
           voices.set(deck, portVoice(node.port));
         }
         await resumed;
-        return { sampleRate: ctx.sampleRate, baseLatency: ctx.baseLatency ?? 0, outputLatency: ctx.outputLatency ?? 0 };
+        return { sampleRate: ctx.sampleRate, baseLatency: ctx.baseLatency ?? 0, outputLatency: readOutputLatency(ctx) };
       })();
     },
     currentTime() {
@@ -136,7 +152,7 @@ export function createWebAudioBackend({ workletUrl, createContext }: WebAudioBac
       return lastContextTime + Math.min(0.05, (now - lastSeenAt) / 1000);
     },
     outputLatency() {
-      return context?.outputLatency ?? 0;
+      return context ? readOutputLatency(context) : 0;
     },
     async decode(data: ArrayBuffer): Promise<DecodedAudio> {
       const buffer = await ensureContext().decodeAudioData(data);

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { BoothChoice } from '../src/app/gear/booth.ts';
 import { GEAR_BUDGETS } from '../src/app/gear/budgets.ts';
-import { boothSettled, choose, loadThroughEngine, send, settledPoint, snapshot, toneWav } from './helpers.ts';
+import { boothSettled, choose, loadThroughEngine, send, settledPoint, snapshot, toneWav, waitForAudio } from './helpers.ts';
 
 /**
  * The production gear (#94): the vinyl Deck Models' platter, tonearm,
@@ -196,7 +196,7 @@ test.describe('slip and reverse on the digital Deck Models (#102)', () => {
 
     // Hold the platter still for a moment: the slip playhead runs on.
     await send(page, { type: 'deck.jog', deck: 'left', action: 'touch', zone: 'top' });
-    await page.waitForTimeout(600);
+    await waitForAudio(page, 0.6);
     const held = (await snapshot(page)).decks.left;
     expect(held.slip.positionSeconds).not.toBeNull();
     expect(held.slip.positionSeconds!).toBeGreaterThan(held.positionSeconds + 0.3);

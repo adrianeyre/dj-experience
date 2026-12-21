@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Download, type Page } from '@playwright/test';
-import { browserFixture, loadThroughEngine, send, snapshot, startTheNight, waitForAudio } from './helpers.ts';
+import { browserFixture, drawEveryFrame, loadThroughEngine, send, snapshot, startTheNight, waitForAudio } from './helpers.ts';
 
 /**
  * Recording and capture (#108): record a Set and download it with its
@@ -103,6 +103,9 @@ test.describe('recording a Set', () => {
 
 test.describe('Highlight Clips', () => {
   test('a Drop landing at high Crowd Energy keeps a clip, downloadable after the Set', async ({ page }) => {
+    // A clip needs pictures from the start, and drawing them all on CI's CPU is slow.
+    test.slow();
+    await drawEveryFrame(page);
     await startTheNight(page);
     await expect.poll(() => page.evaluate(() => window.djGame!.getSet().phase)).toBe('playing');
     const state = await captureState(page);

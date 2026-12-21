@@ -90,7 +90,8 @@ test.describe('3D assets', () => {
       expect(stats.drawCalls, `${slot} draw calls`).toBeLessThanOrEqual(GEAR_BUDGETS.sampler.drawCalls);
       expect(stats.texturePixels, `${slot} texture pixels`).toBeLessThanOrEqual(GEAR_BUDGETS.sampler.texturePixels);
     }
-    // The pointer still grabs each control's primitive under the model's node.
+    // The pointer still grabs each control's primitive under the model's node. Pads play once the engine is running.
+    await expect.poll(() => snapshot(page).then((s) => s.audio)).toBe('running');
     await page.evaluate(() => {
       window.djEngine!.send({ type: 'mixer.setMasterLevel', level: 0.2 });
       const played: string[] = [];

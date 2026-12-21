@@ -287,7 +287,13 @@ export async function settledPoint(page: Page, key: string): Promise<{ x: number
   await expect
     .poll(async () => {
       await page.waitForTimeout(200);
-      const now = JSON.stringify(await page.evaluate((k) => window.djBooth!.screenPoint(k), key));
+      const now = JSON.stringify(
+        await page.evaluate(async (k) => {
+          // As in `boothSettled`: two looks in the same slow frame would always seem still.
+          for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
+          return window.djBooth!.screenPoint(k);
+        }, key),
+      );
       const still = now === last;
       last = now;
       return still;

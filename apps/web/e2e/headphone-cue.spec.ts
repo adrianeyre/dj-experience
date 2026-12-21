@@ -45,7 +45,7 @@ test('Split Cue puts cue in the left ear, whatever the Cue Mix', async ({ page }
   await send(page, { type: 'mixer.setSplitCue', enabled: true });
   await expect.poll(() => snapshot(page).then((s) => s.decks.left.playing && s.decks.right.playing)).toBe(true);
   await installTap(page, 'headphones');
-  await page.waitForTimeout(100);
+  await waitForAudio(page, 0.2);
   const left = await recordTap(page, 0.5);
   expect(toneFrequency(left.samples, left.sampleRate)).toBeCloseTo(330, -0.5);
 });

@@ -131,6 +131,8 @@ test.describe('keyboard shortcuts (#116)', () => {
     for (let step = 0; step < 10; step += 1) await page.keyboard.press('KeyD');
     await expect.poll(() => snapshot(page).then((s) => s.mixer.channels.right.eq[0])).toBe(-1);
     await page.keyboard.press('Space');
+    // Sync needs both Beat Grids.
+    await expect.poll(() => snapshot(page).then((s) => [s.decks.left.analysis, s.decks.right.analysis]), { timeout: 20_000 }).toEqual(['ready', 'ready']);
     await page.keyboard.press('KeyY');
     await expect.poll(() => snapshot(page).then((s) => s.decks.right.playing)).toBe(true);
     await expect.poll(() => snapshot(page).then((s) => Math.abs((s.decks.right.bpm ?? 0) - (s.decks.left.bpm ?? 1)))).toBeLessThan(0.1);

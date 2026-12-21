@@ -2,7 +2,7 @@ import { expect, test, type Page, type Request } from '@playwright/test';
 import { CROWD_ASSETS_SWITCH } from '../src/app/assets/crowd.ts';
 import { GEAR_ASSETS_SWITCH } from '../src/app/assets/load.ts';
 import { ASSET_VERSION } from '../src/app/assets/manifest.ts';
-import { assetSite, boothSettled, choose, drawLightly, snapshot, waitForSavedSetting } from './helpers.ts';
+import { assetSite, boothSettled, choose, drawLightly, snapshot, waitForSavedSetting, waitForCrowd } from './helpers.ts';
 
 // The crowd's assets load lazily with a Venue that has a crowd in the room,
 // from the pinned asset version on the app's own site, and the Mannequin
@@ -175,6 +175,8 @@ test.describe("the crowd's assets", () => {
     }, CROWD_ASSETS_SWITCH);
     await page.goto('/app/');
     await expect(page.getByRole('region', { name: 'Booth' })).toHaveAttribute('data-venue', 'club', { timeout: 30_000 });
+    // The Club has its Mannequin Crowd before the switch changes, or it would fetch the people itself.
+    await waitForCrowd(page, 'mannequins');
     await page.evaluate((key) => {
       sessionStorage.setItem('crowd-assets-on', '1');
       localStorage.removeItem(key);
