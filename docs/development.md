@@ -68,6 +68,6 @@ Dev builds (`pnpm dev`, or `pnpm --filter @dj-experience/web build:dev-tools`) h
 | Command | When to run it |
 | --- | --- |
 | `pnpm --filter @dj-experience/web docs:pages` | After changing gear, Venues, Club Lights, Cosmetics, Achievements or shortcuts |
-| `pnpm --filter @dj-experience/web docs:images` | After changing how something looks. It takes the pictures in `docs/images/` from the running app. Add `gear`, `venues`, `cosmetics`, `props` or `screenshots` to take only those |
+| `pnpm --filter @dj-experience/web docs:images` | After changing how something looks. It takes the pictures in `docs/images/` from the running app. Add `gear`, `venues`, `cosmetics`, `props` or `screenshots` to take only those, or `hero` for the picture at the top of the README, which is in `apps/web/public/images/`. After `hero`, run `brand:render` to put it on the share card |
 
 See [Contributing](../CONTRIBUTING.md) for how work is tracked, and [CI and deployment](ci-and-deployment.md) for what runs on a pull request.
