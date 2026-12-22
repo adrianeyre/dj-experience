@@ -21,10 +21,27 @@ A new push to the pull request cancels the run in progress.
 
 Two workflows start together:
 
-- [`deploy.yml`](../.github/workflows/deploy.yml) builds the site, puts it on GitHub Pages at https://dj-experience.adrianeyre.co.uk, then runs the browser tests against the live site, split the same way.
+- [`deploy.yml`](../.github/workflows/deploy.yml) makes a [release](#releases) if there's something to release, builds the site, puts it on GitHub Pages at https://dj-experience.adrianeyre.co.uk, then runs the browser tests against the live site, split the same way.
 - `ci.yml` runs again. It leaves out the browser tests that the live site gets, and keeps the ones that need the dev tools.
 
 You can also start a deployment by hand: open **Actions → Deploy → Run workflow** on GitHub.
+
+## Releases
+
+[semantic-release](https://semantic-release.gitbook.io) makes the releases, in the Deploy workflow's Release job ([ADR-0062](architectural-decision-record/0062-semantic-release-makes-releases-in-the-deploy-workflow.md)). It reads the commit messages since the last release's tag, which follow [Conventional Commits](https://www.conventionalcommits.org):
+
+| Commit | Release |
+| --- | --- |
+| `fix: …`, `perf: …` or a revert | Patch, such as 0.1.0 to 0.1.1 |
+| `feat: …` | Minor, such as 0.1.0 to 0.2.0 |
+| `feat!: …`, or a `BREAKING CHANGE:` footer | Major, such as 0.1.0 to 1.0.0 |
+| `docs: …`, `ci: …`, `chore: …`, `test: …`, `refactor: …` and others | None. The site still deploys |
+
+For a release, it adds the changes to [`CHANGELOG.md`](../CHANGELOG.md), writes the version to `apps/web/package.json` (the site's footer shows both), commits them to `main` as `chore(release): <version> [skip ci]`, tags the commit `v<version>` and makes a GitHub release. The rest of the run deploys that commit. Don't change the version or add Changelog entries by hand.
+
+The Release job pushes to `main` with the workflow's own `GITHUB_TOKEN`. If you ever require pull requests or status checks on `main`, let that push through, or the job fails and nothing deploys.
+
+The settings are in [`release.config.js`](../release.config.js).
 
 ## When a job fails
 

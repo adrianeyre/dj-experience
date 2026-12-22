@@ -1,6 +1,7 @@
 name: Deploy
 
-# Every merge to main builds the site and deploys it to GitHub Pages at
+# Every merge to main makes a release if its commits warrant one (ADR-0062),
+# then builds the site and deploys it to GitHub Pages at
 # https://dj-experience.adrianeyre.co.uk (ADR-0002, ADR-0006). The smoke test
 # runs in parallel shards, one set per browser, so it takes minutes (ADR-0055).
 on:
@@ -19,12 +20,49 @@ env:
   SITE_URL: https://dj-experience.adrianeyre.co.uk
 
 jobs:
+  # Commits the new version and Changelog to main. GitHub starts no workflows for
+  # a push made with GITHUB_TOKEN, so this run builds and deploys that commit itself.
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # semantic-release reads every commit since the last release's tag.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+
+      # 0.1.0 came out before semantic-release. Without its tag the next release would be 1.0.0.
+      - name: Tag 0.1.0, if it isn't yet
+        run: |
+          if ! git rev-parse --quiet --verify refs/tags/v0.1.0; then
+            git tag v0.1.0 41c9359651c6a89784329b836274a620ca99065b
+            git push origin refs/tags/v0.1.0
+          fi
+
+      - name: semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm release
+
+      - name: Find the commit to deploy
+        id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build
+    needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.sha }}
       - uses: ./.github/actions/setup
 
       - name: Build (includes the info page bundle assertion)

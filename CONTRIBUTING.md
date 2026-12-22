@@ -11,6 +11,10 @@
 
 See [Getting started](docs/getting-started.md) and [Development](docs/development.md). Before opening a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. CI runs these plus Playwright, a Lighthouse run on the info page (`pnpm lighthouse`, performance at least 90), the fixture check and the licence check, and `main` requires CI to pass.
 
+## Commit messages
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org), such as `feat: add a Venue` or `fix: keep the beat after a loop`. They decide the next version and become the Changelog, so write `feat` and `fix` subjects for players. If you squash a PR, its title is the commit message. See [Releases](docs/ci-and-deployment.md#releases).
+
 ## How work is tracked
 
 - Each PRD phase is a **milestone**.

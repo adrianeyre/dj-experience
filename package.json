@@ -19,6 +19,7 @@
     "test:e2e": "pnpm --filter @dj-experience/web test:e2e",
     "lighthouse": "pnpm --filter @dj-experience/web lighthouse",
     "check:licences": "node scripts/check-licences.ts",
+    "release": "semantic-release",
     "fixtures:generate": "node fixtures/src/cli.ts",
     "fixtures:check": "node fixtures/src/cli.ts --check",
     "tracks:render": "node tracks/src/cli.ts",
@@ -28,8 +29,12 @@
     "spike:beat-grid": "node packages/audio-engine/scripts/beat-grid-spike.ts"
   },
   "devDependencies": {
+    "@semantic-release/changelog": "8.0.0",
+    "@semantic-release/git": "12.0.0",
     "@types/node": "26.6.12",
+    "conventional-changelog-conventionalcommits": "10.4.3",
     "oxlint": "1.98.0",
+    "semantic-release": "26.0.3",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }
