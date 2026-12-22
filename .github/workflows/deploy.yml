@@ -37,14 +37,6 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup
 
-      # 0.1.0 came out before semantic-release. Without its tag the next release would be 1.0.0.
-      - name: Tag 0.1.0, if it isn't yet
-        run: |
-          if ! git rev-parse --quiet --verify refs/tags/v0.1.0; then
-            git tag v0.1.0 41c9359651c6a89784329b836274a620ca99065b
-            git push origin refs/tags/v0.1.0
-          fi
-
       - name: semantic-release
         env:
           GITHUB_TOKEN: ${{ github.token }}
