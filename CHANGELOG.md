@@ -2,6 +2,12 @@
 
 Every release of DJ Experience, newest first. The version is shown in the site's footer.
 
+## 0.1.1 (22 December 2026)
+
+### Bug Fixes
+
+* show the real crowd in the README, home page and share card pictures ([a9f1ba4](https://github.com/adrianeyre/dj-experience/commit/a9f1ba4d27423e3cc9ad642c6a331b9a02925c62))
+
 ## 0.1.0 (18 December 2026)
 
 The first public version.
