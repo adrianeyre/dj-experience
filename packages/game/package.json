@@ -1,0 +1,19 @@
+{
+  "name": "@dj-experience/game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Deterministic game simulation for DJ Experience. No React (ADR-0004).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./genre": "./src/genre.ts",
+    "./reputation": "./src/reputation.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@dj-experience/audio-engine": "workspace:*"
+  }
+}

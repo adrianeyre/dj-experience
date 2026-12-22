@@ -1,0 +1,1181 @@
+{
+  "id": "warehouse",
+  "name": "the Warehouse",
+  "environment": {
+    "background": "#050505",
+    "fog": {
+      "colour": "#0a0909",
+      "near": 4,
+      "far": 20
+    },
+    "ambient": {
+      "colour": "#7a6f72",
+      "intensity": 0.18
+    },
+    "occlusion": 0.7,
+    "parts": [
+      {
+        "name": "loading bay",
+        "position": [
+          0,
+          -0.45,
+          1.415
+        ],
+        "size": [
+          20,
+          0.9,
+          4.35
+        ],
+        "colour": "#202022"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#141416"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#ff3b30",
+        "glow": true
+      },
+      {
+        "name": "concrete floor",
+        "position": [
+          0,
+          -0.95,
+          -7.3
+        ],
+        "size": [
+          20.0,
+          0.1,
+          13.2
+        ],
+        "colour": "#2b2b2c"
+      },
+      {
+        "name": "back wall (brick)",
+        "position": [
+          0,
+          3.1,
+          -14.05
+        ],
+        "size": [
+          20.6,
+          8.0,
+          0.3
+        ],
+        "colour": "#3b2624"
+      },
+      {
+        "name": "left wall (brick)",
+        "position": [
+          -10.15,
+          3.1,
+          -5.2
+        ],
+        "size": [
+          0.3,
+          8.0,
+          18.0
+        ],
+        "colour": "#352321"
+      },
+      {
+        "name": "right wall (brick)",
+        "position": [
+          10.15,
+          3.1,
+          -5.2
+        ],
+        "size": [
+          0.3,
+          8.0,
+          18.0
+        ],
+        "colour": "#352321"
+      },
+      {
+        "name": "wall behind the Booth",
+        "position": [
+          0,
+          3.1,
+          3.75
+        ],
+        "size": [
+          20.6,
+          8.0,
+          0.3
+        ],
+        "colour": "#211a19"
+      },
+      {
+        "name": "roof",
+        "position": [
+          0,
+          7.1,
+          -5.2
+        ],
+        "size": [
+          20.0,
+          0.2,
+          18.0
+        ],
+        "colour": "#151517"
+      },
+      {
+        "name": "roller shutter",
+        "position": [
+          -6,
+          1.6,
+          -13.85
+        ],
+        "size": [
+          4.5,
+          5.0,
+          0.1
+        ],
+        "colour": "#5a5d60"
+      },
+      {
+        "name": "fire exit",
+        "position": [
+          9.95,
+          0.6,
+          -11.5
+        ],
+        "size": [
+          0.06,
+          2.2,
+          1.1
+        ],
+        "colour": "#2bd46b",
+        "glow": true
+      },
+      {
+        "name": "red work light",
+        "position": [
+          -9.95,
+          4.2,
+          -4
+        ],
+        "size": [
+          0.06,
+          0.2,
+          0.6
+        ],
+        "colour": "#ff3b30",
+        "glow": true
+      },
+      {
+        "name": "red work light 2",
+        "position": [
+          9.95,
+          4.2,
+          -4
+        ],
+        "size": [
+          0.06,
+          0.2,
+          0.6
+        ],
+        "colour": "#ff3b30",
+        "glow": true
+      },
+      {
+        "name": "graffiti panel",
+        "position": [
+          6,
+          2.0,
+          -13.88
+        ],
+        "size": [
+          5,
+          2.6,
+          0.05
+        ],
+        "colour": "#4a2f5e"
+      },
+      {
+        "name": "fog machine",
+        "position": [
+          -8.8,
+          -0.6,
+          -1.6
+        ],
+        "size": [
+          0.8,
+          0.5,
+          0.5
+        ],
+        "colour": "#111111"
+      },
+      {
+        "name": "pallet stack",
+        "position": [
+          8.5,
+          -0.5,
+          -12.4
+        ],
+        "size": [
+          1.6,
+          0.8,
+          1.2
+        ],
+        "colour": "#6b5233"
+      },
+      {
+        "name": "pallet stack 2",
+        "position": [
+          -8.6,
+          -0.5,
+          -12.6
+        ],
+        "size": [
+          1.2,
+          0.8,
+          1.2
+        ],
+        "colour": "#6b5233"
+      },
+      {
+        "name": "left speaker stack",
+        "position": [
+          -4.2,
+          1.2,
+          -0.4
+        ],
+        "size": [
+          1.2,
+          2.4,
+          0.9
+        ],
+        "colour": "#0e0e10"
+      },
+      {
+        "name": "right speaker stack",
+        "position": [
+          4.2,
+          1.2,
+          -0.4
+        ],
+        "size": [
+          1.2,
+          2.4,
+          0.9
+        ],
+        "colour": "#0e0e10"
+      },
+      {
+        "name": "left sub",
+        "position": [
+          -4.2,
+          -0.45,
+          -1.5
+        ],
+        "size": [
+          1.4,
+          0.9,
+          1.0
+        ],
+        "colour": "#0e0e10"
+      },
+      {
+        "name": "right sub",
+        "position": [
+          4.2,
+          -0.45,
+          -1.5
+        ],
+        "size": [
+          1.4,
+          0.9,
+          1.0
+        ],
+        "colour": "#0e0e10"
+      },
+      {
+        "name": "steel column -6.5 -4.6",
+        "position": [
+          -6.5,
+          3.1,
+          -4.6
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column -6.5 -10.2",
+        "position": [
+          -6.5,
+          3.1,
+          -10.2
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column -2.2 -4.6",
+        "position": [
+          -2.2,
+          3.1,
+          -4.6
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column -2.2 -10.2",
+        "position": [
+          -2.2,
+          3.1,
+          -10.2
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column 2.2 -4.6",
+        "position": [
+          2.2,
+          3.1,
+          -4.6
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column 2.2 -10.2",
+        "position": [
+          2.2,
+          3.1,
+          -10.2
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column 6.5 -4.6",
+        "position": [
+          6.5,
+          3.1,
+          -4.6
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "steel column 6.5 -10.2",
+        "position": [
+          6.5,
+          3.1,
+          -10.2
+        ],
+        "size": [
+          0.45,
+          8.0,
+          0.45
+        ],
+        "colour": "#3e4245",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roof girder -2.6",
+        "position": [
+          0,
+          6.6,
+          -2.6
+        ],
+        "size": [
+          20.0,
+          0.5,
+          0.3
+        ],
+        "colour": "#2c2e30"
+      },
+      {
+        "name": "roof girder -6.4",
+        "position": [
+          0,
+          6.6,
+          -6.4
+        ],
+        "size": [
+          20.0,
+          0.5,
+          0.3
+        ],
+        "colour": "#2c2e30"
+      },
+      {
+        "name": "roof girder -10.2",
+        "position": [
+          0,
+          6.6,
+          -10.2
+        ],
+        "size": [
+          20.0,
+          0.5,
+          0.3
+        ],
+        "colour": "#2c2e30"
+      },
+      {
+        "name": "lighting truss",
+        "position": [
+          0,
+          5.2,
+          -4.6
+        ],
+        "size": [
+          16,
+          0.3,
+          0.3
+        ],
+        "colour": "#2a2a2c"
+      },
+      {
+        "name": "lighting truss back",
+        "position": [
+          0,
+          5.2,
+          -10.2
+        ],
+        "size": [
+          16,
+          0.3,
+          0.3
+        ],
+        "colour": "#2a2a2c"
+      },
+      {
+        "name": "front truss",
+        "position": [
+          0,
+          4.6,
+          -1.0
+        ],
+        "size": [
+          10,
+          0.3,
+          0.3
+        ],
+        "colour": "#2a2a2c"
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -9.9,
+          4.2,
+          -4
+        ],
+        "colour": "#ff3b30",
+        "intensity": 1.6,
+        "range": 6
+      },
+      {
+        "position": [
+          9.9,
+          4.2,
+          -4
+        ],
+        "colour": "#ff3b30",
+        "intensity": 1.6,
+        "range": 6
+      },
+      {
+        "position": [
+          0,
+          6.8,
+          -7
+        ],
+        "colour": "#5b6cff",
+        "intensity": 0.8,
+        "range": 9
+      },
+      {
+        "position": [
+          9.8,
+          1.0,
+          -11.5
+        ],
+        "colour": "#2bd46b",
+        "intensity": 0.6,
+        "range": 3
+      },
+      {
+        "position": [
+          0,
+          4.5,
+          1.8
+        ],
+        "colour": "#c9c5e6",
+        "intensity": 0.9,
+        "range": 5
+      },
+      {
+        "position": [
+          -6,
+          4.5,
+          -13
+        ],
+        "colour": "#ff6a3a",
+        "intensity": 0.6,
+        "range": 5
+      }
+    ],
+    "liveLights": {
+      "sky": "#c9c5e6",
+      "ground": "#120e0e",
+      "hemisphere": 1.2,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.4
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ff2d2d",
+      "#ffffff",
+      "#7b5cff",
+      "#ff8a2d"
+    ],
+    "beams": [
+      {
+        "position": [
+          -6,
+          5.05,
+          -10.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3.3,
+          5.05,
+          -10.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3.3,
+          5.05,
+          -10.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          6,
+          5.05,
+          -10.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          -6,
+          5.05,
+          -4.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3.3,
+          5.05,
+          -4.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3.3,
+          5.05,
+          -4.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          6,
+          5.05,
+          -4.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          -1,
+          5.05,
+          -10.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          1,
+          5.05,
+          -10.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -1,
+          5.05,
+          -4.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          1,
+          5.05,
+          -4.6
+        ],
+        "colour": 2
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -3,
+          5.0,
+          -13.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3,
+          5.0,
+          -13.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          5.3,
+          -13.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -9.6,
+          4.5,
+          -9
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          9.6,
+          4.5,
+          -9
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          0,
+          5.05,
+          -10.2
+        ],
+        "colour": 3
+      },
+      {
+        "position": [
+          -6,
+          5.05,
+          -4.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          6,
+          5.05,
+          -4.6
+        ],
+        "colour": 0
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -7,
+          5.0,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          -3.5,
+          5.0,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          0,
+          5.0,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          3.5,
+          5.0,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          7,
+          5.0,
+          -4.6
+        ]
+      },
+      {
+        "position": [
+          -7,
+          5.0,
+          -10.2
+        ]
+      },
+      {
+        "position": [
+          -3.5,
+          5.0,
+          -10.2
+        ]
+      },
+      {
+        "position": [
+          0,
+          5.0,
+          -10.2
+        ]
+      },
+      {
+        "position": [
+          3.5,
+          5.0,
+          -10.2
+        ]
+      },
+      {
+        "position": [
+          7,
+          5.0,
+          -10.2
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.4,
+          4.42,
+          -1.0
+        ]
+      },
+      {
+        "position": [
+          2.4,
+          4.42,
+          -1.0
+        ]
+      },
+      {
+        "position": [
+          -4,
+          5.0,
+          -10.2
+        ]
+      },
+      {
+        "position": [
+          4,
+          5.0,
+          -10.2
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          5.0,
+          -4.45
+        ],
+        "length": 15.6,
+        "pixels": 48
+      },
+      {
+        "position": [
+          0,
+          5.0,
+          -10.05
+        ],
+        "length": 15.6,
+        "pixels": 48
+      }
+    ],
+    "haze": {
+      "colour": "#9a9aa6",
+      "height": 7
+    },
+    "shadowLight": [
+      0,
+      5.0,
+      -6
+    ],
+    "program": {
+      "washBelow": 30,
+      "fullFrom": 70,
+      "movingHeads": {
+        "patterns": [
+          "cross",
+          "sweep",
+          "fan"
+        ],
+        "beatsPerCycle": 4
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "tunnel",
+          "pattern"
+        ],
+        "dropLook": "tunnel",
+        "minEnergy": 45,
+        "holdBars": 8
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 16,
+        "flashesPerBeat": 4
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 8
+      },
+      "ledWalls": {
+        "chases": [
+          "pulse",
+          "sweep"
+        ],
+        "spectrum": false
+      }
+    },
+    "blacklight": {
+      "colour": "#6b2bff",
+      "inWash": true,
+      "everyPhrases": 4
+    },
+    "clubLights": [
+      {
+        "kind": "sharpy",
+        "from": [
+          -8,
+          6.25,
+          -2.6
+        ],
+        "to": [
+          8,
+          6.25,
+          -2.6
+        ],
+        "count": 8
+      },
+      {
+        "kind": "beam-head",
+        "from": [
+          -8,
+          6.25,
+          -6.4
+        ],
+        "to": [
+          8,
+          6.25,
+          -6.4
+        ],
+        "count": 6,
+        "colour": 1
+      },
+      {
+        "kind": "atomic-strobe",
+        "from": [
+          -8,
+          6.3,
+          -10
+        ],
+        "to": [
+          8,
+          6.3,
+          -10
+        ],
+        "count": 5
+      },
+      {
+        "kind": "strobe-bar",
+        "position": [
+          0,
+          5.4,
+          -13.8
+        ]
+      },
+      {
+        "kind": "fan-laser",
+        "position": [
+          0,
+          6.2,
+          -13.4
+        ],
+        "colour": 2
+      },
+      {
+        "kind": "green-laser",
+        "position": [
+          -6,
+          6.2,
+          -12.8
+        ]
+      },
+      {
+        "kind": "green-laser",
+        "position": [
+          6,
+          6.2,
+          -12.8
+        ]
+      },
+      {
+        "kind": "acl-bar",
+        "from": [
+          -6,
+          6.3,
+          -8.2
+        ],
+        "to": [
+          6,
+          6.3,
+          -8.2
+        ],
+        "count": 3
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          -9.6,
+          4.8,
+          -2
+        ]
+      },
+      {
+        "kind": "rotating-beacon",
+        "position": [
+          9.6,
+          4.8,
+          -2
+        ]
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -9.9,
+          0.2,
+          -12
+        ],
+        "to": [
+          -9.9,
+          0.2,
+          -2
+        ],
+        "count": 3,
+        "rotationY": 90
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          9.9,
+          0.2,
+          -12
+        ],
+        "to": [
+          9.9,
+          0.2,
+          -2
+        ],
+        "count": 3,
+        "rotationY": 90
+      },
+      {
+        "kind": "blinder-2-lite",
+        "from": [
+          -6,
+          4.6,
+          -13.8
+        ],
+        "to": [
+          6,
+          4.6,
+          -13.8
+        ],
+        "count": 4
+      },
+      {
+        "kind": "mini-beam-head",
+        "from": [
+          -8,
+          6.25,
+          -12
+        ],
+        "to": [
+          8,
+          6.25,
+          -12
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "laser-curtain",
+        "position": [
+          0,
+          6.6,
+          -4.4
+        ]
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.6,
+      "back": -12.6,
+      "halfWidth": 8.2,
+      "spacing": 0.52
+    },
+    "floor": -0.9,
+    "clothes": [
+      "#1a1a1a",
+      "#262626",
+      "#2b2f3a",
+      "#3a3a3a",
+      "#111111",
+      "#4a4a4a",
+      "#5b2020",
+      "#202a3a"
+    ],
+    "uvClothing": {
+      "fluorescent": [
+        "#39ff14",
+        "#ff2bd6",
+        "#f4ff1a"
+      ]
+    },
+    "behaviour": {
+      "jump": 0.45,
+      "sway": 1.0,
+      "nod": 1.3,
+      "handsUp": 0.5
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.45,
+      "decaySeconds": 2.6,
+      "preDelaySeconds": 0.03,
+      "damping": 0.4
+    },
+    "ambience": {
+      "level": 0.55,
+      "roomTone": 0.8,
+      "chatter": 0.35,
+      "glasses": 0.1
+    },
+    "crowd": {
+      "level": 0.85
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Techno",
+      "Tech House",
+      "Breakbeat"
+    ]
+  },
+  "reputation": {
+    "cleanTransitions": 2.5,
+    "combo": 2,
+    "noTrainwrecks": 2,
+    "crowdEnergy": 1.5,
+    "genreFit": 1.5
+  }
+}

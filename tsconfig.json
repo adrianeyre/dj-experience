@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["fixtures/src", "fixtures/test", "tracks/src", "tracks/test", "scripts", "tests", "vitest.config.ts", "vitest.shared.ts"]
+}

@@ -1,0 +1,14 @@
+diff --git a/SignalsmithStretch.mjs b/SignalsmithStretch.mjs
+index 7d5cae72e77a84143ed91ba12fc91b806dc4d9d1..645cd9233379034a538a5fc0add7e5dd40c328ed 100644
+--- a/SignalsmithStretch.mjs
++++ b/SignalsmithStretch.mjs
+@@ -363,6 +363,9 @@ function registerWorkletProcessor(Module, audioNodeKey) {
+ 	@param {Object} options - channel configuration (as per [options]{@link https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletNode/AudioWorkletNode#options})
+ 	@returns {Promise<StretchNode>}
+ */
++// DJ Experience patch (ADR-0029): expose the WASM module factory so the playhead
++// worklet can run Stretch itself instead of using the bundled AudioWorkletNode.
++export const createStretchWasm = SignalsmithStretch;
+ SignalsmithStretch = ((Module, audioNodeKey) => {
+ 	if (typeof AudioWorkletProcessor === "function" && typeof registerProcessor === "function") {
+ 		// AudioWorklet side

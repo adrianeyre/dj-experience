@@ -1,0 +1,47 @@
+{
+  "name": "@dj-experience/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "The DJ Experience info page and app, built with Vite and React.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-info-bundle.ts && node scripts/check-dev-tools-bundle.ts && node scripts/check-bundled-tracks-bundle.ts",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --project tsconfig.json",
+    "test:e2e": "playwright test",
+    "build:dev-tools": "vite build --mode development --outDir dist-dev",
+    "preview:dev-tools": "vite preview --outDir dist-dev --port 4174 --strictPort --bypass-lock",
+    "lighthouse": "node scripts/lighthouse.ts",
+    "spike:touch": "node scripts/touch-spike.ts",
+    "spike:crowd-bake": "node scripts/crowd-spike-bake.ts",
+    "spike:crowd": "node scripts/crowd-spike.ts",
+    "perf:crowd": "node scripts/crowd-frame-times.ts",
+    "brand:render": "node scripts/brand-assets.ts",
+    "achievements:render": "node scripts/achievement-art.ts",
+    "docs:images": "node scripts/docs-images.ts",
+    "docs:pages": "node scripts/docs-models.ts"
+  },
+  "dependencies": {
+    "@dj-experience/audio-engine": "workspace:*",
+    "@dj-experience/game": "workspace:*",
+    "@react-three/fiber": "9.8.2",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fake-indexeddb": "6.2.9",
+    "iwer": "2.9.2",
+    "lighthouse": "13.9.1",
+    "vite": "8.4.4"
+  }
+}

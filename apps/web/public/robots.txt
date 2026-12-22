@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dj-experience.adrianeyre.co.uk/sitemap.xml

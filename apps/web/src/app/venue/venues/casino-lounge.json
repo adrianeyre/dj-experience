@@ -1,0 +1,3387 @@
+{
+  "id": "casino-lounge",
+  "name": "the Casino Lounge",
+  "environment": {
+    "background": "#0c0406",
+    "fog": {
+      "colour": "#1a080b",
+      "near": 7,
+      "far": 22
+    },
+    "ambient": {
+      "colour": "#c89a80",
+      "intensity": 0.4
+    },
+    "occlusion": 0.45,
+    "parts": [
+      {
+        "name": "Booth stage (black lacquer)",
+        "position": [
+          0.0,
+          -0.45,
+          1.425
+        ],
+        "size": [
+          20.0,
+          0.9,
+          4.35
+        ],
+        "colour": "#140f10"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0.0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#0e0b0c"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0.0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#f2c86a",
+        "glow": true
+      },
+      {
+        "name": "stage edge strip",
+        "position": [
+          0.0,
+          -0.01,
+          -0.76
+        ],
+        "size": [
+          20.0,
+          0.03,
+          0.03
+        ],
+        "colour": "#f2c86a",
+        "glow": true
+      },
+      {
+        "name": "stage gold fascia",
+        "position": [
+          0.0,
+          -0.3,
+          -0.745
+        ],
+        "size": [
+          20.0,
+          0.06,
+          0.02
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "red carpet",
+        "position": [
+          0.0,
+          -0.65,
+          -6.625
+        ],
+        "size": [
+          20.0,
+          0.1,
+          13.25
+        ],
+        "colour": "#4a0c16"
+      },
+      {
+        "name": "carpet gold stripe 0",
+        "position": [
+          -8.6,
+          -0.59,
+          -6.625
+        ],
+        "size": [
+          0.08,
+          0.02,
+          13.25
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold stripe 1",
+        "position": [
+          -6.9,
+          -0.59,
+          -6.625
+        ],
+        "size": [
+          0.08,
+          0.02,
+          13.25
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold stripe 2",
+        "position": [
+          6.9,
+          -0.59,
+          -6.625
+        ],
+        "size": [
+          0.08,
+          0.02,
+          13.25
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold stripe 3",
+        "position": [
+          8.6,
+          -0.59,
+          -6.625
+        ],
+        "size": [
+          0.08,
+          0.02,
+          13.25
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 0 left",
+        "position": [
+          -7.75,
+          -0.59,
+          -2.6
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 0 right",
+        "position": [
+          7.75,
+          -0.59,
+          -2.6
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 1 left",
+        "position": [
+          -7.75,
+          -0.59,
+          -5.4
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 1 right",
+        "position": [
+          7.75,
+          -0.59,
+          -5.4
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 2 left",
+        "position": [
+          -7.75,
+          -0.59,
+          -8.2
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 2 right",
+        "position": [
+          7.75,
+          -0.59,
+          -8.2
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 3 left",
+        "position": [
+          -7.75,
+          -0.59,
+          -11.0
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "carpet gold band 3 right",
+        "position": [
+          7.75,
+          -0.59,
+          -11.0
+        ],
+        "size": [
+          1.7,
+          0.02,
+          0.08
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "dance floor gold border",
+        "position": [
+          0.0,
+          -0.59,
+          -5.6
+        ],
+        "size": [
+          9.6,
+          0.02,
+          8.6
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "black marble dance floor",
+        "position": [
+          0.0,
+          -0.58,
+          -5.6
+        ],
+        "size": [
+          9.2,
+          0.04,
+          8.2
+        ],
+        "colour": "#17131a"
+      },
+      {
+        "name": "dance floor star",
+        "position": [
+          0.0,
+          -0.55,
+          -5.6
+        ],
+        "size": [
+          1.6,
+          0.02,
+          1.6
+        ],
+        "colour": "#c9a24a",
+        "rotationY": 45.0
+      },
+      {
+        "name": "back wall",
+        "position": [
+          0.0,
+          1.9,
+          -12.65
+        ],
+        "size": [
+          20.6,
+          5.0,
+          0.3
+        ],
+        "colour": "#3a0a12"
+      },
+      {
+        "name": "left wall",
+        "position": [
+          -10.15,
+          1.9,
+          -4.45
+        ],
+        "size": [
+          0.3,
+          5.0,
+          16.1
+        ],
+        "colour": "#3a0a12"
+      },
+      {
+        "name": "right wall",
+        "position": [
+          10.15,
+          1.9,
+          -4.45
+        ],
+        "size": [
+          0.3,
+          5.0,
+          16.1
+        ],
+        "colour": "#3a0a12"
+      },
+      {
+        "name": "wall behind the Booth",
+        "position": [
+          0.0,
+          1.9,
+          3.75
+        ],
+        "size": [
+          20.6,
+          5.0,
+          0.3
+        ],
+        "colour": "#24080d"
+      },
+      {
+        "name": "gold panel behind the Booth",
+        "position": [
+          0.0,
+          2.4,
+          3.58
+        ],
+        "size": [
+          6.0,
+          2.6,
+          0.04
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "crest behind the Booth",
+        "position": [
+          0.0,
+          2.4,
+          3.54
+        ],
+        "size": [
+          1.4,
+          1.4,
+          0.04
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "ceiling",
+        "position": [
+          0.0,
+          4.55,
+          -4.45
+        ],
+        "size": [
+          20.6,
+          0.3,
+          16.1
+        ],
+        "colour": "#2a0a10"
+      },
+      {
+        "name": "ceiling coffer beam 0",
+        "position": [
+          0.0,
+          4.28,
+          -1.4
+        ],
+        "size": [
+          20.0,
+          0.24,
+          0.3
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling coffer beam 1",
+        "position": [
+          0.0,
+          4.28,
+          -4.2
+        ],
+        "size": [
+          20.0,
+          0.24,
+          0.3
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling coffer beam 2",
+        "position": [
+          0.0,
+          4.28,
+          -7.0
+        ],
+        "size": [
+          20.0,
+          0.24,
+          0.3
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling coffer beam 3",
+        "position": [
+          0.0,
+          4.28,
+          -9.8
+        ],
+        "size": [
+          20.0,
+          0.24,
+          0.3
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling coffer rail 0",
+        "position": [
+          -5.5,
+          4.28,
+          -6.0
+        ],
+        "size": [
+          0.3,
+          0.24,
+          13.0
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling coffer rail 1",
+        "position": [
+          5.5,
+          4.28,
+          -6.0
+        ],
+        "size": [
+          0.3,
+          0.24,
+          13.0
+        ],
+        "colour": "#8a6a2a"
+      },
+      {
+        "name": "ceiling rose",
+        "position": [
+          0.0,
+          4.36,
+          -5.6
+        ],
+        "size": [
+          3.2,
+          0.08,
+          3.2
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left dado rail",
+        "position": [
+          -9.98,
+          0.4,
+          -6.25
+        ],
+        "size": [
+          0.06,
+          0.06,
+          12.5
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "left cornice",
+        "position": [
+          -9.98,
+          4.1,
+          -6.25
+        ],
+        "size": [
+          0.08,
+          0.12,
+          12.5
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "right dado rail",
+        "position": [
+          9.98,
+          0.4,
+          -6.25
+        ],
+        "size": [
+          0.06,
+          0.06,
+          12.5
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "right cornice",
+        "position": [
+          9.98,
+          4.1,
+          -6.25
+        ],
+        "size": [
+          0.08,
+          0.12,
+          12.5
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "back dado rail",
+        "position": [
+          0.0,
+          0.4,
+          -12.48
+        ],
+        "size": [
+          20.0,
+          0.06,
+          0.06
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "back cornice",
+        "position": [
+          0.0,
+          4.1,
+          -12.48
+        ],
+        "size": [
+          20.0,
+          0.12,
+          0.08
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "left column 0",
+        "position": [
+          -5.5,
+          1.9,
+          -1.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 0 base",
+        "position": [
+          -5.5,
+          -0.45,
+          -1.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 0 capital",
+        "position": [
+          -5.5,
+          4.15,
+          -1.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 0",
+        "position": [
+          5.5,
+          1.9,
+          -1.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 0 base",
+        "position": [
+          5.5,
+          -0.45,
+          -1.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 0 capital",
+        "position": [
+          5.5,
+          4.15,
+          -1.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 1",
+        "position": [
+          -5.5,
+          1.9,
+          -4.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 1 base",
+        "position": [
+          -5.5,
+          -0.45,
+          -4.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 1 capital",
+        "position": [
+          -5.5,
+          4.15,
+          -4.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 1",
+        "position": [
+          5.5,
+          1.9,
+          -4.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 1 base",
+        "position": [
+          5.5,
+          -0.45,
+          -4.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 1 capital",
+        "position": [
+          5.5,
+          4.15,
+          -4.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 2",
+        "position": [
+          -5.5,
+          1.9,
+          -7.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 2 base",
+        "position": [
+          -5.5,
+          -0.45,
+          -7.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 2 capital",
+        "position": [
+          -5.5,
+          4.15,
+          -7.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 2",
+        "position": [
+          5.5,
+          1.9,
+          -7.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 2 base",
+        "position": [
+          5.5,
+          -0.45,
+          -7.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 2 capital",
+        "position": [
+          5.5,
+          4.15,
+          -7.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 3",
+        "position": [
+          -5.5,
+          1.9,
+          -10.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 3 base",
+        "position": [
+          -5.5,
+          -0.45,
+          -10.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "left column 3 capital",
+        "position": [
+          -5.5,
+          4.15,
+          -10.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 3",
+        "position": [
+          5.5,
+          1.9,
+          -10.6
+        ],
+        "size": [
+          0.55,
+          5.0,
+          0.55
+        ],
+        "colour": "#e6ddd0",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 3 base",
+        "position": [
+          5.5,
+          -0.45,
+          -10.6
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.8
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "right column 3 capital",
+        "position": [
+          5.5,
+          4.15,
+          -10.6
+        ],
+        "size": [
+          0.85,
+          0.36,
+          0.85
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 0 rod",
+        "position": [
+          0.0,
+          3.8,
+          -3.0
+        ],
+        "size": [
+          0.04,
+          1.2,
+          0.04
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 0 frame",
+        "position": [
+          0.0,
+          3.3,
+          -3.0
+        ],
+        "size": [
+          1.5,
+          0.08,
+          1.5
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 0 heart",
+        "position": [
+          0.0,
+          3.05,
+          -3.0
+        ],
+        "size": [
+          0.55,
+          0.75,
+          0.55
+        ],
+        "colour": "#fff1d0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 0",
+        "position": [
+          0.68,
+          3.1,
+          -3.0
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 1",
+        "position": [
+          0.34,
+          3.1,
+          -2.411
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 2",
+        "position": [
+          -0.34,
+          3.1,
+          -2.411
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 3",
+        "position": [
+          -0.68,
+          3.1,
+          -3.0
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 4",
+        "position": [
+          -0.34,
+          3.1,
+          -3.589
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 crystal 5",
+        "position": [
+          0.34,
+          3.1,
+          -3.589
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 rod",
+        "position": [
+          0.0,
+          3.8,
+          -6.6
+        ],
+        "size": [
+          0.04,
+          1.2,
+          0.04
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 1 frame",
+        "position": [
+          0.0,
+          3.3,
+          -6.6
+        ],
+        "size": [
+          1.5,
+          0.08,
+          1.5
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 1 heart",
+        "position": [
+          0.0,
+          3.05,
+          -6.6
+        ],
+        "size": [
+          0.55,
+          0.75,
+          0.55
+        ],
+        "colour": "#fff1d0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 0",
+        "position": [
+          0.626,
+          3.1,
+          -6.335
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 1",
+        "position": [
+          0.084,
+          3.1,
+          -5.925
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 2",
+        "position": [
+          -0.542,
+          3.1,
+          -6.19
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 3",
+        "position": [
+          -0.626,
+          3.1,
+          -6.865
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 4",
+        "position": [
+          -0.084,
+          3.1,
+          -7.275
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 crystal 5",
+        "position": [
+          0.542,
+          3.1,
+          -7.01
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 rod",
+        "position": [
+          0.0,
+          3.8,
+          -10.0
+        ],
+        "size": [
+          0.04,
+          1.2,
+          0.04
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 2 frame",
+        "position": [
+          0.0,
+          3.3,
+          -10.0
+        ],
+        "size": [
+          1.5,
+          0.08,
+          1.5
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 2 heart",
+        "position": [
+          0.0,
+          3.05,
+          -10.0
+        ],
+        "size": [
+          0.55,
+          0.75,
+          0.55
+        ],
+        "colour": "#fff1d0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 0",
+        "position": [
+          0.474,
+          3.1,
+          -9.512
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 1",
+        "position": [
+          -0.186,
+          3.1,
+          -9.346
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 2",
+        "position": [
+          -0.659,
+          3.1,
+          -9.834
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 3",
+        "position": [
+          -0.474,
+          3.1,
+          -10.488
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 4",
+        "position": [
+          0.186,
+          3.1,
+          -10.654
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 2 crystal 5",
+        "position": [
+          0.659,
+          3.1,
+          -10.166
+        ],
+        "size": [
+          0.16,
+          0.3,
+          0.16
+        ],
+        "colour": "#ffe7b8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "left sconce 0",
+        "position": [
+          -9.88,
+          2.3,
+          -3.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "right sconce 0",
+        "position": [
+          9.88,
+          2.3,
+          -3.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "left sconce 1",
+        "position": [
+          -9.88,
+          2.3,
+          -6.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "right sconce 1",
+        "position": [
+          9.88,
+          2.3,
+          -6.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "left sconce 2",
+        "position": [
+          -9.88,
+          2.3,
+          -9.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "right sconce 2",
+        "position": [
+          9.88,
+          2.3,
+          -9.1
+        ],
+        "size": [
+          0.14,
+          0.3,
+          0.14
+        ],
+        "colour": "#ffd79a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bar counter",
+        "position": [
+          -8.1,
+          -0.05,
+          -6.2
+        ],
+        "size": [
+          0.7,
+          1.1,
+          7.6
+        ],
+        "colour": "#2a1a0c"
+      },
+      {
+        "name": "bar gold front",
+        "position": [
+          -7.74,
+          -0.05,
+          -6.2
+        ],
+        "size": [
+          0.02,
+          0.9,
+          7.4
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "bar marble top",
+        "position": [
+          -8.1,
+          0.53,
+          -6.2
+        ],
+        "size": [
+          0.85,
+          0.06,
+          7.7
+        ],
+        "colour": "#151214"
+      },
+      {
+        "name": "bar foot rail",
+        "position": [
+          -7.6,
+          -0.4,
+          -6.2
+        ],
+        "size": [
+          0.05,
+          0.05,
+          7.6
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bottle wall glow",
+        "position": [
+          -9.97,
+          2.1,
+          -6.2
+        ],
+        "size": [
+          0.02,
+          2.2,
+          7.0
+        ],
+        "colour": "#ffb24a",
+        "glow": true
+      },
+      {
+        "name": "bottle shelf 0",
+        "position": [
+          -9.83,
+          1.3,
+          -6.2
+        ],
+        "size": [
+          0.26,
+          0.03,
+          7.0
+        ],
+        "colour": "#d8c08a"
+      },
+      {
+        "name": "bottles 0",
+        "position": [
+          -9.83,
+          1.47,
+          -6.2
+        ],
+        "size": [
+          0.12,
+          0.3,
+          6.7
+        ],
+        "colour": "#5a2a0a"
+      },
+      {
+        "name": "bottle shelf 1",
+        "position": [
+          -9.83,
+          1.85,
+          -6.2
+        ],
+        "size": [
+          0.26,
+          0.03,
+          7.0
+        ],
+        "colour": "#d8c08a"
+      },
+      {
+        "name": "bottles 1",
+        "position": [
+          -9.83,
+          2.02,
+          -6.2
+        ],
+        "size": [
+          0.12,
+          0.3,
+          6.7
+        ],
+        "colour": "#1e4a2a"
+      },
+      {
+        "name": "bottle shelf 2",
+        "position": [
+          -9.83,
+          2.4,
+          -6.2
+        ],
+        "size": [
+          0.26,
+          0.03,
+          7.0
+        ],
+        "colour": "#d8c08a"
+      },
+      {
+        "name": "bottles 2",
+        "position": [
+          -9.83,
+          2.57,
+          -6.2
+        ],
+        "size": [
+          0.12,
+          0.3,
+          6.7
+        ],
+        "colour": "#7a5a1a"
+      },
+      {
+        "name": "bottle shelf 3",
+        "position": [
+          -9.83,
+          2.95,
+          -6.2
+        ],
+        "size": [
+          0.26,
+          0.03,
+          7.0
+        ],
+        "colour": "#d8c08a"
+      },
+      {
+        "name": "bottles 3",
+        "position": [
+          -9.83,
+          3.12,
+          -6.2
+        ],
+        "size": [
+          0.12,
+          0.3,
+          6.7
+        ],
+        "colour": "#3a1a3a"
+      },
+      {
+        "name": "bar stool 0",
+        "position": [
+          -7.3,
+          -0.22,
+          -3.2
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bar stool 1",
+        "position": [
+          -7.3,
+          -0.22,
+          -4.4
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bar stool 2",
+        "position": [
+          -7.3,
+          -0.22,
+          -5.6
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bar stool 3",
+        "position": [
+          -7.3,
+          -0.22,
+          -6.8
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bar stool 4",
+        "position": [
+          -7.3,
+          -0.22,
+          -8.0
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "bar stool 5",
+        "position": [
+          -7.3,
+          -0.22,
+          -9.2
+        ],
+        "size": [
+          0.42,
+          0.76,
+          0.42
+        ],
+        "colour": "#7a0f20",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roulette table 0",
+        "position": [
+          7.9,
+          -0.18,
+          -3.4
+        ],
+        "size": [
+          2.4,
+          0.84,
+          1.3
+        ],
+        "colour": "#2a160c"
+      },
+      {
+        "name": "roulette felt 0",
+        "position": [
+          7.9,
+          0.26,
+          -3.4
+        ],
+        "size": [
+          2.3,
+          0.03,
+          1.2
+        ],
+        "colour": "#0f5a34"
+      },
+      {
+        "name": "roulette wheel 0",
+        "position": [
+          7.9,
+          0.32,
+          -3.4
+        ],
+        "size": [
+          0.8,
+          0.12,
+          0.8
+        ],
+        "colour": "#3a1c0c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roulette wheel 0 rim",
+        "position": [
+          7.9,
+          0.39,
+          -3.4
+        ],
+        "size": [
+          0.62,
+          0.03,
+          0.62
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roulette lamp 0",
+        "position": [
+          7.9,
+          2.7,
+          -3.4
+        ],
+        "size": [
+          1.4,
+          0.12,
+          0.5
+        ],
+        "colour": "#ffe0a0",
+        "glow": true
+      },
+      {
+        "name": "roulette table 1",
+        "position": [
+          7.9,
+          -0.18,
+          -8.6
+        ],
+        "size": [
+          2.4,
+          0.84,
+          1.3
+        ],
+        "colour": "#2a160c"
+      },
+      {
+        "name": "roulette felt 1",
+        "position": [
+          7.9,
+          0.26,
+          -8.6
+        ],
+        "size": [
+          2.3,
+          0.03,
+          1.2
+        ],
+        "colour": "#0f5a34"
+      },
+      {
+        "name": "roulette wheel 1",
+        "position": [
+          7.9,
+          0.32,
+          -8.6
+        ],
+        "size": [
+          0.8,
+          0.12,
+          0.8
+        ],
+        "colour": "#3a1c0c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roulette wheel 1 rim",
+        "position": [
+          7.9,
+          0.39,
+          -8.6
+        ],
+        "size": [
+          0.62,
+          0.03,
+          0.62
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "roulette lamp 1",
+        "position": [
+          7.9,
+          2.7,
+          -8.6
+        ],
+        "size": [
+          1.4,
+          0.12,
+          0.5
+        ],
+        "colour": "#ffe0a0",
+        "glow": true
+      },
+      {
+        "name": "card table 0",
+        "position": [
+          7.6,
+          -0.2,
+          -6.0
+        ],
+        "size": [
+          1.9,
+          0.8,
+          1.2
+        ],
+        "colour": "#2a160c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 0 felt",
+        "position": [
+          7.6,
+          0.22,
+          -6.0
+        ],
+        "size": [
+          1.75,
+          0.04,
+          1.05
+        ],
+        "colour": "#0f5a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 0 rail",
+        "position": [
+          7.6,
+          0.25,
+          -6.0
+        ],
+        "size": [
+          1.95,
+          0.03,
+          1.25
+        ],
+        "colour": "#5a2a10",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 0 chips",
+        "position": [
+          7.4,
+          0.3,
+          -5.8
+        ],
+        "size": [
+          0.22,
+          0.1,
+          0.22
+        ],
+        "colour": "#d23030",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 0 lamp",
+        "position": [
+          7.6,
+          2.7,
+          -6.0
+        ],
+        "size": [
+          0.6,
+          0.18,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "card table 1",
+        "position": [
+          7.6,
+          -0.2,
+          -11.0
+        ],
+        "size": [
+          1.9,
+          0.8,
+          1.2
+        ],
+        "colour": "#2a160c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 1 felt",
+        "position": [
+          7.6,
+          0.22,
+          -11.0
+        ],
+        "size": [
+          1.75,
+          0.04,
+          1.05
+        ],
+        "colour": "#0f5a34",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 1 rail",
+        "position": [
+          7.6,
+          0.25,
+          -11.0
+        ],
+        "size": [
+          1.95,
+          0.03,
+          1.25
+        ],
+        "colour": "#5a2a10",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 1 chips",
+        "position": [
+          7.4,
+          0.3,
+          -10.8
+        ],
+        "size": [
+          0.22,
+          0.1,
+          0.22
+        ],
+        "colour": "#d23030",
+        "shape": "cylinder"
+      },
+      {
+        "name": "card table 1 lamp",
+        "position": [
+          7.6,
+          2.7,
+          -11.0
+        ],
+        "size": [
+          0.6,
+          0.18,
+          0.6
+        ],
+        "colour": "#ffe0a0",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "slot machine 0",
+        "position": [
+          -8.8,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 0 screen",
+        "position": [
+          -8.8,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ff3a6a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 0 topper",
+        "position": [
+          -8.8,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ff4a4a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 1",
+        "position": [
+          -7.7,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 1 screen",
+        "position": [
+          -7.7,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ffd23a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 1 topper",
+        "position": [
+          -7.7,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ffcf5a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 2",
+        "position": [
+          -6.6,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 2 screen",
+        "position": [
+          -6.6,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#3ad7ff",
+        "glow": true
+      },
+      {
+        "name": "slot machine 2 topper",
+        "position": [
+          -6.6,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ff4a4a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 3",
+        "position": [
+          -5.5,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 3 screen",
+        "position": [
+          -5.5,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#b45aff",
+        "glow": true
+      },
+      {
+        "name": "slot machine 3 topper",
+        "position": [
+          -5.5,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ffcf5a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 4",
+        "position": [
+          -4.4,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 4 screen",
+        "position": [
+          -4.4,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ff3a6a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 4 topper",
+        "position": [
+          -4.4,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ff4a4a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 5",
+        "position": [
+          4.4,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 5 screen",
+        "position": [
+          4.4,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ffd23a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 5 topper",
+        "position": [
+          4.4,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ffcf5a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 6",
+        "position": [
+          5.5,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 6 screen",
+        "position": [
+          5.5,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#3ad7ff",
+        "glow": true
+      },
+      {
+        "name": "slot machine 6 topper",
+        "position": [
+          5.5,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ff4a4a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 7",
+        "position": [
+          6.6,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 7 screen",
+        "position": [
+          6.6,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#b45aff",
+        "glow": true
+      },
+      {
+        "name": "slot machine 7 topper",
+        "position": [
+          6.6,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ffcf5a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 8",
+        "position": [
+          7.7,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 8 screen",
+        "position": [
+          7.7,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ff3a6a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 8 topper",
+        "position": [
+          7.7,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ff4a4a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 9",
+        "position": [
+          8.8,
+          0.2,
+          -12.05
+        ],
+        "size": [
+          0.85,
+          1.6,
+          0.7
+        ],
+        "colour": "#1a1418"
+      },
+      {
+        "name": "slot machine 9 screen",
+        "position": [
+          8.8,
+          0.55,
+          -11.69
+        ],
+        "size": [
+          0.6,
+          0.5,
+          0.02
+        ],
+        "colour": "#ffd23a",
+        "glow": true
+      },
+      {
+        "name": "slot machine 9 topper",
+        "position": [
+          8.8,
+          1.15,
+          -12.05
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.6
+        ],
+        "colour": "#ffcf5a",
+        "glow": true
+      },
+      {
+        "name": "velvet curtain",
+        "position": [
+          0.0,
+          1.7,
+          -12.38
+        ],
+        "size": [
+          6.6,
+          4.6,
+          0.12
+        ],
+        "colour": "#6e0f1c"
+      },
+      {
+        "name": "curtain fold 0",
+        "position": [
+          -3.3,
+          1.7,
+          -12.3
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.06
+        ],
+        "colour": "#8a1626"
+      },
+      {
+        "name": "curtain fold 1",
+        "position": [
+          -1.65,
+          1.7,
+          -12.3
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.06
+        ],
+        "colour": "#8a1626"
+      },
+      {
+        "name": "curtain fold 2",
+        "position": [
+          0.0,
+          1.7,
+          -12.3
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.06
+        ],
+        "colour": "#8a1626"
+      },
+      {
+        "name": "curtain fold 3",
+        "position": [
+          1.65,
+          1.7,
+          -12.3
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.06
+        ],
+        "colour": "#8a1626"
+      },
+      {
+        "name": "curtain fold 4",
+        "position": [
+          3.3,
+          1.7,
+          -12.3
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.06
+        ],
+        "colour": "#8a1626"
+      },
+      {
+        "name": "gold marquee",
+        "position": [
+          0.0,
+          3.8,
+          -12.2
+        ],
+        "size": [
+          7.4,
+          0.7,
+          0.2
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "marquee lights",
+        "position": [
+          0.0,
+          3.8,
+          -12.09
+        ],
+        "size": [
+          7.0,
+          0.42,
+          0.02
+        ],
+        "colour": "#fff0c0",
+        "glow": true
+      },
+      {
+        "name": "marquee star",
+        "position": [
+          0.0,
+          3.8,
+          -12.06
+        ],
+        "size": [
+          0.6,
+          0.6,
+          0.02
+        ],
+        "colour": "#ff3a4a",
+        "glow": true
+      },
+      {
+        "name": "mirror panel 0",
+        "position": [
+          9.98,
+          2.4,
+          -3.1
+        ],
+        "size": [
+          0.02,
+          2.4,
+          1.8
+        ],
+        "colour": "#a6aebb"
+      },
+      {
+        "name": "mirror panel 0 frame",
+        "position": [
+          9.99,
+          2.4,
+          -3.1
+        ],
+        "size": [
+          0.02,
+          2.6,
+          2.0
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "mirror panel 1",
+        "position": [
+          9.98,
+          2.4,
+          -6.1
+        ],
+        "size": [
+          0.02,
+          2.4,
+          1.8
+        ],
+        "colour": "#a6aebb"
+      },
+      {
+        "name": "mirror panel 1 frame",
+        "position": [
+          9.99,
+          2.4,
+          -6.1
+        ],
+        "size": [
+          0.02,
+          2.6,
+          2.0
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "mirror panel 2",
+        "position": [
+          9.98,
+          2.4,
+          -9.1
+        ],
+        "size": [
+          0.02,
+          2.4,
+          1.8
+        ],
+        "colour": "#a6aebb"
+      },
+      {
+        "name": "mirror panel 2 frame",
+        "position": [
+          9.99,
+          2.4,
+          -9.1
+        ],
+        "size": [
+          0.02,
+          2.6,
+          2.0
+        ],
+        "colour": "#c9a24a"
+      },
+      {
+        "name": "rope post 0",
+        "position": [
+          -4.8,
+          -0.15,
+          -1.25
+        ],
+        "size": [
+          0.08,
+          0.9,
+          0.08
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rope post 1",
+        "position": [
+          -2.4,
+          -0.15,
+          -1.25
+        ],
+        "size": [
+          0.08,
+          0.9,
+          0.08
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rope post 2",
+        "position": [
+          2.4,
+          -0.15,
+          -1.25
+        ],
+        "size": [
+          0.08,
+          0.9,
+          0.08
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rope post 3",
+        "position": [
+          4.8,
+          -0.15,
+          -1.25
+        ],
+        "size": [
+          0.08,
+          0.9,
+          0.08
+        ],
+        "colour": "#c9a24a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "velvet rope left",
+        "position": [
+          -3.6,
+          0.2,
+          -1.25
+        ],
+        "size": [
+          2.4,
+          0.05,
+          0.05
+        ],
+        "colour": "#6e0f1c"
+      },
+      {
+        "name": "velvet rope right",
+        "position": [
+          3.6,
+          0.2,
+          -1.25
+        ],
+        "size": [
+          2.4,
+          0.05,
+          0.05
+        ],
+        "colour": "#6e0f1c"
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          0.0,
+          2.9,
+          -3.0
+        ],
+        "colour": "#ffd9a0",
+        "intensity": 1.6,
+        "range": 7
+      },
+      {
+        "position": [
+          0.0,
+          2.9,
+          -6.6
+        ],
+        "colour": "#ffd9a0",
+        "intensity": 1.6,
+        "range": 7
+      },
+      {
+        "position": [
+          0.0,
+          2.9,
+          -10.0
+        ],
+        "colour": "#ffd9a0",
+        "intensity": 1.4,
+        "range": 7
+      },
+      {
+        "position": [
+          -9.6,
+          2.1,
+          -6.2
+        ],
+        "colour": "#ffae4a",
+        "intensity": 1.5,
+        "range": 4.5
+      },
+      {
+        "position": [
+          7.9,
+          2.5,
+          -3.4
+        ],
+        "colour": "#ffe6b0",
+        "intensity": 1.3,
+        "range": 3.5
+      },
+      {
+        "position": [
+          7.9,
+          2.5,
+          -8.6
+        ],
+        "colour": "#ffe6b0",
+        "intensity": 1.3,
+        "range": 3.5
+      },
+      {
+        "position": [
+          7.6,
+          2.5,
+          -6.0
+        ],
+        "colour": "#ffe6b0",
+        "intensity": 0.9,
+        "range": 3
+      },
+      {
+        "position": [
+          -6.6,
+          0.6,
+          -11.6
+        ],
+        "colour": "#ff3a6a",
+        "intensity": 0.9,
+        "range": 3.5
+      },
+      {
+        "position": [
+          6.6,
+          0.6,
+          -11.6
+        ],
+        "colour": "#ffd23a",
+        "intensity": 0.9,
+        "range": 3.5
+      },
+      {
+        "position": [
+          0.0,
+          3.6,
+          -11.8
+        ],
+        "colour": "#ff5a3a",
+        "intensity": 0.8,
+        "range": 4
+      },
+      {
+        "position": [
+          0.0,
+          3.2,
+          2.0
+        ],
+        "colour": "#f2c86a",
+        "intensity": 1.0,
+        "range": 5
+      },
+      {
+        "position": [
+          -9.5,
+          2.3,
+          -6.1
+        ],
+        "colour": "#ffd79a",
+        "intensity": 0.5,
+        "range": 3
+      },
+      {
+        "position": [
+          9.5,
+          2.3,
+          -6.1
+        ],
+        "colour": "#ffd79a",
+        "intensity": 0.5,
+        "range": 3
+      }
+    ],
+    "liveLights": {
+      "sky": "#ffe2b8",
+      "ground": "#3a0c12",
+      "hemisphere": 1.6,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.4
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#f2c86a",
+      "#ff2a4a",
+      "#ffffff",
+      "#ff7a2a"
+    ],
+    "beams": [
+      {
+        "position": [
+          -3.6,
+          4.1000000000000005,
+          -2.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3.6,
+          4.1000000000000005,
+          -2.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3.6,
+          4.1000000000000005,
+          -8.8
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          3.6,
+          4.1000000000000005,
+          -8.8
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -1.8,
+          4.1000000000000005,
+          -5.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          1.8,
+          4.1000000000000005,
+          -5.6
+        ],
+        "colour": 0
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -2.6,
+          4.0,
+          -11.9
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          2.6,
+          4.0,
+          -11.9
+        ],
+        "colour": 1
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -2.6,
+          4.1000000000000005,
+          -4.2
+        ]
+      },
+      {
+        "position": [
+          2.6,
+          4.1000000000000005,
+          -7.0
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.6,
+          3.5000000000000004,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          2.6,
+          3.5000000000000004,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          -3.0,
+          3.5000000000000004,
+          -12.1
+        ]
+      },
+      {
+        "position": [
+          3.0,
+          3.5000000000000004,
+          -12.1
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          4.36,
+          -1.4
+        ],
+        "length": 11.0,
+        "pixels": 44
+      },
+      {
+        "position": [
+          0,
+          4.36,
+          -9.8
+        ],
+        "length": 11.0,
+        "pixels": 44
+      },
+      {
+        "position": [
+          0,
+          -0.15,
+          -0.77
+        ],
+        "length": 9.0,
+        "pixels": 36
+      }
+    ],
+    "haze": {
+      "colour": "#e8c8a8",
+      "height": 3.4
+    },
+    "shadowLight": [
+      0,
+      4.1000000000000005,
+      -5.6
+    ],
+    "program": {
+      "washBelow": 40,
+      "fullFrom": 82,
+      "movingHeads": {
+        "patterns": [
+          "wave",
+          "circle",
+          "fan",
+          "sweep"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "pattern"
+        ],
+        "dropLook": "fan",
+        "minEnergy": 75,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 2,
+        "flashesPerBeat": 2
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 4
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "mirror-ball",
+        "position": [
+          0,
+          3.0,
+          -5.0
+        ]
+      },
+      {
+        "kind": "pin-spot",
+        "from": [
+          7.9,
+          2.6,
+          -3.0
+        ],
+        "to": [
+          7.9,
+          2.6,
+          -8.6
+        ],
+        "count": 2
+      },
+      {
+        "kind": "pin-spot",
+        "position": [
+          0,
+          4.300000000000001,
+          -5.0
+        ]
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -4.4,
+          4.1000000000000005,
+          -2.8
+        ],
+        "to": [
+          4.4,
+          4.1000000000000005,
+          -2.8
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -4.4,
+          4.1000000000000005,
+          -8.4
+        ],
+        "to": [
+          4.4,
+          4.1000000000000005,
+          -8.4
+        ],
+        "count": 4,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "profile-spot",
+        "position": [
+          -4.6,
+          4.1000000000000005,
+          -11.4
+        ]
+      },
+      {
+        "kind": "profile-spot",
+        "position": [
+          4.6,
+          4.1000000000000005,
+          -11.4
+        ]
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -3,
+          -0.5,
+          -12.1
+        ],
+        "to": [
+          3,
+          -0.5,
+          -12.1
+        ],
+        "count": 3,
+        "colour": 1
+      },
+      {
+        "kind": "blinder-2-lite",
+        "from": [
+          -3.0,
+          3.5000000000000004,
+          -12.1
+        ],
+        "to": [
+          3.0,
+          3.5000000000000004,
+          -12.1
+        ],
+        "count": 2
+      },
+      {
+        "kind": "fresnel",
+        "from": [
+          -2.5,
+          4.2,
+          -1.0
+        ],
+        "to": [
+          2.5,
+          4.2,
+          -1.0
+        ],
+        "count": 2
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          -5.5,
+          -0.25,
+          -1.6
+        ],
+        "to": [
+          -5.5,
+          -0.25,
+          -10.6
+        ],
+        "count": 4,
+        "colour": 0
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          5.5,
+          -0.25,
+          -1.6
+        ],
+        "to": [
+          5.5,
+          -0.25,
+          -10.6
+        ],
+        "count": 4,
+        "colour": 1
+      },
+      {
+        "kind": "moonflower",
+        "position": [
+          0,
+          4.1000000000000005,
+          -8.0
+        ],
+        "colour": 0
+      },
+      {
+        "kind": "gobo-projector",
+        "position": [
+          0,
+          4.2,
+          -3.6
+        ],
+        "colour": 0
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.6,
+      "back": -9.8,
+      "halfWidth": 4.6,
+      "spacing": 0.66
+    },
+    "floor": -0.6,
+    "clothes": [
+      "#0e0e10",
+      "#1a1a1e",
+      "#f2efe8",
+      "#c9a24a",
+      "#6e0f1c",
+      "#2a2a30",
+      "#e8d6b0",
+      "#0f2a4a",
+      "#3a0a14",
+      "#d8d4cc"
+    ],
+    "behaviour": {
+      "jump": 0.55,
+      "sway": 0.55,
+      "nod": 0.9,
+      "handsUp": 0.7,
+      "phones": 0.25,
+      "singAlong": 0.3,
+      "ages": {
+        "children": 0,
+        "older": 0.22
+      }
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.16,
+      "decaySeconds": 1.0,
+      "preDelaySeconds": 0.012,
+      "damping": 0.72
+    },
+    "ambience": {
+      "level": 0.55,
+      "roomTone": 0.35,
+      "chatter": 0.85,
+      "glasses": 0.8
+    },
+    "crowd": {
+      "level": 0.7
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Disco",
+      "House",
+      "Hip-Hop"
+    ]
+  },
+  "reputation": {
+    "genreFit": 2.5,
+    "cleanTransitions": 2,
+    "noDeadAir": 2,
+    "requests": 1.5,
+    "crowdEnergy": 1
+  },
+  "requests": {
+    "shouted": true,
+    "shouts": [
+      "Put some {genre} on, I just hit the jackpot!",
+      "{genre}, and make it snappy, I'm on a roll!",
+      "Lucky number seven: play some {genre}!",
+      "All in on {genre}!",
+      "The table wants {genre}!"
+    ],
+    "who": [
+      "a high roller",
+      "the croupier",
+      "a lucky winner",
+      "the pit boss",
+      "a card shark"
+    ]
+  }
+}

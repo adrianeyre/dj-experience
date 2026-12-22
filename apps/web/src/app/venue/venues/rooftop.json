@@ -1,0 +1,2566 @@
+{
+  "id": "rooftop",
+  "name": "the Rooftop",
+  "environment": {
+    "background": "#0a0f24",
+    "fog": {
+      "colour": "#10162e",
+      "near": 12,
+      "far": 40
+    },
+    "ambient": {
+      "colour": "#7f8bc0",
+      "intensity": 0.35
+    },
+    "occlusion": 0.3,
+    "parts": [
+      {
+        "name": "decking platform",
+        "position": [
+          0,
+          -0.25,
+          1.415
+        ],
+        "size": [
+          13,
+          0.5,
+          4.35
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#141418"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#d9b45a",
+        "glow": true
+      },
+      {
+        "name": "rooftop deck",
+        "position": [
+          0,
+          -0.55,
+          -5
+        ],
+        "size": [
+          13,
+          0.1,
+          9
+        ],
+        "colour": "#3a3a40"
+      },
+      {
+        "name": "glass balustrade",
+        "position": [
+          0,
+          -0.0,
+          -9.5
+        ],
+        "size": [
+          13,
+          1.1,
+          0.04
+        ],
+        "colour": "#6b8fb5"
+      },
+      {
+        "name": "balustrade rail",
+        "position": [
+          0,
+          0.55,
+          -9.5
+        ],
+        "size": [
+          13,
+          0.05,
+          0.08
+        ],
+        "colour": "#d9b45a",
+        "glow": true
+      },
+      {
+        "name": "balustrade left",
+        "position": [
+          -6.5,
+          0.0,
+          -5
+        ],
+        "size": [
+          0.04,
+          1.1,
+          9
+        ],
+        "colour": "#6b8fb5"
+      },
+      {
+        "name": "balustrade right",
+        "position": [
+          6.5,
+          0.0,
+          -5
+        ],
+        "size": [
+          0.04,
+          1.1,
+          9
+        ],
+        "colour": "#6b8fb5"
+      },
+      {
+        "name": "lift shaft",
+        "position": [
+          -5,
+          1.2,
+          2.2
+        ],
+        "size": [
+          2.6,
+          3.8,
+          2.4
+        ],
+        "colour": "#2c2c33"
+      },
+      {
+        "name": "bar",
+        "position": [
+          5.0,
+          -0.05,
+          1.2
+        ],
+        "size": [
+          2.4,
+          1.0,
+          0.6
+        ],
+        "colour": "#1a1a1f"
+      },
+      {
+        "name": "bar glow",
+        "position": [
+          5.0,
+          -0.5,
+          0.89
+        ],
+        "size": [
+          2.3,
+          0.04,
+          0.02
+        ],
+        "colour": "#d9b45a",
+        "glow": true
+      },
+      {
+        "name": "lounge sofa left",
+        "position": [
+          -5.3,
+          -0.3,
+          -6.5
+        ],
+        "size": [
+          0.9,
+          0.5,
+          2.6
+        ],
+        "colour": "#e8e2d6"
+      },
+      {
+        "name": "lounge sofa right",
+        "position": [
+          5.3,
+          -0.3,
+          -6.5
+        ],
+        "size": [
+          0.9,
+          0.5,
+          2.6
+        ],
+        "colour": "#e8e2d6"
+      },
+      {
+        "name": "planter left",
+        "position": [
+          -5.8,
+          -0.1,
+          -9.0
+        ],
+        "size": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "colour": "#2a2a2a"
+      },
+      {
+        "name": "planter right",
+        "position": [
+          5.8,
+          -0.1,
+          -9.0
+        ],
+        "size": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "colour": "#2a2a2a"
+      },
+      {
+        "name": "olive tree left",
+        "position": [
+          -5.8,
+          0.9,
+          -9.0
+        ],
+        "size": [
+          1.2,
+          1.4,
+          1.2
+        ],
+        "colour": "#3d5a3a",
+        "shape": "sphere"
+      },
+      {
+        "name": "olive tree right",
+        "position": [
+          5.8,
+          0.9,
+          -9.0
+        ],
+        "size": [
+          1.2,
+          1.4,
+          1.2
+        ],
+        "colour": "#3d5a3a",
+        "shape": "sphere"
+      },
+      {
+        "name": "tower 0",
+        "position": [
+          -36.057,
+          0.598,
+          -25.061
+        ],
+        "size": [
+          2.652,
+          17.195,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 0 windows 0",
+        "position": [
+          -36.057,
+          -6.6,
+          -23.791
+        ],
+        "size": [
+          2.122,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 1",
+        "position": [
+          -36.057,
+          -4.1,
+          -23.791
+        ],
+        "size": [
+          2.122,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 2",
+        "position": [
+          -36.057,
+          -1.6,
+          -23.791
+        ],
+        "size": [
+          2.122,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 4",
+        "position": [
+          -36.057,
+          3.4,
+          -23.791
+        ],
+        "size": [
+          2.122,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 0 windows 5",
+        "position": [
+          -36.057,
+          5.9,
+          -23.791
+        ],
+        "size": [
+          2.122,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 1",
+        "position": [
+          -32.728,
+          1.934,
+          -37.414
+        ],
+        "size": [
+          3.375,
+          19.869,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 1 windows 2",
+        "position": [
+          -32.728,
+          -1.6,
+          -36.144
+        ],
+        "size": [
+          2.7,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 3",
+        "position": [
+          -32.728,
+          0.9,
+          -36.144
+        ],
+        "size": [
+          2.7,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 4",
+        "position": [
+          -32.728,
+          3.4,
+          -36.144
+        ],
+        "size": [
+          2.7,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 5",
+        "position": [
+          -32.728,
+          5.9,
+          -36.144
+        ],
+        "size": [
+          2.7,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 1 windows 6",
+        "position": [
+          -32.728,
+          8.4,
+          -36.144
+        ],
+        "size": [
+          2.7,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 2",
+        "position": [
+          -30.408,
+          0.91,
+          -35.266
+        ],
+        "size": [
+          2.327,
+          17.819,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 2 windows 0",
+        "position": [
+          -30.408,
+          -6.6,
+          -33.996
+        ],
+        "size": [
+          1.862,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 2 windows 2",
+        "position": [
+          -30.408,
+          -1.6,
+          -33.996
+        ],
+        "size": [
+          1.862,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 2 windows 3",
+        "position": [
+          -30.408,
+          0.9,
+          -33.996
+        ],
+        "size": [
+          1.862,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 3",
+        "position": [
+          -27.522,
+          -2.703,
+          -33.953
+        ],
+        "size": [
+          2.098,
+          10.593,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 3 windows 1",
+        "position": [
+          -27.522,
+          -4.1,
+          -32.683
+        ],
+        "size": [
+          1.679,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 3 windows 2",
+        "position": [
+          -27.522,
+          -1.6,
+          -32.683
+        ],
+        "size": [
+          1.679,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 4",
+        "position": [
+          -24.999,
+          -2.903,
+          -25.256
+        ],
+        "size": [
+          2.658,
+          10.194,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 4 windows 1",
+        "position": [
+          -24.999,
+          -4.1,
+          -23.986
+        ],
+        "size": [
+          2.126,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 4 windows 2",
+        "position": [
+          -24.999,
+          -1.6,
+          -23.986
+        ],
+        "size": [
+          2.126,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 5",
+        "position": [
+          -21.776,
+          -4.129,
+          -33.344
+        ],
+        "size": [
+          3.35,
+          7.743,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 5 windows 1",
+        "position": [
+          -21.776,
+          -4.1,
+          -32.074
+        ],
+        "size": [
+          2.68,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 6",
+        "position": [
+          -19.187,
+          -0.351,
+          -31.184
+        ],
+        "size": [
+          2.955,
+          15.299,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 6 windows 0",
+        "position": [
+          -19.187,
+          -6.6,
+          -29.914
+        ],
+        "size": [
+          2.364,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 6 windows 1",
+        "position": [
+          -19.187,
+          -4.1,
+          -29.914
+        ],
+        "size": [
+          2.364,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 6 windows 3",
+        "position": [
+          -19.187,
+          0.9,
+          -29.914
+        ],
+        "size": [
+          2.364,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 6 windows 4",
+        "position": [
+          -19.187,
+          3.4,
+          -29.914
+        ],
+        "size": [
+          2.364,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 7",
+        "position": [
+          -16.299,
+          3.643,
+          -24.352
+        ],
+        "size": [
+          2.83,
+          23.287,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 7 windows 1",
+        "position": [
+          -16.299,
+          -4.1,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 2",
+        "position": [
+          -16.299,
+          -1.6,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 3",
+        "position": [
+          -16.299,
+          0.9,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 4",
+        "position": [
+          -16.299,
+          3.4,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 5",
+        "position": [
+          -16.299,
+          5.9,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 6",
+        "position": [
+          -16.299,
+          8.4,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 7",
+        "position": [
+          -16.299,
+          10.9,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 7 windows 8",
+        "position": [
+          -16.299,
+          13.4,
+          -23.082
+        ],
+        "size": [
+          2.264,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 7 beacon",
+        "position": [
+          -16.299,
+          15.487,
+          -24.352
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "colour": "#ff3b30",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "tower 8",
+        "position": [
+          -13.292,
+          0.827,
+          -34.598
+        ],
+        "size": [
+          2.842,
+          17.655,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 8 windows 0",
+        "position": [
+          -13.292,
+          -6.6,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 1",
+        "position": [
+          -13.292,
+          -4.1,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 2",
+        "position": [
+          -13.292,
+          -1.6,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 3",
+        "position": [
+          -13.292,
+          0.9,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 4",
+        "position": [
+          -13.292,
+          3.4,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 8 windows 5",
+        "position": [
+          -13.292,
+          5.9,
+          -33.328
+        ],
+        "size": [
+          2.273,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 9",
+        "position": [
+          -10.201,
+          -3.102,
+          -27.648
+        ],
+        "size": [
+          3.317,
+          9.796,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 9 windows 0",
+        "position": [
+          -10.201,
+          -6.6,
+          -26.378
+        ],
+        "size": [
+          2.653,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 9 windows 2",
+        "position": [
+          -10.201,
+          -1.6,
+          -26.378
+        ],
+        "size": [
+          2.653,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 10",
+        "position": [
+          -7.543,
+          -3.91,
+          -30.827
+        ],
+        "size": [
+          2.357,
+          8.181,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 10 windows 1",
+        "position": [
+          -7.543,
+          -4.1,
+          -29.557
+        ],
+        "size": [
+          1.886,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 11",
+        "position": [
+          -3.984,
+          -2.066,
+          -35.544
+        ],
+        "size": [
+          3.008,
+          11.869,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 11 windows 0",
+        "position": [
+          -3.984,
+          -6.6,
+          -34.274
+        ],
+        "size": [
+          2.407,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 11 windows 1",
+        "position": [
+          -3.984,
+          -4.1,
+          -34.274
+        ],
+        "size": [
+          2.407,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 11 windows 3",
+        "position": [
+          -3.984,
+          0.9,
+          -34.274
+        ],
+        "size": [
+          2.407,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 12",
+        "position": [
+          -1.545,
+          4.149,
+          -27.514
+        ],
+        "size": [
+          2.097,
+          24.299,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 12 windows 0",
+        "position": [
+          -1.545,
+          -6.6,
+          -26.244
+        ],
+        "size": [
+          1.677,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 12 windows 1",
+        "position": [
+          -1.545,
+          -4.1,
+          -26.244
+        ],
+        "size": [
+          1.677,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 12 windows 2",
+        "position": [
+          -1.545,
+          -1.6,
+          -26.244
+        ],
+        "size": [
+          1.677,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 12 windows 3",
+        "position": [
+          -1.545,
+          0.9,
+          -26.244
+        ],
+        "size": [
+          1.677,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 12 windows 4",
+        "position": [
+          -1.545,
+          3.4,
+          -26.244
+        ],
+        "size": [
+          1.677,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 12 beacon",
+        "position": [
+          -1.545,
+          16.499,
+          -27.514
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "colour": "#ff3b30",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "tower 13",
+        "position": [
+          1.801,
+          -3.597,
+          -37.509
+        ],
+        "size": [
+          2.025,
+          8.807,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 14",
+        "position": [
+          4.026,
+          1.362,
+          -31.249
+        ],
+        "size": [
+          3.023,
+          18.724,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 14 windows 0",
+        "position": [
+          4.026,
+          -6.6,
+          -29.979
+        ],
+        "size": [
+          2.418,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 14 windows 1",
+        "position": [
+          4.026,
+          -4.1,
+          -29.979
+        ],
+        "size": [
+          2.418,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 14 windows 2",
+        "position": [
+          4.026,
+          -1.6,
+          -29.979
+        ],
+        "size": [
+          2.418,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 15",
+        "position": [
+          7.998,
+          -1.482,
+          -28.408
+        ],
+        "size": [
+          3.261,
+          13.037,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 15 windows 1",
+        "position": [
+          7.998,
+          -4.1,
+          -27.138
+        ],
+        "size": [
+          2.609,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 15 windows 3",
+        "position": [
+          7.998,
+          0.9,
+          -27.138
+        ],
+        "size": [
+          2.609,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 16",
+        "position": [
+          10.255,
+          -4.876,
+          -36.989
+        ],
+        "size": [
+          2.127,
+          6.249,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 16 windows 0",
+        "position": [
+          10.255,
+          -6.6,
+          -35.719
+        ],
+        "size": [
+          1.702,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 17",
+        "position": [
+          13.574,
+          -1.116,
+          -27.709
+        ],
+        "size": [
+          2.813,
+          13.769,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 17 windows 0",
+        "position": [
+          13.574,
+          -6.6,
+          -26.439
+        ],
+        "size": [
+          2.251,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 17 windows 1",
+        "position": [
+          13.574,
+          -4.1,
+          -26.439
+        ],
+        "size": [
+          2.251,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 17 windows 2",
+        "position": [
+          13.574,
+          -1.6,
+          -26.439
+        ],
+        "size": [
+          2.251,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 17 windows 3",
+        "position": [
+          13.574,
+          0.9,
+          -26.439
+        ],
+        "size": [
+          2.251,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 17 windows 4",
+        "position": [
+          13.574,
+          3.4,
+          -26.439
+        ],
+        "size": [
+          2.251,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 18",
+        "position": [
+          15.735,
+          2.799,
+          -28.758
+        ],
+        "size": [
+          2.681,
+          21.599,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 18 windows 1",
+        "position": [
+          15.735,
+          -4.1,
+          -27.488
+        ],
+        "size": [
+          2.145,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 18 windows 3",
+        "position": [
+          15.735,
+          0.9,
+          -27.488
+        ],
+        "size": [
+          2.145,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 18 windows 5",
+        "position": [
+          15.735,
+          5.9,
+          -27.488
+        ],
+        "size": [
+          2.145,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 18 windows 6",
+        "position": [
+          15.735,
+          8.4,
+          -27.488
+        ],
+        "size": [
+          2.145,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 18 windows 7",
+        "position": [
+          15.735,
+          10.9,
+          -27.488
+        ],
+        "size": [
+          2.145,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 19",
+        "position": [
+          18.801,
+          1.342,
+          -26.748
+        ],
+        "size": [
+          3.056,
+          18.683,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 19 windows 0",
+        "position": [
+          18.801,
+          -6.6,
+          -25.478
+        ],
+        "size": [
+          2.445,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 19 windows 1",
+        "position": [
+          18.801,
+          -4.1,
+          -25.478
+        ],
+        "size": [
+          2.445,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 19 windows 3",
+        "position": [
+          18.801,
+          0.9,
+          -25.478
+        ],
+        "size": [
+          2.445,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 19 windows 4",
+        "position": [
+          18.801,
+          3.4,
+          -25.478
+        ],
+        "size": [
+          2.445,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 20",
+        "position": [
+          21.732,
+          -3.309,
+          -31.691
+        ],
+        "size": [
+          2.385,
+          9.383,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 20 windows 0",
+        "position": [
+          21.732,
+          -6.6,
+          -30.421
+        ],
+        "size": [
+          1.908,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 20 windows 1",
+        "position": [
+          21.732,
+          -4.1,
+          -30.421
+        ],
+        "size": [
+          1.908,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 20 windows 2",
+        "position": [
+          21.732,
+          -1.6,
+          -30.421
+        ],
+        "size": [
+          1.908,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 21",
+        "position": [
+          25.16,
+          3.419,
+          -29.253
+        ],
+        "size": [
+          2.448,
+          22.838,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 21 windows 1",
+        "position": [
+          25.16,
+          -4.1,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 2",
+        "position": [
+          25.16,
+          -1.6,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 3",
+        "position": [
+          25.16,
+          0.9,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 4",
+        "position": [
+          25.16,
+          3.4,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 5",
+        "position": [
+          25.16,
+          5.9,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 6",
+        "position": [
+          25.16,
+          8.4,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 7",
+        "position": [
+          25.16,
+          10.9,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 21 windows 8",
+        "position": [
+          25.16,
+          13.4,
+          -27.983
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 21 beacon",
+        "position": [
+          25.16,
+          15.038,
+          -29.253
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "colour": "#ff3b30",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "tower 22",
+        "position": [
+          28.156,
+          4.84,
+          -36.386
+        ],
+        "size": [
+          2.153,
+          25.68,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 22 windows 0",
+        "position": [
+          28.156,
+          -6.6,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 22 windows 4",
+        "position": [
+          28.156,
+          3.4,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 22 windows 5",
+        "position": [
+          28.156,
+          5.9,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 22 windows 6",
+        "position": [
+          28.156,
+          8.4,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 22 windows 7",
+        "position": [
+          28.156,
+          10.9,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 22 windows 8",
+        "position": [
+          28.156,
+          13.4,
+          -35.116
+        ],
+        "size": [
+          1.722,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 22 beacon",
+        "position": [
+          28.156,
+          17.88,
+          -36.386
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "colour": "#ff3b30",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "tower 23",
+        "position": [
+          30.748,
+          4.468,
+          -30.994
+        ],
+        "size": [
+          3.396,
+          24.936,
+          2.5
+        ],
+        "colour": "#0f1320"
+      },
+      {
+        "name": "tower 23 windows 0",
+        "position": [
+          30.748,
+          -6.6,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 23 windows 2",
+        "position": [
+          30.748,
+          -1.6,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 23 windows 3",
+        "position": [
+          30.748,
+          0.9,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 23 windows 4",
+        "position": [
+          30.748,
+          3.4,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 23 windows 6",
+        "position": [
+          30.748,
+          8.4,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 23 windows 7",
+        "position": [
+          30.748,
+          10.9,
+          -29.724
+        ],
+        "size": [
+          2.716,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 23 beacon",
+        "position": [
+          30.748,
+          17.136,
+          -30.994
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "colour": "#ff3b30",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "tower 24",
+        "position": [
+          34.133,
+          -0.363,
+          -28.881
+        ],
+        "size": [
+          2.287,
+          15.274,
+          2.5
+        ],
+        "colour": "#121726"
+      },
+      {
+        "name": "tower 24 windows 2",
+        "position": [
+          34.133,
+          -1.6,
+          -27.611
+        ],
+        "size": [
+          1.829,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffe9b8",
+        "glow": true
+      },
+      {
+        "name": "tower 24 windows 3",
+        "position": [
+          34.133,
+          0.9,
+          -27.611
+        ],
+        "size": [
+          1.829,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 25",
+        "position": [
+          37.073,
+          0.37,
+          -26.929
+        ],
+        "size": [
+          2.449,
+          16.739,
+          2.5
+        ],
+        "colour": "#161c2e"
+      },
+      {
+        "name": "tower 25 windows 2",
+        "position": [
+          37.073,
+          -1.6,
+          -25.659
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "tower 25 windows 3",
+        "position": [
+          37.073,
+          0.9,
+          -25.659
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 25 windows 4",
+        "position": [
+          37.073,
+          3.4,
+          -25.659
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#bfe3ff",
+        "glow": true
+      },
+      {
+        "name": "tower 25 windows 5",
+        "position": [
+          37.073,
+          5.9,
+          -25.659
+        ],
+        "size": [
+          1.959,
+          0.35,
+          0.02
+        ],
+        "colour": "#ffd58a",
+        "glow": true
+      },
+      {
+        "name": "moon",
+        "position": [
+          18,
+          14,
+          -39
+        ],
+        "size": [
+          2.2,
+          2.2,
+          2.2
+        ],
+        "colour": "#f4f1e6",
+        "shape": "sphere",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          0,
+          2.6,
+          -5
+        ],
+        "colour": "#d9b45a",
+        "intensity": 1.2,
+        "range": 7
+      },
+      {
+        "position": [
+          5,
+          0.6,
+          1.0
+        ],
+        "colour": "#ffcf8a",
+        "intensity": 1.0,
+        "range": 4
+      },
+      {
+        "position": [
+          0,
+          2.5,
+          1.5
+        ],
+        "colour": "#c9c5e6",
+        "intensity": 0.8,
+        "range": 4
+      }
+    ],
+    "liveLights": {
+      "sky": "#aab6ff",
+      "ground": "#1a1a22",
+      "hemisphere": 1.5,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.4
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#d9b45a",
+      "#7f5cff",
+      "#ff4f8b",
+      "#ffffff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -5,
+          2.6,
+          -3
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          5,
+          2.6,
+          -3
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -5,
+          2.6,
+          -8.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          5,
+          2.6,
+          -8.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -2,
+          2.6,
+          -3
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          2,
+          2.6,
+          -3
+        ],
+        "colour": 2
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -6.2,
+          1.2,
+          -9.3
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          6.2,
+          1.2,
+          -9.3
+        ],
+        "colour": 2
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -4,
+          2.6,
+          -3
+        ]
+      },
+      {
+        "position": [
+          4,
+          2.6,
+          -3
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.4,
+          2.4,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          2.4,
+          2.4,
+          -0.9
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          0.6,
+          -9.44
+        ],
+        "length": 12.6,
+        "pixels": 50
+      },
+      {
+        "position": [
+          -6.44,
+          0.6,
+          -5
+        ],
+        "length": 8.6,
+        "pixels": 34,
+        "rotationY": 90
+      },
+      {
+        "position": [
+          6.44,
+          0.6,
+          -5
+        ],
+        "length": 8.6,
+        "pixels": 34,
+        "rotationY": 90
+      }
+    ],
+    "haze": {
+      "colour": "#9a9ec0",
+      "height": 2.5
+    },
+    "shadowLight": [
+      0,
+      3.6,
+      -5
+    ],
+    "program": {
+      "washBelow": 40,
+      "fullFrom": 80,
+      "movingHeads": {
+        "patterns": [
+          "sweep",
+          "fan",
+          "circle",
+          "cross",
+          "wave"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "pattern"
+        ],
+        "dropLook": "fan",
+        "minEnergy": 70,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 4,
+        "flashesPerBeat": 2
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 2
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse",
+          "rainbow"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "skytracker",
+        "from": [
+          -6,
+          -0.5,
+          -9.8
+        ],
+        "to": [
+          6,
+          -0.5,
+          -9.8
+        ],
+        "count": 2
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -5,
+          2.6,
+          -4
+        ],
+        "to": [
+          5,
+          2.6,
+          -4
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          -6.2,
+          -0.5,
+          -2
+        ],
+        "to": [
+          -6.2,
+          -0.5,
+          -9
+        ],
+        "count": 3,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-par",
+        "from": [
+          6.2,
+          -0.5,
+          -2
+        ],
+        "to": [
+          6.2,
+          -0.5,
+          -9
+        ],
+        "count": 3,
+        "colour": 2,
+        "colourStep": 1
+      },
+      {
+        "kind": "fresnel",
+        "from": [
+          -4,
+          2.7,
+          -8
+        ],
+        "to": [
+          4,
+          2.7,
+          -8
+        ],
+        "count": 2
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -5,
+          2.4,
+          -9.4
+        ],
+        "to": [
+          5,
+          2.4,
+          -9.4
+        ],
+        "count": 3,
+        "colourStep": 1
+      },
+      {
+        "kind": "fan-laser",
+        "position": [
+          0,
+          2.8,
+          -9.6
+        ],
+        "colour": 1
+      },
+      {
+        "kind": "par-can",
+        "from": [
+          -5,
+          2.7,
+          -2.2
+        ],
+        "to": [
+          5,
+          2.7,
+          -2.2
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -2.1,
+      "back": -8.6,
+      "halfWidth": 4.6,
+      "spacing": 0.82
+    },
+    "floor": -0.5,
+    "clothes": [
+      "#111111",
+      "#f2f2f2",
+      "#d9b45a",
+      "#1c1c2a",
+      "#7a2e3b",
+      "#2a2a2a",
+      "#c0c0c0"
+    ],
+    "behaviour": {
+      "jump": 0.6,
+      "sway": 0.6,
+      "handsUp": 0.6,
+      "phones": 0.2
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.05,
+      "decaySeconds": 0.5,
+      "preDelaySeconds": 0.03,
+      "damping": 0.55
+    },
+    "ambience": {
+      "level": 0.5,
+      "roomTone": 0.05,
+      "chatter": 0.6,
+      "glasses": 0.7,
+      "traffic": 0.6,
+      "wind": 0.4
+    },
+    "crowd": {
+      "level": 0.6
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Tech House",
+      "UK Garage",
+      "Disco"
+    ]
+  },
+  "reputation": {
+    "cleanTransitions": 2,
+    "genreFit": 2,
+    "combo": 1.5,
+    "crowdEnergy": 1.5
+  }
+}

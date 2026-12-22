@@ -1,0 +1,3 @@
+# Single command API in, events and snapshots out
+
+The audio engine exposes one typed command API (for example `deck.play`, `deck.setPitch`, `mixer.setFader`). Every input source goes through it: the 3D UI, the Phase 1 2D UI, keyboard shortcuts, Web MIDI mappings, tutorial scripts and tests. Going the other way, the engine publishes discrete events (Track loaded, cue hit, loop set…) and a state snapshot. The game simulation reads the snapshot on each tick, and the UI mirrors it into a lightweight store for rendering. Because there's only one way to drive the engine, MIDI and the tutorial come almost for free, and any behaviour can be reproduced in a test.

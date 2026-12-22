@@ -1,0 +1,1534 @@
+{
+  "kind": "sampler",
+  "id": "step-sampler",
+  "name": "Kova SP-16",
+  "asset": "step-sampler",
+  "style": "sampler",
+  "body": {
+    "size": [
+      0.4,
+      0.09,
+      0.395
+    ],
+    "color": "#1d1e24",
+    "panelColor": "#16171c",
+    "bevel": 0.008,
+    "finish": "matte",
+    "parts": [
+      {
+        "id": "screen-surround",
+        "shape": "roundedBox",
+        "at": [
+          -0.045,
+          0.002,
+          -0.135
+        ],
+        "size": [
+          0.23,
+          0.004,
+          0.095
+        ],
+        "radius": 0.0018,
+        "color": "#0e0f12",
+        "finish": "gloss"
+      },
+      {
+        "id": "pad-well",
+        "shape": "roundedBox",
+        "at": [
+          0,
+          0.0008,
+          0.011
+        ],
+        "size": [
+          0.196,
+          0.0016,
+          0.19
+        ],
+        "radius": 0.0007,
+        "color": "#111216",
+        "finish": "matte"
+      },
+      {
+        "id": "step-strip",
+        "shape": "roundedBox",
+        "at": [
+          0,
+          0.0008,
+          0.162
+        ],
+        "size": [
+          0.364,
+          0.0016,
+          0.026
+        ],
+        "radius": 0.0007,
+        "color": "#111216",
+        "finish": "matte"
+      },
+      {
+        "id": "front-trim",
+        "shape": "box",
+        "at": [
+          0,
+          -0.08,
+          0.1985
+        ],
+        "size": [
+          0.38,
+          0.004,
+          0.002
+        ],
+        "color": "#b98cff",
+        "finish": "gloss",
+        "glow": true
+      },
+      {
+        "id": "foot-left",
+        "shape": "cylinder",
+        "at": [
+          -0.17,
+          -0.091,
+          0.17
+        ],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#0c0c0e",
+        "finish": "rubber"
+      },
+      {
+        "id": "foot-right",
+        "shape": "cylinder",
+        "at": [
+          0.17,
+          -0.091,
+          0.17
+        ],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#0c0c0e",
+        "finish": "rubber"
+      }
+    ],
+    "print": {
+      "brand": "Kova",
+      "model": "SP-16",
+      "logoAt": [
+        -0.15,
+        -0.165
+      ],
+      "logoWidth": 0.06,
+      "accent": "#b98cff",
+      "ink": "#a7a9b4",
+      "sections": [
+        {
+          "at": [
+            0,
+            0.011
+          ],
+          "size": [
+            0.2,
+            0.194
+          ],
+          "label": "Pads"
+        },
+        {
+          "at": [
+            0,
+            0.157
+          ],
+          "size": [
+            0.37,
+            0.036
+          ],
+          "label": "Step Sequencer"
+        },
+        {
+          "at": [
+            0.135,
+            -0.14
+          ],
+          "size": [
+            0.09,
+            0.06
+          ],
+          "label": "Kit · Sync"
+        },
+        {
+          "at": [
+            -0.152,
+            -0.02
+          ],
+          "size": [
+            0.04,
+            0.13
+          ],
+          "label": "Roll"
+        },
+        {
+          "at": [
+            0.152,
+            -0.048
+          ],
+          "size": [
+            0.085,
+            0.074
+          ],
+          "label": "FX"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "pads": 16,
+    "steps": 16
+  },
+  "controls": [
+    {
+      "id": "pad.1",
+      "type": "button",
+      "label": "PAD 1",
+      "at": [
+        -0.069,
+        -0.058
+      ],
+      "labelAt": [
+        -0.069,
+        -0.0805
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-1"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 0
+        }
+      }
+    },
+    {
+      "id": "pad.2",
+      "type": "button",
+      "label": "PAD 2",
+      "at": [
+        -0.023,
+        -0.058
+      ],
+      "labelAt": [
+        -0.023,
+        -0.0805
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-2"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 1
+        }
+      }
+    },
+    {
+      "id": "pad.3",
+      "type": "button",
+      "label": "PAD 3",
+      "at": [
+        0.023,
+        -0.058
+      ],
+      "labelAt": [
+        0.023,
+        -0.0805
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-3"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 2
+        }
+      }
+    },
+    {
+      "id": "pad.4",
+      "type": "button",
+      "label": "PAD 4",
+      "at": [
+        0.069,
+        -0.058
+      ],
+      "labelAt": [
+        0.069,
+        -0.0805
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-4"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 3
+        }
+      }
+    },
+    {
+      "id": "pad.5",
+      "type": "button",
+      "label": "PAD 5",
+      "at": [
+        -0.069,
+        -0.012
+      ],
+      "labelAt": [
+        -0.069,
+        -0.0345
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-5"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 4
+        }
+      }
+    },
+    {
+      "id": "pad.6",
+      "type": "button",
+      "label": "PAD 6",
+      "at": [
+        -0.023,
+        -0.012
+      ],
+      "labelAt": [
+        -0.023,
+        -0.0345
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-6"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 5
+        }
+      }
+    },
+    {
+      "id": "pad.7",
+      "type": "button",
+      "label": "PAD 7",
+      "at": [
+        0.023,
+        -0.012
+      ],
+      "labelAt": [
+        0.023,
+        -0.0345
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-7"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 6
+        }
+      }
+    },
+    {
+      "id": "pad.8",
+      "type": "button",
+      "label": "PAD 8",
+      "at": [
+        0.069,
+        -0.012
+      ],
+      "labelAt": [
+        0.069,
+        -0.0345
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-8"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 7
+        }
+      }
+    },
+    {
+      "id": "pad.9",
+      "type": "button",
+      "label": "PAD 9",
+      "at": [
+        -0.069,
+        0.034
+      ],
+      "labelAt": [
+        -0.069,
+        0.0115
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-9"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 8
+        }
+      }
+    },
+    {
+      "id": "pad.10",
+      "type": "button",
+      "label": "PAD 10",
+      "at": [
+        -0.023,
+        0.034
+      ],
+      "labelAt": [
+        -0.023,
+        0.0115
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-10"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 9
+        }
+      }
+    },
+    {
+      "id": "pad.11",
+      "type": "button",
+      "label": "PAD 11",
+      "at": [
+        0.023,
+        0.034
+      ],
+      "labelAt": [
+        0.023,
+        0.0115
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-11"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 10
+        }
+      }
+    },
+    {
+      "id": "pad.12",
+      "type": "button",
+      "label": "PAD 12",
+      "at": [
+        0.069,
+        0.034
+      ],
+      "labelAt": [
+        0.069,
+        0.0115
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-12"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 11
+        }
+      }
+    },
+    {
+      "id": "pad.13",
+      "type": "button",
+      "label": "PAD 13",
+      "at": [
+        -0.069,
+        0.08
+      ],
+      "labelAt": [
+        -0.069,
+        0.0575
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-13"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 12
+        }
+      }
+    },
+    {
+      "id": "pad.14",
+      "type": "button",
+      "label": "PAD 14",
+      "at": [
+        -0.023,
+        0.08
+      ],
+      "labelAt": [
+        -0.023,
+        0.0575
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-14"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 13
+        }
+      }
+    },
+    {
+      "id": "pad.15",
+      "type": "button",
+      "label": "PAD 15",
+      "at": [
+        0.023,
+        0.08
+      ],
+      "labelAt": [
+        0.023,
+        0.0575
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-15"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 14
+        }
+      }
+    },
+    {
+      "id": "pad.16",
+      "type": "button",
+      "label": "PAD 16",
+      "at": [
+        0.069,
+        0.08
+      ],
+      "labelAt": [
+        0.069,
+        0.0575
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.038,
+          0.008,
+          0.036
+        ],
+        "radius": 0.0035,
+        "color": "#2c2d34",
+        "finish": "rubber",
+        "node": "pad-16"
+      },
+      "mode": "trigger",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.pad",
+        "params": {
+          "pad": 15
+        }
+      }
+    },
+    {
+      "id": "step.1",
+      "type": "button",
+      "label": "1",
+      "at": [
+        -0.165,
+        0.162
+      ],
+      "labelAt": [
+        -0.165,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-1"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 0
+        }
+      }
+    },
+    {
+      "id": "step.2",
+      "type": "button",
+      "label": "2",
+      "at": [
+        -0.143,
+        0.162
+      ],
+      "labelAt": [
+        -0.143,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-2"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 1
+        }
+      }
+    },
+    {
+      "id": "step.3",
+      "type": "button",
+      "label": "3",
+      "at": [
+        -0.121,
+        0.162
+      ],
+      "labelAt": [
+        -0.121,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-3"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 2
+        }
+      }
+    },
+    {
+      "id": "step.4",
+      "type": "button",
+      "label": "4",
+      "at": [
+        -0.099,
+        0.162
+      ],
+      "labelAt": [
+        -0.099,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-4"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 3
+        }
+      }
+    },
+    {
+      "id": "step.5",
+      "type": "button",
+      "label": "5",
+      "at": [
+        -0.077,
+        0.162
+      ],
+      "labelAt": [
+        -0.077,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-5"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 4
+        }
+      }
+    },
+    {
+      "id": "step.6",
+      "type": "button",
+      "label": "6",
+      "at": [
+        -0.055,
+        0.162
+      ],
+      "labelAt": [
+        -0.055,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-6"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 5
+        }
+      }
+    },
+    {
+      "id": "step.7",
+      "type": "button",
+      "label": "7",
+      "at": [
+        -0.033,
+        0.162
+      ],
+      "labelAt": [
+        -0.033,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-7"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 6
+        }
+      }
+    },
+    {
+      "id": "step.8",
+      "type": "button",
+      "label": "8",
+      "at": [
+        -0.011,
+        0.162
+      ],
+      "labelAt": [
+        -0.011,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-8"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 7
+        }
+      }
+    },
+    {
+      "id": "step.9",
+      "type": "button",
+      "label": "9",
+      "at": [
+        0.011,
+        0.162
+      ],
+      "labelAt": [
+        0.011,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-9"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 8
+        }
+      }
+    },
+    {
+      "id": "step.10",
+      "type": "button",
+      "label": "10",
+      "at": [
+        0.033,
+        0.162
+      ],
+      "labelAt": [
+        0.033,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-10"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 9
+        }
+      }
+    },
+    {
+      "id": "step.11",
+      "type": "button",
+      "label": "11",
+      "at": [
+        0.055,
+        0.162
+      ],
+      "labelAt": [
+        0.055,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-11"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 10
+        }
+      }
+    },
+    {
+      "id": "step.12",
+      "type": "button",
+      "label": "12",
+      "at": [
+        0.077,
+        0.162
+      ],
+      "labelAt": [
+        0.077,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#3a3b44",
+        "finish": "rubber",
+        "node": "step-12"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 11
+        }
+      }
+    },
+    {
+      "id": "step.13",
+      "type": "button",
+      "label": "13",
+      "at": [
+        0.099,
+        0.162
+      ],
+      "labelAt": [
+        0.099,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-13"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 12
+        }
+      }
+    },
+    {
+      "id": "step.14",
+      "type": "button",
+      "label": "14",
+      "at": [
+        0.121,
+        0.162
+      ],
+      "labelAt": [
+        0.121,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-14"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 13
+        }
+      }
+    },
+    {
+      "id": "step.15",
+      "type": "button",
+      "label": "15",
+      "at": [
+        0.143,
+        0.162
+      ],
+      "labelAt": [
+        0.143,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-15"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 14
+        }
+      }
+    },
+    {
+      "id": "step.16",
+      "type": "button",
+      "label": "16",
+      "at": [
+        0.165,
+        0.162
+      ],
+      "labelAt": [
+        0.165,
+        0.148
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.016,
+          0.006,
+          0.012
+        ],
+        "radius": 0.0022,
+        "color": "#2f3038",
+        "finish": "rubber",
+        "node": "step-16"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.step",
+        "params": {
+          "step": 15
+        }
+      }
+    },
+    {
+      "id": "transport",
+      "type": "button",
+      "label": "PLAY",
+      "at": [
+        -0.152,
+        0.08
+      ],
+      "labelAt": [
+        -0.152,
+        0.056
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.036,
+          0.009,
+          0.03
+        ],
+        "radius": 0.004,
+        "color": "#34343c",
+        "finish": "rubber",
+        "node": "transport"
+      },
+      "mode": "toggle",
+      "litColor": "#6ee7a8",
+      "behaviour": {
+        "binding": "sampler.transport"
+      }
+    },
+    {
+      "id": "level",
+      "type": "knob",
+      "label": "LEVEL",
+      "at": [
+        0.152,
+        0.075
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0115,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte",
+        "node": "level"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 0.8
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "sampler.level"
+      }
+    },
+    {
+      "id": "kit",
+      "type": "knob",
+      "label": "KIT",
+      "at": [
+        0.112,
+        -0.15
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0095,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#b98cff",
+        "finish": "matte",
+        "node": "kit"
+      },
+      "range": {
+        "min": 0,
+        "max": 2,
+        "default": 0
+      },
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "sweepDegrees": 120,
+      "behaviour": {
+        "binding": "sampler.kit"
+      }
+    },
+    {
+      "id": "sync",
+      "type": "knob",
+      "label": "SYNC",
+      "at": [
+        0.158,
+        -0.15
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0095,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte",
+        "node": "sync"
+      },
+      "range": {
+        "min": 0,
+        "max": 3,
+        "default": 0
+      },
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sweepDegrees": 180,
+      "behaviour": {
+        "binding": "sampler.sync"
+      }
+    },
+    {
+      "id": "strip",
+      "type": "strip",
+      "label": "ROLL",
+      "at": [
+        -0.152,
+        -0.02
+      ],
+      "labelAt": [
+        -0.152,
+        0.046
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.022,
+          0.003,
+          0.11
+        ],
+        "radius": 0.0012,
+        "color": "#25262d",
+        "finish": "gloss"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      "length": 0.11,
+      "direction": "away",
+      "litColor": "#b98cff",
+      "behaviour": {
+        "binding": "sampler.strip"
+      }
+    },
+    {
+      "id": "fx",
+      "type": "knob",
+      "label": "FX",
+      "at": [
+        0.128,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0085,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#ff9f43",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 2,
+        "default": 0
+      },
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "sweepDegrees": 120,
+      "behaviour": {
+        "binding": "sampler.effect"
+      }
+    },
+    {
+      "id": "fx.beats",
+      "type": "knob",
+      "label": "BEATS",
+      "at": [
+        0.176,
+        -0.07
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0085,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 3,
+        "default": 1
+      },
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sweepDegrees": 150,
+      "behaviour": {
+        "binding": "sampler.effectBeats"
+      }
+    },
+    {
+      "id": "fx.depth",
+      "type": "knob",
+      "label": "DEPTH",
+      "at": [
+        0.128,
+        -0.024
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0085,
+        "height": 0.014,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "sampler.effectDepth"
+      }
+    },
+    {
+      "id": "fx.on",
+      "type": "button",
+      "label": "FX ON",
+      "at": [
+        0.176,
+        -0.024
+      ],
+      "labelAt": [
+        0.176,
+        -0.0065
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.022,
+          0.008,
+          0.016
+        ],
+        "radius": 0.003,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "litColor": "#ff9f43",
+      "behaviour": {
+        "binding": "sampler.effectOn"
+      }
+    }
+  ],
+  "indicators": [
+    {
+      "type": "screen",
+      "id": "screen",
+      "at": [
+        -0.045,
+        -0.135
+      ],
+      "size": [
+        0.21,
+        0.08
+      ],
+      "tiltDegrees": 10
+    }
+  ]
+}

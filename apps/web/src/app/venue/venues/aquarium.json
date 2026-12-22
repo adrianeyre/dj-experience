@@ -1,0 +1,3157 @@
+{
+  "id": "aquarium",
+  "name": "the Aquarium",
+  "environment": {
+    "background": "#021726",
+    "fog": {
+      "colour": "#04263c",
+      "near": 5,
+      "far": 30
+    },
+    "ambient": {
+      "colour": "#4f9cc8",
+      "intensity": 0.3
+    },
+    "occlusion": 0.45,
+    "parts": [
+      {
+        "name": "Booth platform",
+        "position": [
+          0,
+          -0.45,
+          1.415
+        ],
+        "size": [
+          16,
+          0.9,
+          4.35
+        ],
+        "colour": "#0d1c2a"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#0a141e"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#2fd4ff",
+        "glow": true
+      },
+      {
+        "name": "Booth stage edge light",
+        "position": [
+          0,
+          -0.05,
+          -0.77
+        ],
+        "size": [
+          16,
+          0.04,
+          0.03
+        ],
+        "colour": "#2fd4ff",
+        "glow": true
+      },
+      {
+        "name": "resin floor",
+        "position": [
+          0,
+          -0.95,
+          -7.5
+        ],
+        "size": [
+          14,
+          0.1,
+          14
+        ],
+        "colour": "#14283a"
+      },
+      {
+        "name": "floor inlay -3",
+        "position": [
+          -3.2,
+          -0.895,
+          -7.5
+        ],
+        "size": [
+          0.06,
+          0.02,
+          13.6
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "floor inlay +3",
+        "position": [
+          3.2,
+          -0.895,
+          -7.5
+        ],
+        "size": [
+          0.06,
+          0.02,
+          13.6
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "floor inlay cross",
+        "position": [
+          0,
+          -0.895,
+          -1.4
+        ],
+        "size": [
+          6.4,
+          0.02,
+          0.06
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "left tank sand",
+        "position": [
+          -10.5,
+          -1.1,
+          -6
+        ],
+        "size": [
+          7.4,
+          0.3,
+          26
+        ],
+        "colour": "#c9b48a"
+      },
+      {
+        "name": "left tank surface glow",
+        "position": [
+          -14.15,
+          5.6,
+          -6
+        ],
+        "size": [
+          0.1,
+          2.6,
+          26
+        ],
+        "colour": "#0f6890",
+        "glow": true
+      },
+      {
+        "name": "left tank deep water",
+        "position": [
+          -14.3,
+          3,
+          -6
+        ],
+        "size": [
+          0.2,
+          10,
+          26
+        ],
+        "colour": "#06324d",
+        "glow": true
+      },
+      {
+        "name": "left glass sill",
+        "position": [
+          -6.95,
+          -0.8,
+          -6.5
+        ],
+        "size": [
+          0.5,
+          0.3,
+          15
+        ],
+        "colour": "#1b2b38"
+      },
+      {
+        "name": "left sill light",
+        "position": [
+          -6.68,
+          -0.66,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.04,
+          14.8
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "right tank sand",
+        "position": [
+          10.5,
+          -1.1,
+          -6
+        ],
+        "size": [
+          7.4,
+          0.3,
+          26
+        ],
+        "colour": "#c9b48a"
+      },
+      {
+        "name": "right tank surface glow",
+        "position": [
+          14.15,
+          5.6,
+          -6
+        ],
+        "size": [
+          0.1,
+          2.6,
+          26
+        ],
+        "colour": "#0f6890",
+        "glow": true
+      },
+      {
+        "name": "right tank deep water",
+        "position": [
+          14.3,
+          3,
+          -6
+        ],
+        "size": [
+          0.2,
+          10,
+          26
+        ],
+        "colour": "#06324d",
+        "glow": true
+      },
+      {
+        "name": "right glass sill",
+        "position": [
+          6.95,
+          -0.8,
+          -6.5
+        ],
+        "size": [
+          0.5,
+          0.3,
+          15
+        ],
+        "colour": "#1b2b38"
+      },
+      {
+        "name": "right sill light",
+        "position": [
+          6.68,
+          -0.66,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.04,
+          14.8
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "far tank deep water",
+        "position": [
+          0,
+          3,
+          -19.5
+        ],
+        "size": [
+          30,
+          10,
+          0.2
+        ],
+        "colour": "#063a58",
+        "glow": true
+      },
+      {
+        "name": "far tank surface glow",
+        "position": [
+          0,
+          6.6,
+          -19.35
+        ],
+        "size": [
+          30,
+          2.6,
+          0.1
+        ],
+        "colour": "#0f6890",
+        "glow": true
+      },
+      {
+        "name": "far tank sand",
+        "position": [
+          0,
+          -1.1,
+          -17.2
+        ],
+        "size": [
+          14,
+          0.3,
+          4.4
+        ],
+        "colour": "#bfa57c"
+      },
+      {
+        "name": "far window sill",
+        "position": [
+          0,
+          -0.8,
+          -14.4
+        ],
+        "size": [
+          14,
+          0.3,
+          0.5
+        ],
+        "colour": "#1b2b38"
+      },
+      {
+        "name": "far window sill light",
+        "position": [
+          0,
+          -0.66,
+          -14.13
+        ],
+        "size": [
+          13.8,
+          0.04,
+          0.03
+        ],
+        "colour": "#3ee6ff",
+        "glow": true
+      },
+      {
+        "name": "water above",
+        "position": [
+          0,
+          7.2,
+          -6
+        ],
+        "size": [
+          30,
+          0.2,
+          30
+        ],
+        "colour": "#0a4a6c",
+        "glow": true
+      },
+      {
+        "name": "caustic 0",
+        "position": [
+          -3.171,
+          7.05,
+          -12.737
+        ],
+        "size": [
+          2.372,
+          0.02,
+          0.329
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": 2.871,
+        "glow": true
+      },
+      {
+        "name": "caustic 1",
+        "position": [
+          -2.418,
+          7.05,
+          -14.13
+        ],
+        "size": [
+          2.113,
+          0.02,
+          0.315
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -5.308,
+        "glow": true
+      },
+      {
+        "name": "caustic 2",
+        "position": [
+          -7.743,
+          7.05,
+          -13.639
+        ],
+        "size": [
+          1.964,
+          0.02,
+          0.631
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -30.096,
+        "glow": true
+      },
+      {
+        "name": "caustic 3",
+        "position": [
+          -4.982,
+          7.05,
+          -5.589
+        ],
+        "size": [
+          2.906,
+          0.02,
+          0.531
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -8.266,
+        "glow": true
+      },
+      {
+        "name": "caustic 4",
+        "position": [
+          8.573,
+          7.05,
+          -14.301
+        ],
+        "size": [
+          2.745,
+          0.02,
+          0.416
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -28.46,
+        "glow": true
+      },
+      {
+        "name": "caustic 5",
+        "position": [
+          -6.88,
+          7.05,
+          -10.373
+        ],
+        "size": [
+          2.669,
+          0.02,
+          0.372
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": 6.528,
+        "glow": true
+      },
+      {
+        "name": "caustic 6",
+        "position": [
+          2.5,
+          7.05,
+          -9.414
+        ],
+        "size": [
+          2.186,
+          0.02,
+          0.325
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -35.232,
+        "glow": true
+      },
+      {
+        "name": "caustic 7",
+        "position": [
+          -5.293,
+          7.05,
+          -4.794
+        ],
+        "size": [
+          1.97,
+          0.02,
+          0.426
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": 6.845,
+        "glow": true
+      },
+      {
+        "name": "caustic 8",
+        "position": [
+          -0.843,
+          7.05,
+          -10.503
+        ],
+        "size": [
+          2.63,
+          0.02,
+          0.58
+        ],
+        "colour": "#2a9cc4",
+        "rotationY": -20.472,
+        "glow": true
+      },
+      {
+        "name": "rib 0 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -1.6
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 0 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -1.6
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 0 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -1.6
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 0 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -1.6
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 0 crown",
+        "position": [
+          0,
+          4.5,
+          -1.6
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 0 crown light",
+        "position": [
+          0,
+          4.36,
+          -1.6
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "rib 1 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -4.2
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 1 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -4.2
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 1 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -4.2
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 1 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -4.2
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 1 crown",
+        "position": [
+          0,
+          4.5,
+          -4.2
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 1 crown light",
+        "position": [
+          0,
+          4.36,
+          -4.2
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "rib 2 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -6.8
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 2 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -6.8
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 2 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -6.8
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 2 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -6.8
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 2 crown",
+        "position": [
+          0,
+          4.5,
+          -6.8
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 2 crown light",
+        "position": [
+          0,
+          4.36,
+          -6.8
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "rib 3 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -9.4
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 3 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -9.4
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 3 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -9.4
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 3 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -9.4
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 3 crown",
+        "position": [
+          0,
+          4.5,
+          -9.4
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 3 crown light",
+        "position": [
+          0,
+          4.36,
+          -9.4
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "rib 4 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -12.0
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 4 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -12.0
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 4 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -12.0
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 4 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -12.0
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 4 crown",
+        "position": [
+          0,
+          4.5,
+          -12.0
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 4 crown light",
+        "position": [
+          0,
+          4.36,
+          -12.0
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "rib 5 post -1",
+        "position": [
+          -6.75,
+          1.4,
+          -14.4
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 5 haunch -1",
+        "position": [
+          -5.6,
+          4.15,
+          -14.4
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 5 post +1",
+        "position": [
+          6.75,
+          1.4,
+          -14.4
+        ],
+        "size": [
+          0.22,
+          4.6,
+          0.22
+        ],
+        "colour": "#22323f",
+        "shape": "cylinder"
+      },
+      {
+        "name": "rib 5 haunch +1",
+        "position": [
+          5.6,
+          4.15,
+          -14.4
+        ],
+        "size": [
+          2.2,
+          0.22,
+          0.24
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 5 crown",
+        "position": [
+          0,
+          4.5,
+          -14.4
+        ],
+        "size": [
+          9.4,
+          0.26,
+          0.26
+        ],
+        "colour": "#22323f"
+      },
+      {
+        "name": "rib 5 crown light",
+        "position": [
+          0,
+          4.36,
+          -14.4
+        ],
+        "size": [
+          9.0,
+          0.03,
+          0.05
+        ],
+        "colour": "#8ff3ff",
+        "glow": true
+      },
+      {
+        "name": "brain coral -1 0",
+        "position": [
+          -10.587,
+          -0.53,
+          -8.428
+        ],
+        "size": [
+          1.4,
+          0.98,
+          1.4
+        ],
+        "colour": "#ff6f61",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral -1 1",
+        "position": [
+          -11.393,
+          -0.059,
+          -4.395
+        ],
+        "size": [
+          0.983,
+          1.782,
+          0.08
+        ],
+        "colour": "#ff9f43",
+        "rotationY": -9.825,
+        "glow": true
+      },
+      {
+        "name": "tube coral -1 2",
+        "position": [
+          -11.537,
+          -0.454,
+          -2.084
+        ],
+        "size": [
+          0.28,
+          0.991,
+          0.28
+        ],
+        "colour": "#f368e0",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral -1 3",
+        "position": [
+          -7.804,
+          -0.557,
+          -10.86
+        ],
+        "size": [
+          1.312,
+          0.918,
+          1.312
+        ],
+        "colour": "#ffd166",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral -1 4",
+        "position": [
+          -10.58,
+          -0.359,
+          -14.383
+        ],
+        "size": [
+          1.387,
+          1.182,
+          0.08
+        ],
+        "colour": "#c56cf0",
+        "rotationY": 11.324,
+        "glow": true
+      },
+      {
+        "name": "tube coral -1 5",
+        "position": [
+          -10.615,
+          -0.314,
+          -7.255
+        ],
+        "size": [
+          0.28,
+          1.272,
+          0.28
+        ],
+        "colour": "#ff7aa2",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral -1 6",
+        "position": [
+          -12.512,
+          -0.581,
+          -7.56
+        ],
+        "size": [
+          1.231,
+          0.862,
+          1.231
+        ],
+        "colour": "#7bed9f",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral -1 7",
+        "position": [
+          -7.915,
+          -0.209,
+          -11.425
+        ],
+        "size": [
+          1.595,
+          1.482,
+          0.08
+        ],
+        "colour": "#ff6f61",
+        "rotationY": 38.631,
+        "glow": true
+      },
+      {
+        "name": "tube coral -1 8",
+        "position": [
+          -9.08,
+          -0.383,
+          -6.058
+        ],
+        "size": [
+          0.28,
+          1.135,
+          0.28
+        ],
+        "colour": "#ff9f43",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral -1 9",
+        "position": [
+          -7.717,
+          -0.7,
+          -7.349
+        ],
+        "size": [
+          0.834,
+          0.584,
+          0.834
+        ],
+        "colour": "#f368e0",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral -1 10",
+        "position": [
+          -8.209,
+          -0.154,
+          -0.502
+        ],
+        "size": [
+          0.991,
+          1.591,
+          0.08
+        ],
+        "colour": "#ffd166",
+        "rotationY": -30.286,
+        "glow": true
+      },
+      {
+        "name": "tube coral -1 11",
+        "position": [
+          -9.633,
+          -0.618,
+          -14.314
+        ],
+        "size": [
+          0.28,
+          0.664,
+          0.28
+        ],
+        "colour": "#c56cf0",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral -1 12",
+        "position": [
+          -9.936,
+          -0.528,
+          -8.84
+        ],
+        "size": [
+          1.407,
+          0.985,
+          1.407
+        ],
+        "colour": "#ff7aa2",
+        "shape": "sphere"
+      },
+      {
+        "name": "brain coral +1 0",
+        "position": [
+          11.86,
+          -0.673,
+          -14.188
+        ],
+        "size": [
+          0.923,
+          0.646,
+          0.923
+        ],
+        "colour": "#ffd166",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral +1 1",
+        "position": [
+          9.76,
+          -0.102,
+          -5.599
+        ],
+        "size": [
+          1.57,
+          1.696,
+          0.08
+        ],
+        "colour": "#c56cf0",
+        "rotationY": -41.889,
+        "glow": true
+      },
+      {
+        "name": "tube coral +1 2",
+        "position": [
+          8.516,
+          -0.557,
+          -3.443
+        ],
+        "size": [
+          0.28,
+          0.787,
+          0.28
+        ],
+        "colour": "#ff7aa2",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral +1 3",
+        "position": [
+          10.122,
+          -0.677,
+          -9.515
+        ],
+        "size": [
+          0.91,
+          0.637,
+          0.91
+        ],
+        "colour": "#7bed9f",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral +1 4",
+        "position": [
+          7.621,
+          -0.334,
+          -6.622
+        ],
+        "size": [
+          1.296,
+          1.232,
+          0.08
+        ],
+        "colour": "#ff6f61",
+        "rotationY": 54.372,
+        "glow": true
+      },
+      {
+        "name": "tube coral +1 5",
+        "position": [
+          11.191,
+          -0.403,
+          -8.263
+        ],
+        "size": [
+          0.28,
+          1.094,
+          0.28
+        ],
+        "colour": "#ff9f43",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral +1 6",
+        "position": [
+          11.116,
+          -0.524,
+          -0.418
+        ],
+        "size": [
+          1.42,
+          0.994,
+          1.42
+        ],
+        "colour": "#f368e0",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral +1 7",
+        "position": [
+          11.656,
+          -0.141,
+          -14.367
+        ],
+        "size": [
+          1.175,
+          1.618,
+          0.08
+        ],
+        "colour": "#ffd166",
+        "rotationY": -12.123,
+        "glow": true
+      },
+      {
+        "name": "tube coral +1 8",
+        "position": [
+          8.138,
+          -0.625,
+          -10.283
+        ],
+        "size": [
+          0.28,
+          0.65,
+          0.28
+        ],
+        "colour": "#c56cf0",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral +1 9",
+        "position": [
+          7.95,
+          -0.701,
+          -3.049
+        ],
+        "size": [
+          0.83,
+          0.581,
+          0.83
+        ],
+        "colour": "#ff7aa2",
+        "shape": "sphere"
+      },
+      {
+        "name": "fan coral +1 10",
+        "position": [
+          9.368,
+          -0.5,
+          -0.394
+        ],
+        "size": [
+          1.006,
+          0.9,
+          0.08
+        ],
+        "colour": "#7bed9f",
+        "rotationY": -47.824,
+        "glow": true
+      },
+      {
+        "name": "tube coral +1 11",
+        "position": [
+          9.491,
+          -0.3,
+          0.066
+        ],
+        "size": [
+          0.28,
+          1.299,
+          0.28
+        ],
+        "colour": "#ff6f61",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "brain coral +1 12",
+        "position": [
+          10.793,
+          -0.679,
+          -2.025
+        ],
+        "size": [
+          0.902,
+          0.631,
+          0.902
+        ],
+        "colour": "#ff9f43",
+        "shape": "sphere"
+      },
+      {
+        "name": "light shaft 0",
+        "position": [
+          9.89,
+          3.2,
+          -1.0
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": -8.15,
+        "glow": true
+      },
+      {
+        "name": "light shaft 1",
+        "position": [
+          -8.991,
+          3.2,
+          -3.8
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": 20.936,
+        "glow": true
+      },
+      {
+        "name": "light shaft 2",
+        "position": [
+          12.472,
+          3.2,
+          -6.6
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": -2.041,
+        "glow": true
+      },
+      {
+        "name": "light shaft 3",
+        "position": [
+          -10.435,
+          3.2,
+          -9.4
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": -24.847,
+        "glow": true
+      },
+      {
+        "name": "light shaft 4",
+        "position": [
+          8.909,
+          3.2,
+          -12.2
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": -9.442,
+        "glow": true
+      },
+      {
+        "name": "light shaft 5",
+        "position": [
+          -9.559,
+          3.2,
+          -15.0
+        ],
+        "size": [
+          0.5,
+          8,
+          0.12
+        ],
+        "colour": "#1b7aa3",
+        "rotationY": 19.731,
+        "glow": true
+      },
+      {
+        "name": "kelp -1 0",
+        "position": [
+          -9.726,
+          2.476,
+          -1.37
+        ],
+        "size": [
+          0.22,
+          6.853,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp -1 1",
+        "position": [
+          -11.377,
+          1.865,
+          -3.346
+        ],
+        "size": [
+          0.22,
+          5.63,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp -1 2",
+        "position": [
+          -9.122,
+          2.518,
+          -9.45
+        ],
+        "size": [
+          0.22,
+          6.936,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp -1 3",
+        "position": [
+          -12.885,
+          1.442,
+          -12.139
+        ],
+        "size": [
+          0.22,
+          4.783,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp -1 4",
+        "position": [
+          -10.65,
+          2.208,
+          -3.673
+        ],
+        "size": [
+          0.22,
+          6.316,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp -1 5",
+        "position": [
+          -11.397,
+          1.544,
+          -13.465
+        ],
+        "size": [
+          0.22,
+          4.989,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 0",
+        "position": [
+          10.004,
+          2.527,
+          -13.984
+        ],
+        "size": [
+          0.22,
+          6.955,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 1",
+        "position": [
+          12.837,
+          2.277,
+          -13.897
+        ],
+        "size": [
+          0.22,
+          6.455,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 2",
+        "position": [
+          12.329,
+          1.826,
+          -4.628
+        ],
+        "size": [
+          0.22,
+          5.553,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 3",
+        "position": [
+          10.6,
+          1.092,
+          -1.464
+        ],
+        "size": [
+          0.22,
+          4.084,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 4",
+        "position": [
+          10.257,
+          2.089,
+          -5.147
+        ],
+        "size": [
+          0.22,
+          6.078,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "kelp +1 5",
+        "position": [
+          13.304,
+          2.456,
+          -8.156
+        ],
+        "size": [
+          0.22,
+          6.811,
+          0.22
+        ],
+        "colour": "#2f7a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "jellyfish 0 bell",
+        "position": [
+          12.446,
+          2.959,
+          -15.325
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#ff8ad8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 0 tentacles",
+        "position": [
+          12.446,
+          2.209,
+          -15.325
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#ff8ad8",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 1 bell",
+        "position": [
+          -8.992,
+          2.287,
+          -4.403
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#c49bff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 1 tentacles",
+        "position": [
+          -8.992,
+          1.537,
+          -4.403
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#c49bff",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 2 bell",
+        "position": [
+          8.92,
+          5.101,
+          -10.361
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#9ad7ff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 2 tentacles",
+        "position": [
+          8.92,
+          4.351,
+          -10.361
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#9ad7ff",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 3 bell",
+        "position": [
+          -11.782,
+          4.112,
+          -8.192
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#ffb3e6",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 3 tentacles",
+        "position": [
+          -11.782,
+          3.362,
+          -8.192
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#ffb3e6",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 4 bell",
+        "position": [
+          11.598,
+          4.142,
+          -2.272
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#ff8ad8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 4 tentacles",
+        "position": [
+          11.598,
+          3.392,
+          -2.272
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#ff8ad8",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 5 bell",
+        "position": [
+          -12.094,
+          4.501,
+          -12.735
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#c49bff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 5 tentacles",
+        "position": [
+          -12.094,
+          3.751,
+          -12.735
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#c49bff",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 6 bell",
+        "position": [
+          10.151,
+          4.657,
+          -3.678
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#9ad7ff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 6 tentacles",
+        "position": [
+          10.151,
+          3.907,
+          -3.678
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#9ad7ff",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 7 bell",
+        "position": [
+          -9.496,
+          5.387,
+          -13.012
+        ],
+        "size": [
+          0.7,
+          0.45,
+          0.7
+        ],
+        "colour": "#ffb3e6",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "jellyfish 7 tentacles",
+        "position": [
+          -9.496,
+          4.637,
+          -13.012
+        ],
+        "size": [
+          0.18,
+          1.1,
+          0.18
+        ],
+        "colour": "#ffb3e6",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "whale shark",
+        "position": [
+          -2.5,
+          3.2,
+          -18.6
+        ],
+        "size": [
+          7.5,
+          1.6,
+          1.4
+        ],
+        "colour": "#1d3a52",
+        "shape": "sphere"
+      },
+      {
+        "name": "whale shark tail",
+        "position": [
+          -6.7,
+          3.4,
+          -18.6
+        ],
+        "size": [
+          1.2,
+          1.8,
+          0.2
+        ],
+        "colour": "#1d3a52"
+      },
+      {
+        "name": "whale shark fin",
+        "position": [
+          -2.2,
+          4.3,
+          -18.6
+        ],
+        "size": [
+          0.9,
+          0.9,
+          0.15
+        ],
+        "colour": "#1d3a52"
+      },
+      {
+        "name": "far jellyfish 0 bell",
+        "position": [
+          4.5,
+          2.2,
+          -18.8
+        ],
+        "size": [
+          0.9,
+          0.6,
+          0.9
+        ],
+        "colour": "#ff8ad8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "far jellyfish 0 tentacles",
+        "position": [
+          4.5,
+          1.25,
+          -18.8
+        ],
+        "size": [
+          0.2,
+          1.4,
+          0.2
+        ],
+        "colour": "#ff8ad8",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "far jellyfish 1 bell",
+        "position": [
+          6.2,
+          4.6,
+          -18.8
+        ],
+        "size": [
+          0.9,
+          0.6,
+          0.9
+        ],
+        "colour": "#ff8ad8",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "far jellyfish 1 tentacles",
+        "position": [
+          6.2,
+          3.65,
+          -18.8
+        ],
+        "size": [
+          0.2,
+          1.4,
+          0.2
+        ],
+        "colour": "#ff8ad8",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "shark 0",
+        "position": [
+          -10.5,
+          3.0,
+          -5.5
+        ],
+        "size": [
+          0.7,
+          0.6,
+          3.0
+        ],
+        "colour": "#4a5a68",
+        "shape": "sphere",
+        "rotationY": 10
+      },
+      {
+        "name": "shark 0 fin",
+        "position": [
+          -10.5,
+          3.45,
+          -5.5
+        ],
+        "size": [
+          0.08,
+          0.5,
+          0.5
+        ],
+        "colour": "#4a5a68",
+        "rotationY": 10
+      },
+      {
+        "name": "shark 1",
+        "position": [
+          11,
+          2.2,
+          -11
+        ],
+        "size": [
+          0.7,
+          0.6,
+          3.0
+        ],
+        "colour": "#4a5a68",
+        "shape": "sphere",
+        "rotationY": -15
+      },
+      {
+        "name": "shark 1 fin",
+        "position": [
+          11,
+          2.65,
+          -11
+        ],
+        "size": [
+          0.08,
+          0.5,
+          0.5
+        ],
+        "colour": "#4a5a68",
+        "rotationY": -15
+      },
+      {
+        "name": "shark 2",
+        "position": [
+          2,
+          6.0,
+          -8
+        ],
+        "size": [
+          0.7,
+          0.6,
+          3.0
+        ],
+        "colour": "#4a5a68",
+        "shape": "sphere",
+        "rotationY": 70
+      },
+      {
+        "name": "shark 2 fin",
+        "position": [
+          2,
+          6.45,
+          -8
+        ],
+        "size": [
+          0.08,
+          0.5,
+          0.5
+        ],
+        "colour": "#4a5a68",
+        "rotationY": 70
+      },
+      {
+        "name": "fish shoal 0",
+        "position": [
+          -9.583,
+          2.106,
+          -15.202
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffb02e",
+        "shape": "sphere",
+        "rotationY": 13.488,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 1",
+        "position": [
+          -8.68,
+          1.008,
+          -3.267
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffe14d",
+        "shape": "sphere",
+        "rotationY": 24.291,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 2",
+        "position": [
+          -11.226,
+          1.085,
+          -13.398
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ff6b3d",
+        "shape": "sphere",
+        "rotationY": 28.818,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 3",
+        "position": [
+          -10.629,
+          1.902,
+          -9.23
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffb02e",
+        "shape": "sphere",
+        "rotationY": -22.141,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 4",
+        "position": [
+          -8.057,
+          4.384,
+          -10.745
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffe14d",
+        "shape": "sphere",
+        "rotationY": 1.595,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 5",
+        "position": [
+          11.734,
+          2.235,
+          -14.076
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ff6b3d",
+        "shape": "sphere",
+        "rotationY": 19.569,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 6",
+        "position": [
+          8.844,
+          1.507,
+          -5.394
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffb02e",
+        "shape": "sphere",
+        "rotationY": -15.568,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 7",
+        "position": [
+          10.346,
+          1.537,
+          -7.285
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffe14d",
+        "shape": "sphere",
+        "rotationY": -22.136,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 8",
+        "position": [
+          11.64,
+          1.915,
+          -7.872
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ff6b3d",
+        "shape": "sphere",
+        "rotationY": 5.001,
+        "glow": true
+      },
+      {
+        "name": "fish shoal 9",
+        "position": [
+          11.617,
+          2.183,
+          -14.766
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.18
+        ],
+        "colour": "#ffb02e",
+        "shape": "sphere",
+        "rotationY": 0.099,
+        "glow": true
+      },
+      {
+        "name": "bubble 0",
+        "position": [
+          8.47,
+          2.76,
+          -0.771
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 1",
+        "position": [
+          -8.268,
+          0.445,
+          -0.557
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 2",
+        "position": [
+          9.058,
+          0.372,
+          -7.366
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 3",
+        "position": [
+          -8.895,
+          2.984,
+          -5.227
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 4",
+        "position": [
+          8.44,
+          2.977,
+          -11.872
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 5",
+        "position": [
+          -7.533,
+          3.01,
+          -4.103
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 6",
+        "position": [
+          7.909,
+          4.451,
+          -7.862
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 7",
+        "position": [
+          -8.536,
+          4.368,
+          -13.731
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 8",
+        "position": [
+          8.275,
+          3.365,
+          -7.831
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 9",
+        "position": [
+          -8.427,
+          3.911,
+          -7.059
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 10",
+        "position": [
+          8.473,
+          2.451,
+          -14.152
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 11",
+        "position": [
+          -8.838,
+          5.16,
+          -14.162
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 12",
+        "position": [
+          7.871,
+          3.005,
+          -14.177
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "bubble 13",
+        "position": [
+          -9.148,
+          0.133,
+          -2.264
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "colour": "#e8fbff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "stage pillar -1",
+        "position": [
+          -4.6,
+          1.2,
+          2.8
+        ],
+        "size": [
+          0.6,
+          2.4,
+          0.6
+        ],
+        "colour": "#0e2230",
+        "shape": "cylinder"
+      },
+      {
+        "name": "stage pillar ring -1",
+        "position": [
+          -4.6,
+          2.3,
+          2.8
+        ],
+        "size": [
+          0.66,
+          0.06,
+          0.66
+        ],
+        "colour": "#3ee6ff",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "stage pillar +1",
+        "position": [
+          4.6,
+          1.2,
+          2.8
+        ],
+        "size": [
+          0.6,
+          2.4,
+          0.6
+        ],
+        "colour": "#0e2230",
+        "shape": "cylinder"
+      },
+      {
+        "name": "stage pillar ring +1",
+        "position": [
+          4.6,
+          2.3,
+          2.8
+        ],
+        "size": [
+          0.66,
+          0.06,
+          0.66
+        ],
+        "colour": "#3ee6ff",
+        "shape": "cylinder",
+        "glow": true
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          0,
+          5.5,
+          -3
+        ],
+        "colour": "#2fb8e0",
+        "intensity": 1.6,
+        "range": 9
+      },
+      {
+        "position": [
+          0,
+          5.5,
+          -10
+        ],
+        "colour": "#2fb8e0",
+        "intensity": 1.6,
+        "range": 9
+      },
+      {
+        "position": [
+          -10,
+          4.5,
+          -5
+        ],
+        "colour": "#3ad0ff",
+        "intensity": 1.8,
+        "range": 9
+      },
+      {
+        "position": [
+          10,
+          4.5,
+          -5
+        ],
+        "colour": "#3ad0ff",
+        "intensity": 1.8,
+        "range": 9
+      },
+      {
+        "position": [
+          -10,
+          4.5,
+          -13
+        ],
+        "colour": "#55e0d0",
+        "intensity": 1.6,
+        "range": 8
+      },
+      {
+        "position": [
+          10,
+          4.5,
+          -13
+        ],
+        "colour": "#55e0d0",
+        "intensity": 1.6,
+        "range": 8
+      },
+      {
+        "position": [
+          0,
+          4,
+          -17
+        ],
+        "colour": "#5ab8ff",
+        "intensity": 1.4,
+        "range": 8
+      },
+      {
+        "position": [
+          -10,
+          0.6,
+          -5
+        ],
+        "colour": "#ff9fb0",
+        "intensity": 1.2,
+        "range": 6
+      },
+      {
+        "position": [
+          10,
+          0.6,
+          -10
+        ],
+        "colour": "#ff9fb0",
+        "intensity": 1.2,
+        "range": 6
+      },
+      {
+        "position": [
+          0,
+          1.5,
+          -6
+        ],
+        "colour": "#c08bff",
+        "intensity": 0.7,
+        "range": 7
+      },
+      {
+        "position": [
+          0,
+          2.5,
+          1.8
+        ],
+        "colour": "#c9e8ff",
+        "intensity": 0.8,
+        "range": 4
+      }
+    ],
+    "liveLights": {
+      "sky": "#6fc4ff",
+      "ground": "#041826",
+      "hemisphere": 1.3,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.2
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#2fd4ff",
+      "#7a5cff",
+      "#ff5fc8",
+      "#e8fbff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -3,
+          4.2,
+          -4.2
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3,
+          4.2,
+          -4.2
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3,
+          4.2,
+          -9.4
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          3,
+          4.2,
+          -9.4
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -5,
+          4.2,
+          -6.8
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          5,
+          4.2,
+          -6.8
+        ],
+        "colour": 2
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -5.5,
+          3.6,
+          -14
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          5.5,
+          3.6,
+          -14
+        ],
+        "colour": 1
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -2,
+          4.2,
+          -1.6
+        ]
+      },
+      {
+        "position": [
+          2,
+          4.2,
+          -1.6
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.4,
+          2.4,
+          -0.9
+        ]
+      },
+      {
+        "position": [
+          2.4,
+          2.4,
+          -0.9
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          -6.66,
+          -0.3,
+          -6.5
+        ],
+        "length": 14.6,
+        "pixels": 58,
+        "rotationY": 90
+      },
+      {
+        "position": [
+          6.66,
+          -0.3,
+          -6.5
+        ],
+        "length": 14.6,
+        "pixels": 58,
+        "rotationY": 90
+      },
+      {
+        "position": [
+          0,
+          4.25,
+          -6.8
+        ],
+        "length": 9,
+        "pixels": 36
+      }
+    ],
+    "haze": {
+      "colour": "#5fb8ff",
+      "height": 4
+    },
+    "shadowLight": [
+      0,
+      4.4,
+      -6
+    ],
+    "program": {
+      "washBelow": 45,
+      "fullFrom": 82,
+      "movingHeads": {
+        "patterns": [
+          "wave",
+          "sweep",
+          "circle"
+        ],
+        "beatsPerCycle": 16
+      },
+      "lasers": {
+        "looks": [
+          "tunnel",
+          "pattern"
+        ],
+        "dropLook": "tunnel",
+        "minEnergy": 70,
+        "holdBars": 8
+      },
+      "strobes": {
+        "onDrop": false,
+        "beats": 2,
+        "flashesPerBeat": 1
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 2
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "water-effect",
+        "from": [
+          -4,
+          4.3,
+          -2.9
+        ],
+        "to": [
+          4,
+          4.3,
+          -2.9
+        ],
+        "count": 3
+      },
+      {
+        "kind": "water-effect",
+        "from": [
+          -4,
+          4.3,
+          -10.7
+        ],
+        "to": [
+          4,
+          4.3,
+          -10.7
+        ],
+        "count": 3
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -4,
+          4.25,
+          -5.5
+        ],
+        "to": [
+          4,
+          4.25,
+          -5.5
+        ],
+        "count": 5,
+        "colourStep": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -4,
+          4.25,
+          -8.1
+        ],
+        "to": [
+          4,
+          4.25,
+          -8.1
+        ],
+        "count": 5,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "moonflower",
+        "position": [
+          0,
+          4.25,
+          -12
+        ],
+        "colour": 2
+      },
+      {
+        "kind": "led-panel",
+        "from": [
+          -6.4,
+          0.2,
+          -2.5
+        ],
+        "to": [
+          -6.4,
+          0.2,
+          -12.5
+        ],
+        "count": 4,
+        "rotationY": 90
+      },
+      {
+        "kind": "led-panel",
+        "from": [
+          6.4,
+          0.2,
+          -2.5
+        ],
+        "to": [
+          6.4,
+          0.2,
+          -12.5
+        ],
+        "count": 4,
+        "rotationY": -90
+      },
+      {
+        "kind": "hex-panel",
+        "from": [
+          -3,
+          3.0,
+          -14.1
+        ],
+        "to": [
+          3,
+          3.0,
+          -14.1
+        ],
+        "count": 3,
+        "colourStep": 1
+      },
+      {
+        "kind": "pixel-tube",
+        "from": [
+          -6.4,
+          1.2,
+          -1.6
+        ],
+        "to": [
+          -6.4,
+          1.2,
+          -14.4
+        ],
+        "count": 6,
+        "colour": 3
+      },
+      {
+        "kind": "pixel-tube",
+        "from": [
+          6.4,
+          1.2,
+          -1.6
+        ],
+        "to": [
+          6.4,
+          1.2,
+          -14.4
+        ],
+        "count": 6,
+        "colour": 3
+      },
+      {
+        "kind": "pin-spot",
+        "from": [
+          -3,
+          4.3,
+          -14.4
+        ],
+        "to": [
+          3,
+          4.3,
+          -14.4
+        ],
+        "count": 2,
+        "colour": 2
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.6,
+      "back": -12.6,
+      "halfWidth": 5.8,
+      "spacing": 0.66
+    },
+    "floor": -0.9,
+    "clothes": [
+      "#0f3a5a",
+      "#e8f4f8",
+      "#1a1f2b",
+      "#3aa6c9",
+      "#7a5cff",
+      "#f2c6de",
+      "#2b5d4c",
+      "#c9d6df"
+    ],
+    "behaviour": {
+      "jump": 0.5,
+      "sway": 0.9,
+      "nod": 0.8,
+      "handsUp": 0.5,
+      "phones": 0.35
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.22,
+      "decaySeconds": 1.5,
+      "preDelaySeconds": 0.03,
+      "damping": 0.45
+    },
+    "ambience": {
+      "level": 0.5,
+      "roomTone": 0.35,
+      "chatter": 0.35,
+      "glasses": 0.08,
+      "hum": 0.6
+    },
+    "crowd": {
+      "level": 0.7
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Downtempo",
+      "Trance",
+      "House"
+    ]
+  },
+  "reputation": {
+    "cleanTransitions": 2,
+    "genreFit": 2,
+    "combo": 1
+  }
+}

@@ -1,0 +1,3280 @@
+{
+  "id": "ski-lodge",
+  "name": "the Ski Lodge",
+  "environment": {
+    "background": "#0b1530",
+    "fog": {
+      "colour": "#142042",
+      "near": 20,
+      "far": 140
+    },
+    "ambient": {
+      "colour": "#9a8a7a",
+      "intensity": 0.3
+    },
+    "occlusion": 0.5,
+    "parts": [
+      {
+        "name": "Booth platform",
+        "position": [
+          0,
+          -0.45,
+          1.415
+        ],
+        "size": [
+          15,
+          0.9,
+          4.35
+        ],
+        "colour": "#3a2617"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#24170e"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#ffb347",
+        "glow": true
+      },
+      {
+        "name": "Booth stage edge",
+        "position": [
+          0,
+          -0.05,
+          -0.77
+        ],
+        "size": [
+          15,
+          0.06,
+          0.04
+        ],
+        "colour": "#ffb347",
+        "glow": true
+      },
+      {
+        "name": "oak floor",
+        "position": [
+          0,
+          -0.65,
+          -5
+        ],
+        "size": [
+          15,
+          0.1,
+          16
+        ],
+        "colour": "#8a6440"
+      },
+      {
+        "name": "floor board seam 0",
+        "position": [
+          -4.5,
+          -0.597,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.01,
+          11.5
+        ],
+        "colour": "#5c4128"
+      },
+      {
+        "name": "floor board seam 1",
+        "position": [
+          -1.5,
+          -0.597,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.01,
+          11.5
+        ],
+        "colour": "#5c4128"
+      },
+      {
+        "name": "floor board seam 2",
+        "position": [
+          1.5,
+          -0.597,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.01,
+          11.5
+        ],
+        "colour": "#5c4128"
+      },
+      {
+        "name": "floor board seam 3",
+        "position": [
+          4.5,
+          -0.597,
+          -6.5
+        ],
+        "size": [
+          0.03,
+          0.01,
+          11.5
+        ],
+        "colour": "#5c4128"
+      },
+      {
+        "name": "left log wall",
+        "position": [
+          -7.7,
+          0.8,
+          -4.45
+        ],
+        "size": [
+          0.4,
+          2.9,
+          16.1
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "left log course 0",
+        "position": [
+          -7.48,
+          -0.1,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "left log course 1",
+        "position": [
+          -7.48,
+          0.6,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "left log course 2",
+        "position": [
+          -7.48,
+          1.3,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "left log course 3",
+        "position": [
+          -7.48,
+          2.0,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "right log wall",
+        "position": [
+          7.7,
+          0.8,
+          -4.45
+        ],
+        "size": [
+          0.4,
+          2.9,
+          16.1
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "right log course 0",
+        "position": [
+          7.48,
+          -0.1,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "right log course 1",
+        "position": [
+          7.48,
+          0.6,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "right log course 2",
+        "position": [
+          7.48,
+          1.3,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "right log course 3",
+        "position": [
+          7.48,
+          2.0,
+          -4.45
+        ],
+        "size": [
+          0.08,
+          0.12,
+          16.1
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "rear log wall",
+        "position": [
+          0,
+          3.5,
+          3.8
+        ],
+        "size": [
+          15.4,
+          8.4,
+          0.4
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "roof purlin -1 0",
+        "position": [
+          -6.964,
+          2.614,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "roof purlin -1 1",
+        "position": [
+          -5.893,
+          3.443,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "roof purlin -1 2",
+        "position": [
+          -4.821,
+          4.271,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "roof purlin -1 3",
+        "position": [
+          -3.75,
+          5.1,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "roof purlin -1 4",
+        "position": [
+          -2.679,
+          5.929,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "roof purlin -1 5",
+        "position": [
+          -1.607,
+          6.757,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "roof purlin -1 6",
+        "position": [
+          -0.536,
+          7.586,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "roof purlin +1 0",
+        "position": [
+          6.964,
+          2.614,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "roof purlin +1 1",
+        "position": [
+          5.893,
+          3.443,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "roof purlin +1 2",
+        "position": [
+          4.821,
+          4.271,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "roof purlin +1 3",
+        "position": [
+          3.75,
+          5.1,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "roof purlin +1 4",
+        "position": [
+          2.679,
+          5.929,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "roof purlin +1 5",
+        "position": [
+          1.607,
+          6.757,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "roof purlin +1 6",
+        "position": [
+          0.536,
+          7.586,
+          -4.45
+        ],
+        "size": [
+          1.151,
+          0.909,
+          16.5
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "ridge beam",
+        "position": [
+          0,
+          8.1,
+          -4.45
+        ],
+        "size": [
+          0.5,
+          0.5,
+          16.5
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "truss 0 post -1",
+        "position": [
+          -7.25,
+          0.8,
+          -1.6
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 0 post +1",
+        "position": [
+          7.25,
+          0.8,
+          -1.6
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 0 collar tie",
+        "position": [
+          0,
+          4.4,
+          -1.6
+        ],
+        "size": [
+          9.0,
+          0.34,
+          0.34
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 0 king post",
+        "position": [
+          0,
+          6.2,
+          -1.6
+        ],
+        "size": [
+          0.3,
+          3.6,
+          0.3
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 1 post -1",
+        "position": [
+          -7.25,
+          0.8,
+          -4.8
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 1 post +1",
+        "position": [
+          7.25,
+          0.8,
+          -4.8
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 1 collar tie",
+        "position": [
+          0,
+          4.4,
+          -4.8
+        ],
+        "size": [
+          9.0,
+          0.34,
+          0.34
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 1 king post",
+        "position": [
+          0,
+          6.2,
+          -4.8
+        ],
+        "size": [
+          0.3,
+          3.6,
+          0.3
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 2 post -1",
+        "position": [
+          -7.25,
+          0.8,
+          -8.0
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 2 post +1",
+        "position": [
+          7.25,
+          0.8,
+          -8.0
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 2 collar tie",
+        "position": [
+          0,
+          4.4,
+          -8.0
+        ],
+        "size": [
+          9.0,
+          0.34,
+          0.34
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 2 king post",
+        "position": [
+          0,
+          6.2,
+          -8.0
+        ],
+        "size": [
+          0.3,
+          3.6,
+          0.3
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 3 post -1",
+        "position": [
+          -7.25,
+          0.8,
+          -11.2
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 3 post +1",
+        "position": [
+          7.25,
+          0.8,
+          -11.2
+        ],
+        "size": [
+          0.32,
+          2.8,
+          0.32
+        ],
+        "colour": "#5c3a21",
+        "shape": "cylinder"
+      },
+      {
+        "name": "truss 3 collar tie",
+        "position": [
+          0,
+          4.4,
+          -11.2
+        ],
+        "size": [
+          9.0,
+          0.34,
+          0.34
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "truss 3 king post",
+        "position": [
+          0,
+          6.2,
+          -11.2
+        ],
+        "size": [
+          0.3,
+          3.6,
+          0.3
+        ],
+        "colour": "#7a5030"
+      },
+      {
+        "name": "gable mullion 0",
+        "position": [
+          -6,
+          1.38,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          3.96,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable mullion 1",
+        "position": [
+          -3.6,
+          2.308,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          5.816,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable mullion 2",
+        "position": [
+          -1.2,
+          3.236,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          7.672,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable mullion 3",
+        "position": [
+          1.2,
+          3.236,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          7.672,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable mullion 4",
+        "position": [
+          3.6,
+          2.308,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          5.816,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable mullion 5",
+        "position": [
+          6,
+          1.38,
+          -12.5
+        ],
+        "size": [
+          0.16,
+          3.96,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable transom low",
+        "position": [
+          0,
+          2.2,
+          -12.5
+        ],
+        "size": [
+          15,
+          0.16,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable transom high",
+        "position": [
+          0,
+          4.6,
+          -12.5
+        ],
+        "size": [
+          6.8,
+          0.14,
+          0.2
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable sill",
+        "position": [
+          0,
+          -0.5,
+          -12.5
+        ],
+        "size": [
+          15,
+          0.2,
+          0.35
+        ],
+        "colour": "#2a1b10"
+      },
+      {
+        "name": "gable sill light",
+        "position": [
+          0,
+          -0.38,
+          -12.32
+        ],
+        "size": [
+          14.8,
+          0.03,
+          0.03
+        ],
+        "colour": "#ffb347",
+        "glow": true
+      },
+      {
+        "name": "snowfield",
+        "position": [
+          0,
+          -0.75,
+          -60
+        ],
+        "size": [
+          160,
+          0.2,
+          95
+        ],
+        "colour": "#cfdcf0"
+      },
+      {
+        "name": "snow bank left",
+        "position": [
+          -9,
+          -0.6,
+          -18
+        ],
+        "size": [
+          12,
+          2.0,
+          6
+        ],
+        "colour": "#dbe6f5",
+        "shape": "sphere"
+      },
+      {
+        "name": "snow bank right",
+        "position": [
+          10,
+          -0.6,
+          -20
+        ],
+        "size": [
+          14,
+          2.4,
+          7
+        ],
+        "colour": "#dbe6f5",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 0",
+        "position": [
+          -48,
+          -0.6,
+          -75
+        ],
+        "size": [
+          40,
+          34,
+          24.0
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 0 snowcap",
+        "position": [
+          -48,
+          10.96,
+          -70.2
+        ],
+        "size": [
+          16.8,
+          10.2,
+          12.0
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 1",
+        "position": [
+          -20,
+          -0.6,
+          -85
+        ],
+        "size": [
+          34,
+          46,
+          20.4
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 1 snowcap",
+        "position": [
+          -20,
+          15.04,
+          -80.92
+        ],
+        "size": [
+          14.28,
+          13.8,
+          10.2
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 2",
+        "position": [
+          6,
+          -0.6,
+          -80
+        ],
+        "size": [
+          30,
+          38,
+          18.0
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 2 snowcap",
+        "position": [
+          6,
+          12.32,
+          -76.4
+        ],
+        "size": [
+          12.6,
+          11.4,
+          9.0
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 3",
+        "position": [
+          30,
+          -0.6,
+          -90
+        ],
+        "size": [
+          44,
+          52,
+          26.4
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 3 snowcap",
+        "position": [
+          30,
+          17.08,
+          -84.72
+        ],
+        "size": [
+          18.48,
+          15.6,
+          13.2
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 4",
+        "position": [
+          58,
+          -0.6,
+          -78
+        ],
+        "size": [
+          36,
+          30,
+          21.6
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 4 snowcap",
+        "position": [
+          58,
+          9.6,
+          -73.68
+        ],
+        "size": [
+          15.12,
+          9.0,
+          10.8
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 5",
+        "position": [
+          -70,
+          -0.6,
+          -95
+        ],
+        "size": [
+          50,
+          40,
+          30.0
+        ],
+        "colour": "#9fb3d1",
+        "shape": "sphere"
+      },
+      {
+        "name": "mountain 5 snowcap",
+        "position": [
+          -70,
+          13.0,
+          -89.0
+        ],
+        "size": [
+          21.0,
+          12.0,
+          15.0
+        ],
+        "colour": "#eef4ff",
+        "shape": "sphere"
+      },
+      {
+        "name": "moon",
+        "position": [
+          22,
+          30,
+          -110
+        ],
+        "size": [
+          7,
+          7,
+          7
+        ],
+        "colour": "#fff6dc",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "moon halo",
+        "position": [
+          22,
+          30,
+          -111
+        ],
+        "size": [
+          12,
+          12,
+          0.5
+        ],
+        "colour": "#2a3c66",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 0",
+        "position": [
+          -8.572,
+          40.472,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 1",
+        "position": [
+          76.358,
+          37.366,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 2",
+        "position": [
+          1.411,
+          41.384,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 3",
+        "position": [
+          -56.761,
+          38.893,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 4",
+        "position": [
+          23.379,
+          48.168,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 5",
+        "position": [
+          -73.058,
+          32.012,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 6",
+        "position": [
+          -73.679,
+          48.718,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 7",
+        "position": [
+          34.819,
+          23.382,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 8",
+        "position": [
+          86.795,
+          53.837,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 9",
+        "position": [
+          27.706,
+          42.314,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 10",
+        "position": [
+          -61.651,
+          22.495,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 11",
+        "position": [
+          5.109,
+          23.965,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 12",
+        "position": [
+          -55.763,
+          29.984,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 13",
+        "position": [
+          -84.585,
+          37.31,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 14",
+        "position": [
+          -10.704,
+          49.8,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "star 15",
+        "position": [
+          3.442,
+          43.13,
+          -118
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "colour": "#ffffff",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "pine 0 trunk",
+        "position": [
+          3.106,
+          -0.1,
+          -18.955
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 0 tier 0",
+        "position": [
+          3.106,
+          1.724,
+          -18.955
+        ],
+        "size": [
+          3.31,
+          2.383,
+          3.31
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 0 tier 1",
+        "position": [
+          3.106,
+          3.511,
+          -18.955
+        ],
+        "size": [
+          2.317,
+          2.383,
+          2.317
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 0 tier 2",
+        "position": [
+          3.106,
+          5.1,
+          -18.955
+        ],
+        "size": [
+          1.258,
+          2.383,
+          1.258
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 1 trunk",
+        "position": [
+          25.946,
+          -0.1,
+          -39.901
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 1 tier 0",
+        "position": [
+          25.946,
+          1.872,
+          -39.901
+        ],
+        "size": [
+          3.68,
+          2.65,
+          3.68
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 1 tier 1",
+        "position": [
+          25.946,
+          3.86,
+          -39.901
+        ],
+        "size": [
+          2.576,
+          2.65,
+          2.576
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 1 tier 2",
+        "position": [
+          25.946,
+          5.626,
+          -39.901
+        ],
+        "size": [
+          1.399,
+          2.65,
+          1.399
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 2 trunk",
+        "position": [
+          10.251,
+          -0.1,
+          -22.282
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 2 tier 0",
+        "position": [
+          10.251,
+          1.431,
+          -22.282
+        ],
+        "size": [
+          2.578,
+          1.856,
+          2.578
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 2 tier 1",
+        "position": [
+          10.251,
+          2.823,
+          -22.282
+        ],
+        "size": [
+          1.805,
+          1.856,
+          1.805
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 2 tier 2",
+        "position": [
+          10.251,
+          4.061,
+          -22.282
+        ],
+        "size": [
+          0.98,
+          1.856,
+          0.98
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 3 trunk",
+        "position": [
+          -15.952,
+          -0.1,
+          -19.482
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 3 tier 0",
+        "position": [
+          -15.952,
+          1.286,
+          -19.482
+        ],
+        "size": [
+          2.216,
+          1.595,
+          2.216
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 3 tier 1",
+        "position": [
+          -15.952,
+          2.483,
+          -19.482
+        ],
+        "size": [
+          1.551,
+          1.595,
+          1.551
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 3 tier 2",
+        "position": [
+          -15.952,
+          3.546,
+          -19.482
+        ],
+        "size": [
+          0.842,
+          1.595,
+          0.842
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 4 trunk",
+        "position": [
+          11.89,
+          -0.1,
+          -39.035
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 4 tier 0",
+        "position": [
+          11.89,
+          1.878,
+          -39.035
+        ],
+        "size": [
+          3.695,
+          2.66,
+          3.695
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 4 tier 1",
+        "position": [
+          11.89,
+          3.873,
+          -39.035
+        ],
+        "size": [
+          2.586,
+          2.66,
+          2.586
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 4 tier 2",
+        "position": [
+          11.89,
+          5.646,
+          -39.035
+        ],
+        "size": [
+          1.404,
+          2.66,
+          1.404
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 5 trunk",
+        "position": [
+          -7.911,
+          -0.1,
+          -38.322
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 5 tier 0",
+        "position": [
+          -7.911,
+          1.242,
+          -38.322
+        ],
+        "size": [
+          2.105,
+          1.515,
+          2.105
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 5 tier 1",
+        "position": [
+          -7.911,
+          2.378,
+          -38.322
+        ],
+        "size": [
+          1.473,
+          1.515,
+          1.473
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 5 tier 2",
+        "position": [
+          -7.911,
+          3.389,
+          -38.322
+        ],
+        "size": [
+          0.8,
+          1.515,
+          0.8
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 6 trunk",
+        "position": [
+          25.548,
+          -0.1,
+          -26.141
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 6 tier 0",
+        "position": [
+          25.548,
+          1.258,
+          -26.141
+        ],
+        "size": [
+          2.146,
+          1.545,
+          2.146
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 6 tier 1",
+        "position": [
+          25.548,
+          2.417,
+          -26.141
+        ],
+        "size": [
+          1.502,
+          1.545,
+          1.502
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 6 tier 2",
+        "position": [
+          25.548,
+          3.447,
+          -26.141
+        ],
+        "size": [
+          0.816,
+          1.545,
+          0.816
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 7 trunk",
+        "position": [
+          -20.906,
+          -0.1,
+          -23.205
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 7 tier 0",
+        "position": [
+          -20.906,
+          1.27,
+          -23.205
+        ],
+        "size": [
+          2.174,
+          1.565,
+          2.174
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 7 tier 1",
+        "position": [
+          -20.906,
+          2.444,
+          -23.205
+        ],
+        "size": [
+          1.522,
+          1.565,
+          1.522
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 7 tier 2",
+        "position": [
+          -20.906,
+          3.487,
+          -23.205
+        ],
+        "size": [
+          0.826,
+          1.565,
+          0.826
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 8 trunk",
+        "position": [
+          3.348,
+          -0.1,
+          -26.431
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 8 tier 0",
+        "position": [
+          3.348,
+          1.938,
+          -26.431
+        ],
+        "size": [
+          3.846,
+          2.769,
+          3.846
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 8 tier 1",
+        "position": [
+          3.348,
+          4.015,
+          -26.431
+        ],
+        "size": [
+          2.692,
+          2.769,
+          2.692
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 8 tier 2",
+        "position": [
+          3.348,
+          5.861,
+          -26.431
+        ],
+        "size": [
+          1.461,
+          2.769,
+          1.461
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 9 trunk",
+        "position": [
+          -8.667,
+          -0.1,
+          -19.324
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 9 tier 0",
+        "position": [
+          -8.667,
+          1.248,
+          -19.324
+        ],
+        "size": [
+          2.12,
+          1.526,
+          2.12
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 9 tier 1",
+        "position": [
+          -8.667,
+          2.393,
+          -19.324
+        ],
+        "size": [
+          1.484,
+          1.526,
+          1.484
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 9 tier 2",
+        "position": [
+          -8.667,
+          3.41,
+          -19.324
+        ],
+        "size": [
+          0.806,
+          1.526,
+          0.806
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 10 trunk",
+        "position": [
+          7.087,
+          -0.1,
+          -29.864
+        ],
+        "size": [
+          0.3,
+          1.0,
+          0.3
+        ],
+        "colour": "#3a2a1c",
+        "shape": "cylinder"
+      },
+      {
+        "name": "pine 10 tier 0",
+        "position": [
+          7.087,
+          1.558,
+          -29.864
+        ],
+        "size": [
+          2.895,
+          2.084,
+          2.895
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 10 tier 1",
+        "position": [
+          7.087,
+          3.121,
+          -29.864
+        ],
+        "size": [
+          2.026,
+          2.084,
+          2.026
+        ],
+        "colour": "#1f3d2e",
+        "shape": "sphere"
+      },
+      {
+        "name": "pine 10 tier 2",
+        "position": [
+          7.087,
+          4.511,
+          -29.864
+        ],
+        "size": [
+          1.1,
+          2.084,
+          1.1
+        ],
+        "colour": "#e8f0fa",
+        "shape": "sphere"
+      },
+      {
+        "name": "chimney breast",
+        "position": [
+          -7.1,
+          2.6,
+          -6.4
+        ],
+        "size": [
+          0.9,
+          6.4,
+          2.6
+        ],
+        "colour": "#6d6a66"
+      },
+      {
+        "name": "hearth stone",
+        "position": [
+          -6.4,
+          -0.48,
+          -6.4
+        ],
+        "size": [
+          1.2,
+          0.24,
+          3.0
+        ],
+        "colour": "#57534f"
+      },
+      {
+        "name": "firebox",
+        "position": [
+          -6.64,
+          0.3,
+          -6.4
+        ],
+        "size": [
+          0.06,
+          1.2,
+          1.6
+        ],
+        "colour": "#140a05"
+      },
+      {
+        "name": "mantel",
+        "position": [
+          -6.55,
+          1.2,
+          -6.4
+        ],
+        "size": [
+          0.35,
+          0.18,
+          2.9
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "fire flame 0",
+        "position": [
+          -6.55,
+          0.15,
+          -6.7
+        ],
+        "size": [
+          0.35,
+          0.7,
+          0.4
+        ],
+        "colour": "#ff7a1a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "fire flame 1",
+        "position": [
+          -6.55,
+          0.25,
+          -6.15
+        ],
+        "size": [
+          0.35,
+          0.9,
+          0.4
+        ],
+        "colour": "#ffb02e",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "fire flame 2",
+        "position": [
+          -6.55,
+          0.05,
+          -6.4
+        ],
+        "size": [
+          0.35,
+          0.5,
+          0.4
+        ],
+        "colour": "#ffe08a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "fire embers",
+        "position": [
+          -6.55,
+          -0.22,
+          -6.4
+        ],
+        "size": [
+          0.3,
+          0.08,
+          1.2
+        ],
+        "colour": "#ff4a10",
+        "glow": true
+      },
+      {
+        "name": "log stack 0",
+        "position": [
+          -6.8,
+          -0.35,
+          -8.4
+        ],
+        "size": [
+          0.6,
+          0.3,
+          0.9
+        ],
+        "colour": "#6b4528"
+      },
+      {
+        "name": "log stack 1",
+        "position": [
+          -6.8,
+          -0.05,
+          -8.4
+        ],
+        "size": [
+          0.6,
+          0.3,
+          0.9
+        ],
+        "colour": "#5c3a21"
+      },
+      {
+        "name": "armchair",
+        "position": [
+          -5.8,
+          -0.3,
+          -4.2
+        ],
+        "size": [
+          0.9,
+          0.6,
+          0.9
+        ],
+        "colour": "#7a2a20",
+        "rotationY": 30
+      },
+      {
+        "name": "fur rug",
+        "position": [
+          -5.9,
+          -0.59,
+          -6.4
+        ],
+        "size": [
+          1.6,
+          0.02,
+          2.4
+        ],
+        "colour": "#e6dccb"
+      },
+      {
+        "name": "bar counter",
+        "position": [
+          6.1,
+          -0.05,
+          -6.2
+        ],
+        "size": [
+          0.8,
+          1.1,
+          5.2
+        ],
+        "colour": "#4a2f1b"
+      },
+      {
+        "name": "bar top",
+        "position": [
+          6.1,
+          0.52,
+          -6.2
+        ],
+        "size": [
+          1.0,
+          0.06,
+          5.4
+        ],
+        "colour": "#b87333"
+      },
+      {
+        "name": "bar front glow",
+        "position": [
+          5.68,
+          -0.45,
+          -6.2
+        ],
+        "size": [
+          0.03,
+          0.04,
+          5.1
+        ],
+        "colour": "#ffb347",
+        "glow": true
+      },
+      {
+        "name": "beer tap 0",
+        "position": [
+          6.1,
+          0.75,
+          -4.6
+        ],
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ],
+        "colour": "#d08a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "beer tap 1",
+        "position": [
+          6.1,
+          0.75,
+          -5.4
+        ],
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ],
+        "colour": "#d08a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "beer tap 2",
+        "position": [
+          6.1,
+          0.75,
+          -6.2
+        ],
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ],
+        "colour": "#d08a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "beer tap 3",
+        "position": [
+          6.1,
+          0.75,
+          -7.0
+        ],
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ],
+        "colour": "#d08a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "beer tap 4",
+        "position": [
+          6.1,
+          0.75,
+          -7.8
+        ],
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ],
+        "colour": "#d08a4a",
+        "shape": "cylinder"
+      },
+      {
+        "name": "back bar shelf low",
+        "position": [
+          7.25,
+          0.9,
+          -6.2
+        ],
+        "size": [
+          0.3,
+          0.05,
+          4.6
+        ],
+        "colour": "#3a2414"
+      },
+      {
+        "name": "back bar shelf high",
+        "position": [
+          7.25,
+          1.5,
+          -6.2
+        ],
+        "size": [
+          0.3,
+          0.05,
+          4.6
+        ],
+        "colour": "#3a2414"
+      },
+      {
+        "name": "back bar glow",
+        "position": [
+          7.38,
+          1.2,
+          -6.2
+        ],
+        "size": [
+          0.04,
+          1.0,
+          4.4
+        ],
+        "colour": "#ffcf8a",
+        "glow": true
+      },
+      {
+        "name": "bottle 0",
+        "position": [
+          7.22,
+          1.08,
+          -4.4
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#3fa34d",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "bottle 1",
+        "position": [
+          7.22,
+          1.68,
+          -5.1
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#c9792b",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "bottle 2",
+        "position": [
+          7.22,
+          1.08,
+          -5.8
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#e0e0e0",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "bottle 3",
+        "position": [
+          7.22,
+          1.68,
+          -6.5
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#8a2b2b",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "bottle 4",
+        "position": [
+          7.22,
+          1.08,
+          -7.2
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#3fa34d",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "bottle 5",
+        "position": [
+          7.22,
+          1.68,
+          -7.9
+        ],
+        "size": [
+          0.1,
+          0.3,
+          0.1
+        ],
+        "colour": "#c9792b",
+        "shape": "cylinder",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 chain",
+        "position": [
+          0,
+          5.6,
+          -3.2
+        ],
+        "size": [
+          0.05,
+          2.0,
+          0.05
+        ],
+        "colour": "#1a1410"
+      },
+      {
+        "name": "chandelier 0 ring",
+        "position": [
+          0,
+          4.55,
+          -3.2
+        ],
+        "size": [
+          1.8,
+          0.1,
+          1.8
+        ],
+        "colour": "#d9c7a8",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 0 candle 0",
+        "position": [
+          0.85,
+          4.75,
+          -3.2
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 candle 1",
+        "position": [
+          0.425,
+          4.75,
+          -2.464
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 candle 2",
+        "position": [
+          -0.425,
+          4.75,
+          -2.464
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 candle 3",
+        "position": [
+          -0.85,
+          4.75,
+          -3.2
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 candle 4",
+        "position": [
+          -0.425,
+          4.75,
+          -3.936
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 0 candle 5",
+        "position": [
+          0.425,
+          4.75,
+          -3.936
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 chain",
+        "position": [
+          0,
+          5.6,
+          -9.6
+        ],
+        "size": [
+          0.05,
+          2.0,
+          0.05
+        ],
+        "colour": "#1a1410"
+      },
+      {
+        "name": "chandelier 1 ring",
+        "position": [
+          0,
+          4.55,
+          -9.6
+        ],
+        "size": [
+          1.8,
+          0.1,
+          1.8
+        ],
+        "colour": "#d9c7a8",
+        "shape": "cylinder"
+      },
+      {
+        "name": "chandelier 1 candle 0",
+        "position": [
+          0.85,
+          4.75,
+          -9.6
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 candle 1",
+        "position": [
+          0.425,
+          4.75,
+          -8.864
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 candle 2",
+        "position": [
+          -0.425,
+          4.75,
+          -8.864
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 candle 3",
+        "position": [
+          -0.85,
+          4.75,
+          -9.6
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 candle 4",
+        "position": [
+          -0.425,
+          4.75,
+          -10.336
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "chandelier 1 candle 5",
+        "position": [
+          0.425,
+          4.75,
+          -10.336
+        ],
+        "size": [
+          0.14,
+          0.2,
+          0.14
+        ],
+        "colour": "#ffd27a",
+        "shape": "sphere",
+        "glow": true
+      },
+      {
+        "name": "ski rack",
+        "position": [
+          7.1,
+          0.3,
+          -1.4
+        ],
+        "size": [
+          0.4,
+          0.1,
+          2.0
+        ],
+        "colour": "#3a2414"
+      },
+      {
+        "name": "ski 0",
+        "position": [
+          7.2,
+          0.3,
+          -0.6
+        ],
+        "size": [
+          0.06,
+          1.7,
+          0.1
+        ],
+        "colour": "#e63946"
+      },
+      {
+        "name": "ski 1",
+        "position": [
+          7.2,
+          0.3,
+          -0.98
+        ],
+        "size": [
+          0.06,
+          1.7,
+          0.1
+        ],
+        "colour": "#f4a261"
+      },
+      {
+        "name": "ski 2",
+        "position": [
+          7.2,
+          0.3,
+          -1.36
+        ],
+        "size": [
+          0.06,
+          1.7,
+          0.1
+        ],
+        "colour": "#2a9d8f"
+      },
+      {
+        "name": "ski 3",
+        "position": [
+          7.2,
+          0.3,
+          -1.74
+        ],
+        "size": [
+          0.06,
+          1.7,
+          0.1
+        ],
+        "colour": "#ffffff"
+      },
+      {
+        "name": "ski 4",
+        "position": [
+          7.2,
+          0.3,
+          -2.12
+        ],
+        "size": [
+          0.06,
+          1.7,
+          0.1
+        ],
+        "colour": "#1d3557"
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          -5.9,
+          0.6,
+          -6.4
+        ],
+        "colour": "#ff7a2a",
+        "intensity": 2.6,
+        "range": 7
+      },
+      {
+        "position": [
+          0,
+          4.2,
+          -3.2
+        ],
+        "colour": "#ffc070",
+        "intensity": 1.5,
+        "range": 7
+      },
+      {
+        "position": [
+          0,
+          4.2,
+          -9.6
+        ],
+        "colour": "#ffc070",
+        "intensity": 1.5,
+        "range": 7
+      },
+      {
+        "position": [
+          6.5,
+          1.8,
+          -6.2
+        ],
+        "colour": "#ffb060",
+        "intensity": 1.3,
+        "range": 5
+      },
+      {
+        "position": [
+          0,
+          6.5,
+          -6
+        ],
+        "colour": "#ffa860",
+        "intensity": 0.9,
+        "range": 8
+      },
+      {
+        "position": [
+          10,
+          40,
+          -60
+        ],
+        "colour": "#9fb4ff",
+        "intensity": 1.6,
+        "range": 100
+      },
+      {
+        "position": [
+          0,
+          2.5,
+          1.8
+        ],
+        "colour": "#ffe3c0",
+        "intensity": 0.8,
+        "range": 4
+      }
+    ],
+    "liveLights": {
+      "sky": "#ffcf9a",
+      "ground": "#2a1a10",
+      "hemisphere": 1.3,
+      "key": {
+        "position": [
+          0.6,
+          3,
+          1.4
+        ],
+        "intensity": 2.3
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ffb347",
+      "#ff5e3a",
+      "#7ad7ff",
+      "#ffffff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -3,
+          4.2,
+          -4.8
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          3,
+          4.2,
+          -4.8
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3,
+          4.2,
+          -8.0
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          3,
+          4.2,
+          -8.0
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          -1.5,
+          4.2,
+          -1.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          1.5,
+          4.2,
+          -1.6
+        ],
+        "colour": 2
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -4,
+          4.2,
+          -11.2
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          4,
+          4.2,
+          -11.2
+        ],
+        "colour": 1
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -2,
+          4.2,
+          -4.8
+        ]
+      },
+      {
+        "position": [
+          2,
+          4.2,
+          -4.8
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -2.6,
+          4.2,
+          -1.6
+        ]
+      },
+      {
+        "position": [
+          2.6,
+          4.2,
+          -1.6
+        ]
+      }
+    ],
+    "ledWalls": [],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          4.2,
+          -1.6
+        ],
+        "length": 8.4,
+        "pixels": 34
+      },
+      {
+        "position": [
+          0,
+          4.2,
+          -8.0
+        ],
+        "length": 8.4,
+        "pixels": 34
+      },
+      {
+        "position": [
+          0,
+          -0.3,
+          -12.25
+        ],
+        "length": 14,
+        "pixels": 56
+      }
+    ],
+    "haze": {
+      "colour": "#ffd9b0",
+      "height": 3.5
+    },
+    "shadowLight": [
+      0,
+      4.2,
+      -6
+    ],
+    "program": {
+      "washBelow": 35,
+      "fullFrom": 75,
+      "movingHeads": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "cross",
+          "wave"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "pattern"
+        ],
+        "dropLook": "fan",
+        "minEnergy": 75,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 4,
+        "flashesPerBeat": 2
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 4
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse",
+          "rainbow"
+        ],
+        "spectrum": false
+      }
+    },
+    "clubLights": [
+      {
+        "kind": "blinder-4-lite",
+        "from": [
+          -3.6,
+          4.0,
+          -1.6
+        ],
+        "to": [
+          3.6,
+          4.0,
+          -1.6
+        ],
+        "count": 4
+      },
+      {
+        "kind": "par-can",
+        "from": [
+          -4,
+          4.2,
+          -4.8
+        ],
+        "to": [
+          4,
+          4.2,
+          -4.8
+        ],
+        "count": 5,
+        "colourStep": 1
+      },
+      {
+        "kind": "par-can",
+        "from": [
+          -4,
+          4.2,
+          -8.0
+        ],
+        "to": [
+          4,
+          4.2,
+          -8.0
+        ],
+        "count": 5,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          -7.1,
+          2.2,
+          -2
+        ],
+        "to": [
+          -7.1,
+          2.2,
+          -11
+        ],
+        "count": 3,
+        "rotationY": 90
+      },
+      {
+        "kind": "led-batten",
+        "from": [
+          7.1,
+          2.2,
+          -2
+        ],
+        "to": [
+          7.1,
+          2.2,
+          -11
+        ],
+        "count": 3,
+        "rotationY": -90
+      },
+      {
+        "kind": "co2-jet",
+        "from": [
+          -3.2,
+          0,
+          -0.65
+        ],
+        "to": [
+          3.2,
+          0,
+          -0.65
+        ],
+        "count": 2
+      },
+      {
+        "kind": "sparkular",
+        "from": [
+          -6,
+          0,
+          -0.65
+        ],
+        "to": [
+          6,
+          0,
+          -0.65
+        ],
+        "count": 4
+      },
+      {
+        "kind": "kinetic-ball",
+        "from": [
+          -2.4,
+          5.4,
+          -6.4
+        ],
+        "to": [
+          2.4,
+          5.4,
+          -6.4
+        ],
+        "count": 5,
+        "colour": 0
+      },
+      {
+        "kind": "mirror-ball",
+        "position": [
+          0,
+          5.0,
+          -6.4
+        ]
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -1.6,
+      "back": -11.2,
+      "halfWidth": 5.0,
+      "spacing": 0.62
+    },
+    "floor": -0.6,
+    "clothes": [
+      "#e63946",
+      "#f4a261",
+      "#2a9d8f",
+      "#264653",
+      "#e9c46a",
+      "#f5f5f5",
+      "#1d3557",
+      "#a8dadc",
+      "#ff6fb5"
+    ],
+    "behaviour": {
+      "jump": 1.4,
+      "sway": 0.3,
+      "nod": 1,
+      "handsUp": 1,
+      "singAlong": 0.9,
+      "phones": 0.1
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.14,
+      "decaySeconds": 1.0,
+      "preDelaySeconds": 0.02,
+      "damping": 0.65
+    },
+    "ambience": {
+      "level": 0.5,
+      "roomTone": 0.2,
+      "chatter": 0.7,
+      "glasses": 0.6,
+      "wind": 0.5
+    },
+    "crowd": {
+      "level": 0.95
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "House",
+      "Tech House",
+      "Trance"
+    ]
+  },
+  "reputation": {
+    "crowdEnergy": 2,
+    "drops": 2,
+    "combo": 1
+  }
+}

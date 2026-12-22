@@ -1,0 +1,3125 @@
+{
+  "id": "arena",
+  "name": "the Arena",
+  "environment": {
+    "background": "#040407",
+    "fog": {
+      "colour": "#07070c",
+      "near": 12,
+      "far": 39
+    },
+    "ambient": {
+      "colour": "#6d6a8a",
+      "intensity": 0.25
+    },
+    "occlusion": 0.4,
+    "parts": [
+      {
+        "name": "arena stage",
+        "position": [
+          0,
+          -1.0,
+          2.24
+        ],
+        "size": [
+          24,
+          2.0,
+          6
+        ],
+        "colour": "#141418"
+      },
+      {
+        "name": "Booth table",
+        "position": [
+          0,
+          0.45,
+          -0.05
+        ],
+        "size": [
+          2.3,
+          0.9,
+          0.62
+        ],
+        "colour": "#101014"
+      },
+      {
+        "name": "Booth table front light",
+        "position": [
+          0,
+          0.2,
+          -0.365
+        ],
+        "size": [
+          2.2,
+          0.02,
+          0.01
+        ],
+        "colour": "#ff4f8b",
+        "glow": true
+      },
+      {
+        "name": "arena floor",
+        "position": [
+          0,
+          -2.05,
+          -15
+        ],
+        "size": [
+          36,
+          0.1,
+          26
+        ],
+        "colour": "#1c1c22"
+      },
+      {
+        "name": "stage front glow",
+        "position": [
+          0,
+          -0.05,
+          -0.77
+        ],
+        "size": [
+          24,
+          0.05,
+          0.03
+        ],
+        "colour": "#ff4f8b",
+        "glow": true
+      },
+      {
+        "name": "roof",
+        "position": [
+          0,
+          18,
+          -12
+        ],
+        "size": [
+          48,
+          0.5,
+          42
+        ],
+        "colour": "#0a0a0d"
+      },
+      {
+        "name": "stage roof truss",
+        "position": [
+          0,
+          9.2,
+          -1.6
+        ],
+        "size": [
+          26,
+          0.6,
+          0.6
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "main truss",
+        "position": [
+          0,
+          11,
+          -10
+        ],
+        "size": [
+          30,
+          0.6,
+          0.6
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "main truss back",
+        "position": [
+          0,
+          11,
+          -20
+        ],
+        "size": [
+          30,
+          0.6,
+          0.6
+        ],
+        "colour": "#2a2a30"
+      },
+      {
+        "name": "back stand tier 0",
+        "position": [
+          0,
+          -1.6,
+          -29.0
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 0 -1",
+        "position": [
+          -18.8,
+          -1.6,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 0 1",
+        "position": [
+          18.8,
+          -1.6,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "back stand tier 1",
+        "position": [
+          0,
+          -0.2,
+          -30.5
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 1 -1",
+        "position": [
+          -20.3,
+          -0.2,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 1 1",
+        "position": [
+          20.3,
+          -0.2,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "back stand tier 2",
+        "position": [
+          0,
+          1.2,
+          -32.0
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 2 -1",
+        "position": [
+          -21.8,
+          1.2,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 2 1",
+        "position": [
+          21.8,
+          1.2,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "back stand tier 3",
+        "position": [
+          0,
+          2.6,
+          -33.5
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 3 -1",
+        "position": [
+          -23.3,
+          2.6,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 3 1",
+        "position": [
+          23.3,
+          2.6,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "back stand tier 4",
+        "position": [
+          0,
+          4.0,
+          -35.0
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 4 -1",
+        "position": [
+          -24.8,
+          4.0,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "side stand tier 4 1",
+        "position": [
+          24.8,
+          4.0,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#2e2a38"
+      },
+      {
+        "name": "back stand tier 5",
+        "position": [
+          0,
+          5.4,
+          -36.5
+        ],
+        "size": [
+          40,
+          1.4,
+          1.5
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 5 -1",
+        "position": [
+          -26.3,
+          5.4,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "side stand tier 5 1",
+        "position": [
+          26.3,
+          5.4,
+          -14
+        ],
+        "size": [
+          1.5,
+          1.4,
+          28
+        ],
+        "colour": "#26222e"
+      },
+      {
+        "name": "phone light in the stands 0",
+        "position": [
+          -5.376,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 1",
+        "position": [
+          -25.6,
+          6.2,
+          -5.151
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 2",
+        "position": [
+          -19.6,
+          0.6,
+          -24.057
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 3",
+        "position": [
+          22.6,
+          3.4,
+          -12.862
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 4",
+        "position": [
+          8.785,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 5",
+        "position": [
+          15.821,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 6",
+        "position": [
+          11.292,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 7",
+        "position": [
+          19.6,
+          0.6,
+          -23.706
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 8",
+        "position": [
+          -18.1,
+          -0.8,
+          -21.554
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 9",
+        "position": [
+          -19.6,
+          0.6,
+          -4.317
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 10",
+        "position": [
+          -11.442,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 11",
+        "position": [
+          -25.6,
+          6.2,
+          -2.535
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 12",
+        "position": [
+          17.674,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 13",
+        "position": [
+          -5.275,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 14",
+        "position": [
+          19.6,
+          0.6,
+          -25.306
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 15",
+        "position": [
+          -21.1,
+          2.0,
+          -11.505
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 16",
+        "position": [
+          -7.222,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 17",
+        "position": [
+          -7.0,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 18",
+        "position": [
+          -12.307,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 19",
+        "position": [
+          -21.1,
+          2.0,
+          -2.32
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 20",
+        "position": [
+          -21.1,
+          2.0,
+          -12.724
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 21",
+        "position": [
+          2.984,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 22",
+        "position": [
+          7.895,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 23",
+        "position": [
+          -24.1,
+          4.8,
+          -23.905
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 24",
+        "position": [
+          19.6,
+          0.6,
+          -18.046
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 25",
+        "position": [
+          21.1,
+          2.0,
+          -6.834
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 26",
+        "position": [
+          18.1,
+          -0.8,
+          -4.648
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 27",
+        "position": [
+          18.177,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 28",
+        "position": [
+          4.211,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 29",
+        "position": [
+          16.12,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 30",
+        "position": [
+          7.067,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 31",
+        "position": [
+          -16.029,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 32",
+        "position": [
+          19.6,
+          0.6,
+          -1.085
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 33",
+        "position": [
+          -19.6,
+          0.6,
+          -1.346
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 34",
+        "position": [
+          -24.1,
+          4.8,
+          -20.829
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 35",
+        "position": [
+          -9.492,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 36",
+        "position": [
+          -16.883,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 37",
+        "position": [
+          -0.245,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 38",
+        "position": [
+          8.803,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 39",
+        "position": [
+          19.6,
+          0.6,
+          -24.228
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 40",
+        "position": [
+          -16.767,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 41",
+        "position": [
+          -1.78,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 42",
+        "position": [
+          24.1,
+          4.8,
+          -2.037
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 43",
+        "position": [
+          25.6,
+          6.2,
+          -19.875
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 44",
+        "position": [
+          -13.433,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 45",
+        "position": [
+          -22.6,
+          3.4,
+          -10.699
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 46",
+        "position": [
+          -22.6,
+          3.4,
+          -24.682
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 47",
+        "position": [
+          21.1,
+          2.0,
+          -25.359
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 48",
+        "position": [
+          -21.1,
+          2.0,
+          -7.249
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 49",
+        "position": [
+          21.1,
+          2.0,
+          -5.284
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 50",
+        "position": [
+          21.1,
+          2.0,
+          -2.121
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 51",
+        "position": [
+          -21.1,
+          2.0,
+          -14.668
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 52",
+        "position": [
+          -8.6,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 53",
+        "position": [
+          21.1,
+          2.0,
+          -17.955
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 54",
+        "position": [
+          16.626,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 55",
+        "position": [
+          13.029,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 56",
+        "position": [
+          -5.158,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 57",
+        "position": [
+          -21.1,
+          2.0,
+          -21.835
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 58",
+        "position": [
+          21.1,
+          2.0,
+          -19.646
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 59",
+        "position": [
+          18.1,
+          -0.8,
+          -22.533
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 60",
+        "position": [
+          24.1,
+          4.8,
+          -19.131
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 61",
+        "position": [
+          24.1,
+          4.8,
+          -8.269
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 62",
+        "position": [
+          3.285,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 63",
+        "position": [
+          -24.1,
+          4.8,
+          -7.266
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 64",
+        "position": [
+          -19.6,
+          0.6,
+          -1.352
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 65",
+        "position": [
+          14.889,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 66",
+        "position": [
+          -12.101,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 67",
+        "position": [
+          19.6,
+          0.6,
+          -14.901
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 68",
+        "position": [
+          -22.6,
+          3.4,
+          -11.656
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 69",
+        "position": [
+          19.6,
+          0.6,
+          -26.983
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 70",
+        "position": [
+          22.6,
+          3.4,
+          -4.474
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 71",
+        "position": [
+          25.6,
+          6.2,
+          -1.926
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 72",
+        "position": [
+          -24.1,
+          4.8,
+          -19.323
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 73",
+        "position": [
+          3.074,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 74",
+        "position": [
+          21.1,
+          2.0,
+          -16.36
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 75",
+        "position": [
+          24.1,
+          4.8,
+          -14.846
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 76",
+        "position": [
+          19.6,
+          0.6,
+          -2.112
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 77",
+        "position": [
+          19.6,
+          0.6,
+          -5.648
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 78",
+        "position": [
+          -14.899,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 79",
+        "position": [
+          -24.1,
+          4.8,
+          -18.539
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 80",
+        "position": [
+          -2.596,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 81",
+        "position": [
+          -0.776,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 82",
+        "position": [
+          17.523,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 83",
+        "position": [
+          19.6,
+          0.6,
+          -7.733
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 84",
+        "position": [
+          -3.211,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 85",
+        "position": [
+          21.1,
+          2.0,
+          -14.214
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 86",
+        "position": [
+          -18.097,
+          2.0,
+          -31.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 87",
+        "position": [
+          25.6,
+          6.2,
+          -20.617
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 88",
+        "position": [
+          18.1,
+          -0.8,
+          -26.657
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 89",
+        "position": [
+          -24.1,
+          4.8,
+          -2.683
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 90",
+        "position": [
+          -8.828,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 91",
+        "position": [
+          19.6,
+          0.6,
+          -19.377
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 92",
+        "position": [
+          -24.1,
+          4.8,
+          -26.58
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 93",
+        "position": [
+          1.273,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 94",
+        "position": [
+          -21.1,
+          2.0,
+          -14.927
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 95",
+        "position": [
+          -21.1,
+          2.0,
+          -26.053
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 96",
+        "position": [
+          -21.1,
+          2.0,
+          -3.914
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 97",
+        "position": [
+          -2.673,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 98",
+        "position": [
+          22.6,
+          3.4,
+          -4.674
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 99",
+        "position": [
+          6.928,
+          3.4,
+          -32.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 100",
+        "position": [
+          -7.735,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 101",
+        "position": [
+          -18.877,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 102",
+        "position": [
+          22.6,
+          3.4,
+          -3.322
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 103",
+        "position": [
+          7.419,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 104",
+        "position": [
+          -22.6,
+          3.4,
+          -15.935
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 105",
+        "position": [
+          -24.1,
+          4.8,
+          -7.952
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 106",
+        "position": [
+          -21.1,
+          2.0,
+          -9.746
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 107",
+        "position": [
+          -2.685,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 108",
+        "position": [
+          18.1,
+          -0.8,
+          -25.729
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 109",
+        "position": [
+          5.538,
+          -0.8,
+          -28.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 110",
+        "position": [
+          -18.1,
+          -0.8,
+          -1.155
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 111",
+        "position": [
+          -25.6,
+          6.2,
+          -22.24
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 112",
+        "position": [
+          -12.875,
+          0.6,
+          -29.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 113",
+        "position": [
+          2.109,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 114",
+        "position": [
+          -16.264,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 115",
+        "position": [
+          -18.1,
+          -0.8,
+          -7.699
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 116",
+        "position": [
+          -2.597,
+          4.8,
+          -34.3
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 117",
+        "position": [
+          21.1,
+          2.0,
+          -14.271
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 118",
+        "position": [
+          -16.881,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "phone light in the stands 119",
+        "position": [
+          2.609,
+          6.2,
+          -35.8
+        ],
+        "size": [
+          0.08,
+          0.12,
+          0.08
+        ],
+        "colour": "#dfe9ff",
+        "glow": true
+      },
+      {
+        "name": "exit sign -1",
+        "position": [
+          -26.5,
+          5,
+          -5
+        ],
+        "size": [
+          0.05,
+          0.4,
+          1.0
+        ],
+        "colour": "#2bd46b",
+        "glow": true
+      },
+      {
+        "name": "PA hang -1",
+        "position": [
+          -10,
+          7,
+          -1.4
+        ],
+        "size": [
+          1.4,
+          5.5,
+          1.2
+        ],
+        "colour": "#0a0a0c"
+      },
+      {
+        "name": "exit sign 1",
+        "position": [
+          26.5,
+          5,
+          -5
+        ],
+        "size": [
+          0.05,
+          0.4,
+          1.0
+        ],
+        "colour": "#2bd46b",
+        "glow": true
+      },
+      {
+        "name": "PA hang 1",
+        "position": [
+          10,
+          7,
+          -1.4
+        ],
+        "size": [
+          1.4,
+          5.5,
+          1.2
+        ],
+        "colour": "#0a0a0c"
+      }
+    ],
+    "bakedLights": [
+      {
+        "position": [
+          0,
+          10,
+          -2
+        ],
+        "colour": "#ff4f8b",
+        "intensity": 1.5,
+        "range": 14
+      },
+      {
+        "position": [
+          -10,
+          10,
+          -15
+        ],
+        "colour": "#4ea8ff",
+        "intensity": 1.3,
+        "range": 16
+      },
+      {
+        "position": [
+          10,
+          10,
+          -15
+        ],
+        "colour": "#7b5cff",
+        "intensity": 1.3,
+        "range": 16
+      },
+      {
+        "position": [
+          0,
+          9,
+          -30
+        ],
+        "colour": "#ffd166",
+        "intensity": 1.0,
+        "range": 14
+      },
+      {
+        "position": [
+          0,
+          7,
+          2
+        ],
+        "colour": "#c9c5e6",
+        "intensity": 1.0,
+        "range": 7
+      }
+    ],
+    "liveLights": {
+      "sky": "#c9c5e6",
+      "ground": "#141420",
+      "hemisphere": 1.5,
+      "key": {
+        "position": [
+          0.6,
+          4,
+          1.4
+        ],
+        "intensity": 2.6
+      }
+    }
+  },
+  "lightShow": {
+    "palette": [
+      "#ff4f8b",
+      "#4ea8ff",
+      "#7b5cff",
+      "#ffd166",
+      "#ffffff"
+    ],
+    "beams": [
+      {
+        "position": [
+          -12,
+          10.6,
+          -10
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          12,
+          10.6,
+          -10
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -6,
+          10.6,
+          -10
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          6,
+          10.6,
+          -10
+        ],
+        "colour": 3
+      },
+      {
+        "position": [
+          -9,
+          10.6,
+          -10
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          9,
+          10.6,
+          -10
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3,
+          10.6,
+          -10
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          3,
+          10.6,
+          -10
+        ],
+        "colour": 3
+      },
+      {
+        "position": [
+          -12,
+          10.6,
+          -20
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          12,
+          10.6,
+          -20
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -6,
+          10.6,
+          -20
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          6,
+          10.6,
+          -20
+        ],
+        "colour": 3
+      },
+      {
+        "position": [
+          -9,
+          10.6,
+          -20
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          9,
+          10.6,
+          -20
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -3,
+          10.6,
+          -20
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          3,
+          10.6,
+          -20
+        ],
+        "colour": 3
+      }
+    ],
+    "lasers": [
+      {
+        "position": [
+          -10,
+          9.0,
+          -1.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          10,
+          9.0,
+          -1.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -4,
+          9.0,
+          -1.6
+        ],
+        "colour": 2
+      },
+      {
+        "position": [
+          4,
+          9.0,
+          -1.6
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          9.0,
+          -1.6
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          -14,
+          10.6,
+          -20
+        ],
+        "colour": 1
+      },
+      {
+        "position": [
+          14,
+          10.6,
+          -20
+        ],
+        "colour": 0
+      },
+      {
+        "position": [
+          0,
+          10.6,
+          -20
+        ],
+        "colour": 4
+      }
+    ],
+    "strobes": [
+      {
+        "position": [
+          -10,
+          10.6,
+          -10
+        ]
+      },
+      {
+        "position": [
+          -5,
+          10.6,
+          -10
+        ]
+      },
+      {
+        "position": [
+          0,
+          10.6,
+          -10
+        ]
+      },
+      {
+        "position": [
+          5,
+          10.6,
+          -10
+        ]
+      },
+      {
+        "position": [
+          10,
+          10.6,
+          -10
+        ]
+      },
+      {
+        "position": [
+          -10,
+          10.6,
+          -20
+        ]
+      },
+      {
+        "position": [
+          -5,
+          10.6,
+          -20
+        ]
+      },
+      {
+        "position": [
+          0,
+          10.6,
+          -20
+        ]
+      },
+      {
+        "position": [
+          5,
+          10.6,
+          -20
+        ]
+      },
+      {
+        "position": [
+          10,
+          10.6,
+          -20
+        ]
+      }
+    ],
+    "blinders": [
+      {
+        "position": [
+          -9,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          -5,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          -1.5,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          1.5,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          5,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          9,
+          9.0,
+          -1.8
+        ]
+      },
+      {
+        "position": [
+          -6,
+          10.6,
+          -20
+        ]
+      },
+      {
+        "position": [
+          6,
+          10.6,
+          -20
+        ]
+      }
+    ],
+    "ledWalls": [
+      {
+        "position": [
+          0,
+          9.5,
+          -36
+        ],
+        "size": [
+          24,
+          8
+        ],
+        "columns": 64,
+        "rows": 22
+      },
+      {
+        "position": [
+          -16,
+          6.5,
+          -24
+        ],
+        "size": [
+          9,
+          5
+        ],
+        "columns": 36,
+        "rows": 20,
+        "rotationY": 50
+      },
+      {
+        "position": [
+          16,
+          6.5,
+          -24
+        ],
+        "size": [
+          9,
+          5
+        ],
+        "columns": 36,
+        "rows": 20,
+        "rotationY": -50
+      },
+      {
+        "position": [
+          0,
+          5.5,
+          5.5
+        ],
+        "size": [
+          16,
+          7
+        ],
+        "columns": 48,
+        "rows": 22
+      }
+    ],
+    "pixelBars": [
+      {
+        "position": [
+          0,
+          8.85,
+          -1.6
+        ],
+        "length": 26,
+        "pixels": 72
+      },
+      {
+        "position": [
+          0,
+          10.6,
+          -10.2
+        ],
+        "length": 30,
+        "pixels": 72
+      },
+      {
+        "position": [
+          0,
+          10.6,
+          -20.2
+        ],
+        "length": 30,
+        "pixels": 72
+      }
+    ],
+    "haze": {
+      "colour": "#a6a0d8",
+      "height": 10
+    },
+    "shadowLight": [
+      0,
+      10.4,
+      -10
+    ],
+    "program": {
+      "washBelow": 30,
+      "fullFrom": 70,
+      "movingHeads": {
+        "patterns": [
+          "sweep",
+          "fan",
+          "circle",
+          "cross",
+          "wave"
+        ],
+        "beatsPerCycle": 8
+      },
+      "lasers": {
+        "looks": [
+          "fan",
+          "tunnel",
+          "pattern"
+        ],
+        "dropLook": "tunnel",
+        "minEnergy": 50,
+        "holdBars": 4
+      },
+      "strobes": {
+        "onDrop": true,
+        "beats": 8,
+        "flashesPerBeat": 4
+      },
+      "blinders": {
+        "onDrop": true,
+        "beats": 4
+      },
+      "ledWalls": {
+        "chases": [
+          "sweep",
+          "pulse",
+          "checker",
+          "rainbow"
+        ],
+        "spectrum": true
+      },
+      "pyro": {
+        "onDrop": true,
+        "minEnergy": 60,
+        "beats": 4
+      }
+    },
+    "pyro": [
+      {
+        "position": [
+          -11,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          -8,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          -5,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          -2,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          2,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          5,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          8,
+          0.0,
+          -1.2
+        ]
+      },
+      {
+        "position": [
+          11,
+          0.0,
+          -1.2
+        ]
+      }
+    ],
+    "clubLights": [
+      {
+        "kind": "beam-head",
+        "from": [
+          -13,
+          10.6,
+          -10
+        ],
+        "to": [
+          13,
+          10.6,
+          -10
+        ],
+        "count": 8,
+        "colourStep": 1
+      },
+      {
+        "kind": "spot-head",
+        "from": [
+          -13,
+          10.6,
+          -20
+        ],
+        "to": [
+          13,
+          10.6,
+          -20
+        ],
+        "count": 6,
+        "colour": 1,
+        "colourStep": 1
+      },
+      {
+        "kind": "wash-head",
+        "from": [
+          -12,
+          8.8,
+          -1.6
+        ],
+        "to": [
+          12,
+          8.8,
+          -1.6
+        ],
+        "count": 6,
+        "colour": 2,
+        "colourStep": 1
+      },
+      {
+        "kind": "hybrid-head",
+        "from": [
+          -9,
+          10.6,
+          -15
+        ],
+        "to": [
+          9,
+          10.6,
+          -15
+        ],
+        "count": 4,
+        "colour": 3
+      },
+      {
+        "kind": "blinder-8-lite",
+        "from": [
+          -10,
+          8.4,
+          -1.6
+        ],
+        "to": [
+          10,
+          8.4,
+          -1.6
+        ],
+        "count": 4
+      },
+      {
+        "kind": "led-beam-bar",
+        "from": [
+          -12,
+          10.7,
+          -12.5
+        ],
+        "to": [
+          12,
+          10.7,
+          -12.5
+        ],
+        "count": 4,
+        "colourStep": 1
+      },
+      {
+        "kind": "follow-spot",
+        "position": [
+          -14,
+          12,
+          -26
+        ]
+      },
+      {
+        "kind": "follow-spot",
+        "position": [
+          14,
+          12,
+          -26
+        ]
+      },
+      {
+        "kind": "co2-jet",
+        "from": [
+          -11,
+          -2,
+          -2
+        ],
+        "to": [
+          11,
+          -2,
+          -2
+        ],
+        "count": 6
+      },
+      {
+        "kind": "sparkular",
+        "from": [
+          -12,
+          -2,
+          -2.4
+        ],
+        "to": [
+          12,
+          -2,
+          -2.4
+        ],
+        "count": 4
+      },
+      {
+        "kind": "laser-burst",
+        "position": [
+          0,
+          10.4,
+          -12
+        ]
+      },
+      {
+        "kind": "laser-curtain",
+        "position": [
+          0,
+          11,
+          -6
+        ]
+      },
+      {
+        "kind": "matrix-blinder",
+        "from": [
+          -12,
+          6,
+          -24.6
+        ],
+        "to": [
+          12,
+          6,
+          -24.6
+        ],
+        "count": 4
+      },
+      {
+        "kind": "pixel-tube",
+        "from": [
+          -14,
+          9,
+          -24.6
+        ],
+        "to": [
+          14,
+          9,
+          -24.6
+        ],
+        "count": 10
+      },
+      {
+        "kind": "cyc-light",
+        "from": [
+          -14,
+          -2,
+          -24
+        ],
+        "to": [
+          14,
+          -2,
+          -24
+        ],
+        "count": 6,
+        "colourStep": 1
+      },
+      {
+        "kind": "led-panel",
+        "from": [
+          -5,
+          10,
+          -24.5
+        ],
+        "to": [
+          5,
+          10,
+          -24.5
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "crowd": {
+    "area": {
+      "front": -2.8,
+      "back": -25.0,
+      "halfWidth": 13.0,
+      "spacing": 0.68
+    },
+    "floor": -2.0,
+    "clothes": [
+      "#2b2f3a",
+      "#3a2440",
+      "#1f3b3a",
+      "#4a3324",
+      "#262626",
+      "#5b5f6e",
+      "#7a2e3b",
+      "#2e4a7a",
+      "#6b5b2e",
+      "#d8d4cc"
+    ],
+    "behaviour": {
+      "jump": 1.2,
+      "sway": 0.3,
+      "handsUp": 1,
+      "phones": 0.3,
+      "singAlong": 0.6,
+      "crowdSurfers": 2
+    }
+  },
+  "audio": {
+    "room": {
+      "reverb": 0.4,
+      "decaySeconds": 3.2,
+      "preDelaySeconds": 0.05,
+      "damping": 0.55
+    },
+    "ambience": {
+      "level": 0.55,
+      "roomTone": 0.6,
+      "chatter": 0.55,
+      "glasses": 0.05
+    },
+    "crowd": {
+      "level": 1.0
+    }
+  },
+  "genreFit": {
+    "favouredGenres": [
+      "Trance",
+      "House",
+      "Drum & Bass"
+    ]
+  },
+  "reputation": {
+    "drops": 3,
+    "crowdEnergy": 3,
+    "noTrainwrecks": 1.5,
+    "noDeadAir": 1
+  }
+}

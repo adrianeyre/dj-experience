@@ -1,0 +1,36 @@
+/*
+ * The DJ Experience look for every Stageshow stage on the info page
+ * (references/looks.md, "From a codebase"): the app's own tokens from
+ * `src/app/app.css` mapped onto the kit's. The game is dark, so every
+ * stage is on the kit's dark theme with these values over it.
+ */
+.dj .ss-stage[data-theme='dark'] {
+  --ss-canvas: #0d0d12;
+  --ss-well: #0b0a10;
+  --ss-surface: #16151d;
+  --ss-chrome: #1b1a23;
+  --ss-raised: #221f2c;
+  --ss-fill: #2e2b39;
+  --ss-line: rgb(236 235 242 / 0.09);
+  --ss-line-faint: rgb(236 235 242 / 0.05);
+  --ss-text-strong: #ecebf2;
+  --ss-text: #a9a7b8;
+  --ss-text-faint: #75728a;
+  --ss-icon: #a9a7b8;
+  --ss-icon-faint: #4d4a5c;
+  --ss-accent: #ff4f8b;
+  --ss-accent-2: #ffb14f;
+  --ss-accent-soft: rgb(255 79 139 / 0.16);
+  --ss-accent-text: #ff8fb5;
+  --ss-success: #3ddc97;
+  --ss-success-soft: rgb(61 220 151 / 0.14);
+  --ss-success-text: #6ee7b3;
+  --ss-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ss-radius-window: 14px;
+  /* The game's waveform bands (app.css --wave-*) */
+  --dj-wave-low: #ff4f8b;
+  --dj-wave-mid: #ffb14f;
+  --dj-wave-high: #7fd4ff;
+  --dj-grid-beat: rgb(236 235 242 / 0.16);
+  --dj-grid-downbeat: rgb(236 235 242 / 0.6);
+}

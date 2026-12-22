@@ -1,0 +1,3 @@
+# Deterministic fixed-tick game simulation
+
+Crowd Energy, Clash/Trainwreck tracking, Score, Requests and random events run in `packages/game` as a deterministic simulation with a fixed tick (about 20 Hz). It uses a seeded random number generator and is separate from both the render loop and the audio thread. Each tick it reads the engine snapshot and events (ADR-0010). This makes the Daily Challenge seed meaningful, makes random events reproducible, and lets Score be tested by replaying recorded event streams. Every Mode runs the same simulation. Free Play only turns off Score, XP and Reputation; Crowd Energy keeps running so the crowd and lights still react.

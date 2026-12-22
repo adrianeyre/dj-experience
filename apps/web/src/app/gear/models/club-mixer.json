@@ -1,0 +1,1107 @@
+{
+  "kind": "mixer",
+  "id": "club-mixer",
+  "name": "Kova MX-4 Club",
+  "style": "club",
+  "body": {
+    "size": [
+      0.333,
+      0.095,
+      0.42
+    ],
+    "color": "#1b1c21",
+    "panelColor": "#15161a",
+    "bevel": 0.008,
+    "finish": "matte",
+    "parts": [
+      {
+        "id": "fx-well",
+        "shape": "roundedBox",
+        "at": [
+          0.118,
+          0.0006,
+          -0.03
+        ],
+        "color": "#0e0f12",
+        "finish": "matte",
+        "size": [
+          0.086,
+          0.0012,
+          0.25
+        ],
+        "radius": 0.0005
+      },
+      {
+        "id": "xf-plate",
+        "shape": "roundedBox",
+        "at": [
+          -0.055,
+          0.0006,
+          0.182
+        ],
+        "color": "#0f1013",
+        "finish": "gloss",
+        "size": [
+          0.115,
+          0.0012,
+          0.026
+        ],
+        "radius": 0.0005
+      },
+      {
+        "id": "front-trim",
+        "shape": "box",
+        "at": [
+          0,
+          -0.04,
+          0.2102
+        ],
+        "color": "#8a8d96",
+        "finish": "metal",
+        "size": [
+          0.3,
+          0.006,
+          0.002
+        ]
+      }
+    ],
+    "print": {
+      "brand": "Kova",
+      "model": "MX-4 Club",
+      "logoAt": [
+        0.118,
+        0.165
+      ],
+      "logoWidth": 0.07,
+      "accent": "#7ee0ff",
+      "ink": "#a7a9b4",
+      "sections": [
+        {
+          "at": [
+            -0.105,
+            -0.06
+          ],
+          "size": [
+            0.05,
+            0.27
+          ],
+          "label": "CH 1"
+        },
+        {
+          "at": [
+            -0.005,
+            -0.06
+          ],
+          "size": [
+            0.05,
+            0.27
+          ],
+          "label": "CH 2"
+        },
+        {
+          "at": [
+            0.118,
+            -0.03
+          ],
+          "size": [
+            0.09,
+            0.255
+          ],
+          "label": "Beat FX"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "eqBands": 4,
+    "filter": true,
+    "headphoneCue": true,
+    "effects": true
+  },
+  "controls": [
+    {
+      "id": "left.trim",
+      "type": "knob",
+      "label": "TRIM",
+      "at": [
+        -0.105,
+        -0.175
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.trim",
+        "params": {
+          "channel": "left"
+        }
+      }
+    },
+    {
+      "id": "left.eq.high",
+      "type": "knob",
+      "label": "HI",
+      "at": [
+        -0.105,
+        -0.137
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "left",
+          "band": "high"
+        }
+      }
+    },
+    {
+      "id": "left.eq.high-mid",
+      "type": "knob",
+      "label": "HI MID",
+      "at": [
+        -0.105,
+        -0.103
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "left",
+          "band": "highMid"
+        }
+      }
+    },
+    {
+      "id": "left.eq.low-mid",
+      "type": "knob",
+      "label": "LOW MID",
+      "at": [
+        -0.105,
+        -0.069
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "left",
+          "band": "lowMid"
+        }
+      }
+    },
+    {
+      "id": "left.eq.low",
+      "type": "knob",
+      "label": "LOW",
+      "at": [
+        -0.105,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "left",
+          "band": "low"
+        }
+      }
+    },
+    {
+      "id": "left.filter",
+      "type": "knob",
+      "label": "FILTER",
+      "at": [
+        -0.105,
+        0.003
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#2a2140",
+        "capColor": "#c9a7ff",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.filter",
+        "params": {
+          "channel": "left"
+        }
+      }
+    },
+    {
+      "id": "left.cue",
+      "type": "button",
+      "label": "CUE",
+      "at": [
+        -0.105,
+        0.04
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.024,
+          0.008,
+          0.014
+        ],
+        "radius": 0.0024,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "mixer.cue",
+        "params": {
+          "channel": "left"
+        }
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "left.fader",
+      "type": "fader",
+      "label": "CH 1",
+      "at": [
+        -0.105,
+        0.112
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.018,
+          0.014,
+          0.011
+        ],
+        "radius": 0.0027,
+        "color": "#d9dbe1",
+        "finish": "gloss"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 1
+      },
+      "travel": 0.075,
+      "direction": "away",
+      "behaviour": {
+        "binding": "mixer.fader",
+        "params": {
+          "channel": "left"
+        }
+      },
+      "labelAt": [
+        -0.105,
+        0.1635
+      ]
+    },
+    {
+      "id": "right.trim",
+      "type": "knob",
+      "label": "TRIM",
+      "at": [
+        -0.005,
+        -0.175
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.trim",
+        "params": {
+          "channel": "right"
+        }
+      }
+    },
+    {
+      "id": "right.eq.high",
+      "type": "knob",
+      "label": "HI",
+      "at": [
+        -0.005,
+        -0.137
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "right",
+          "band": "high"
+        }
+      }
+    },
+    {
+      "id": "right.eq.high-mid",
+      "type": "knob",
+      "label": "HI MID",
+      "at": [
+        -0.005,
+        -0.103
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "right",
+          "band": "highMid"
+        }
+      }
+    },
+    {
+      "id": "right.eq.low-mid",
+      "type": "knob",
+      "label": "LOW MID",
+      "at": [
+        -0.005,
+        -0.069
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "right",
+          "band": "lowMid"
+        }
+      }
+    },
+    {
+      "id": "right.eq.low",
+      "type": "knob",
+      "label": "LOW",
+      "at": [
+        -0.005,
+        -0.035
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.eq",
+        "params": {
+          "channel": "right",
+          "band": "low"
+        }
+      }
+    },
+    {
+      "id": "right.filter",
+      "type": "knob",
+      "label": "FILTER",
+      "at": [
+        -0.005,
+        0.003
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#2a2140",
+        "capColor": "#c9a7ff",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.filter",
+        "params": {
+          "channel": "right"
+        }
+      }
+    },
+    {
+      "id": "right.cue",
+      "type": "button",
+      "label": "CUE",
+      "at": [
+        -0.005,
+        0.04
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.024,
+          0.008,
+          0.014
+        ],
+        "radius": 0.0024,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "mixer.cue",
+        "params": {
+          "channel": "right"
+        }
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "right.fader",
+      "type": "fader",
+      "label": "CH 2",
+      "at": [
+        -0.005,
+        0.112
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.018,
+          0.014,
+          0.011
+        ],
+        "radius": 0.0027,
+        "color": "#d9dbe1",
+        "finish": "gloss"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 1
+      },
+      "travel": 0.075,
+      "direction": "away",
+      "behaviour": {
+        "binding": "mixer.fader",
+        "params": {
+          "channel": "right"
+        }
+      },
+      "labelAt": [
+        -0.005,
+        0.1635
+      ]
+    },
+    {
+      "id": "master",
+      "type": "knob",
+      "label": "MASTER",
+      "at": [
+        -0.055,
+        -0.175
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 1
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.master"
+      }
+    },
+    {
+      "id": "cue-mix",
+      "type": "knob",
+      "label": "CUE MIX",
+      "at": [
+        -0.055,
+        0.003
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.0105,
+        "height": 0.016,
+        "color": "#1f2024",
+        "capColor": "#c9ccd3",
+        "finish": "matte"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.cueMix"
+      }
+    },
+    {
+      "id": "split-cue",
+      "type": "button",
+      "label": "SPLIT",
+      "at": [
+        -0.055,
+        0.04
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.022,
+          0.008,
+          0.014
+        ],
+        "radius": 0.0024,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "mixer.splitCue"
+      },
+      "litColor": "#ffd166"
+    },
+    {
+      "id": "crossfader",
+      "type": "fader",
+      "label": "CROSSFADER",
+      "at": [
+        -0.055,
+        0.182
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.011,
+          0.014,
+          0.02
+        ],
+        "radius": 0.0027,
+        "color": "#d9dbe1",
+        "finish": "gloss"
+      },
+      "range": {
+        "min": -1,
+        "max": 1,
+        "default": 0
+      },
+      "travel": 0.085,
+      "direction": "right",
+      "behaviour": {
+        "binding": "mixer.crossfader"
+      },
+      "labelAt": [
+        -0.055,
+        0.163
+      ]
+    },
+    {
+      "id": "crossfader-curve",
+      "type": "button",
+      "label": "CURVE",
+      "at": [
+        0.035,
+        0.182
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.022,
+          0.008,
+          0.014
+        ],
+        "radius": 0.0024,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "mixer.crossfaderCurve"
+      },
+      "litColor": "#ff4f8b",
+      "labelAt": [
+        0.035,
+        0.166
+      ]
+    },
+    {
+      "id": "fx-echo",
+      "type": "button",
+      "label": "ECHO",
+      "at": [
+        0.096,
+        -0.124
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectType",
+        "params": {
+          "effect": "echo"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-flanger",
+      "type": "button",
+      "label": "FLANGER",
+      "at": [
+        0.14,
+        -0.124
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectType",
+        "params": {
+          "effect": "flanger"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-reverb",
+      "type": "button",
+      "label": "REVERB",
+      "at": [
+        0.096,
+        -0.097
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectType",
+        "params": {
+          "effect": "reverb"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-sweep",
+      "type": "button",
+      "label": "SWEEP",
+      "at": [
+        0.14,
+        -0.097
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectType",
+        "params": {
+          "effect": "sweep"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-beat-down",
+      "type": "button",
+      "label": "◀ BEAT",
+      "at": [
+        0.096,
+        -0.069
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectBeats",
+        "params": {
+          "direction": -1
+        }
+      }
+    },
+    {
+      "id": "fx-beat-up",
+      "type": "button",
+      "label": "BEAT ▶",
+      "at": [
+        0.14,
+        -0.069
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.034,
+          0.007,
+          0.014
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectBeats",
+        "params": {
+          "direction": 1
+        }
+      }
+    },
+    {
+      "id": "fx-ch1",
+      "type": "button",
+      "label": "CH 1",
+      "at": [
+        0.088,
+        -0.032
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.024,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectTarget",
+        "params": {
+          "target": "left"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-ch2",
+      "type": "button",
+      "label": "CH 2",
+      "at": [
+        0.118,
+        -0.032
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.024,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectTarget",
+        "params": {
+          "target": "right"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-master",
+      "type": "button",
+      "label": "MST",
+      "at": [
+        0.148,
+        -0.032
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.024,
+          0.007,
+          0.013
+        ],
+        "radius": 0.0021,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "trigger",
+      "behaviour": {
+        "binding": "mixer.effectTarget",
+        "params": {
+          "target": "master"
+        }
+      },
+      "litColor": "#7ee0ff"
+    },
+    {
+      "id": "fx-level",
+      "type": "knob",
+      "label": "LEVEL/DEPTH",
+      "at": [
+        0.118,
+        0.012
+      ],
+      "mesh": {
+        "primitive": "knob",
+        "radius": 0.013,
+        "height": 0.018,
+        "color": "#1f2024",
+        "capColor": "#7ee0ff",
+        "finish": "matte"
+      },
+      "range": {
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      "sweepDegrees": 300,
+      "behaviour": {
+        "binding": "mixer.effectLevel"
+      }
+    },
+    {
+      "id": "fx-on",
+      "type": "button",
+      "label": "ON/OFF",
+      "at": [
+        0.118,
+        0.07
+      ],
+      "mesh": {
+        "primitive": "roundedBox",
+        "size": [
+          0.05,
+          0.009,
+          0.03
+        ],
+        "radius": 0.0027,
+        "color": "#34343c",
+        "finish": "rubber"
+      },
+      "mode": "toggle",
+      "behaviour": {
+        "binding": "mixer.effectOn"
+      },
+      "litColor": "#7ee0ff",
+      "labelAt": [
+        0.118,
+        0.094
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "type": "meter",
+      "id": "left.meter",
+      "at": [
+        -0.066,
+        -0.09
+      ],
+      "size": [
+        0.006,
+        0.1
+      ],
+      "source": "left"
+    },
+    {
+      "type": "meter",
+      "id": "right.meter",
+      "at": [
+        -0.044,
+        -0.09
+      ],
+      "size": [
+        0.006,
+        0.1
+      ],
+      "source": "right"
+    },
+    {
+      "type": "meter",
+      "id": "master.meter",
+      "at": [
+        -0.055,
+        0.112
+      ],
+      "size": [
+        0.006,
+        0.07
+      ],
+      "source": "master"
+    },
+    {
+      "type": "effects",
+      "id": "fx-display",
+      "at": [
+        0.118,
+        -0.158
+      ],
+      "size": [
+        0.074,
+        0.031
+      ]
+    }
+  ]
+}

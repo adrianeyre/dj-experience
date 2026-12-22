@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "apps/web/dist-dev/app/index.html"
+        ],
+        "createdAt": "2026-12-18T18:51:50.311Z",
+        "reason": "Claude triage: .recording-dot pulses only while a Set Recording is live (RecordingPanel.tsx, beside a labelled elapsed timer), reduced-motion disables it; pre-existing, not from this change"
+      }
+    ]
+  }
+}

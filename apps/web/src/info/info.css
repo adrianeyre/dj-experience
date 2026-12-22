@@ -1,0 +1,805 @@
+@import '../site/site-footer.css';
+
+/*
+ * The info page (ADR-0006, ADR-0059). Dark like a club by default, light when
+ * the device asks. Every text colour meets WCAG 2.2 AA (4.5:1) on the surface
+ * it sits on, and controls and focus outlines 3:1.
+ *
+ * The demos are Stageshow stages that load after the page (ADR-0059). Their
+ * slots are sized here, so nothing moves when they arrive, and the feature
+ * tiles they sit in are always the game's own dark material, in either theme.
+ */
+:root {
+  --bg: #0b0a10;
+  --surface: #14131b;
+  --surface-2: #1b1a24;
+  --fg: #f3f1f8;
+  --muted: #b9b6c8;
+  --line: #2a2835;
+  --accent: #ff4f8b;
+  --accent-2: #ffb14f;
+  --accent-fg: #16040b;
+  --link: #ff8fb5;
+  --focus: #ffd1e1;
+  --warning: #ffc552;
+  --glow: rgb(255 79 139 / 0.22);
+  --glow-2: rgb(122 92 255 / 0.16);
+  /* The feature tiles: the game's dark, in both themes */
+  --tile: #14131b;
+  --tile-fg: #f3f1f8;
+  --tile-muted: #b9b6c8;
+  --tile-line: rgb(243 241 248 / 0.08);
+  --radius: 1rem;
+  --tile-radius: 1.5rem;
+  --wrap: 72rem;
+  --gutter: max(1rem, env(safe-area-inset-left));
+  color-scheme: dark light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f6fa;
+    --surface: #ffffff;
+    --surface-2: #f0eef5;
+    --fg: #16151c;
+    --muted: #514f63;
+    --line: #dedbe7;
+    --accent: #c4245b;
+    --accent-2: #a35400;
+    --accent-fg: #ffffff;
+    --link: #a81c4d;
+    --focus: #7a1238;
+    --warning: #7a4f00;
+    --glow: rgb(196 36 91 / 0.12);
+    --glow-2: rgb(90 60 220 / 0.08);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(70rem 40rem at 50% -12rem, var(--glow), transparent 70%),
+    radial-gradient(40rem 30rem at 100% 10rem, var(--glow-2), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  color: var(--fg);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) 4rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---- Top bar ---- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0.5rem var(--gutter);
+}
+
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--fg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.topbar-nav ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topbar-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar-nav a:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+@media (max-width: 47.99em) {
+  .topbar-nav {
+    display: none;
+  }
+}
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+  color: var(--accent-fg);
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.45);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.button:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.5);
+  text-decoration: none;
+}
+
+.button-small {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.button-ghost {
+  border-color: color-mix(in srgb, var(--fg) 26%, transparent);
+  background: transparent;
+  color: var(--fg);
+  box-shadow: none;
+}
+
+.button-ghost:hover {
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* ---- Demo slots ---- */
+
+/*
+ * Each slot is the size of its stage before the stage arrives, so the page
+ * doesn't shift: the stage scales with the slot's width (`fill` lets the
+ * tiles' grow a little), and its height follows. Under 45em the hero has a
+ * separate phone design, 358 by 520.
+ */
+.demo-slot {
+  position: relative;
+  width: 100%;
+}
+
+.demo-slot-hero {
+  aspect-ratio: 1120 / 540;
+}
+
+.demo-slot-library {
+  aspect-ratio: 760 / 300;
+}
+
+.demo-slot-small {
+  aspect-ratio: 372 / 236;
+}
+
+@container (max-width: 45em) {
+  .demo-slot-hero {
+    aspect-ratio: auto;
+    max-width: 358px;
+    height: 500px;
+    margin-inline: auto;
+  }
+}
+
+@container (max-width: 35em) {
+  .demo-slot-library {
+    aspect-ratio: 358 / 300;
+  }
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.hero-copy {
+  display: grid;
+  justify-items: center;
+  max-width: 46rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.hero-tagline {
+  margin: 1rem 0 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.075rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-facts li::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+
+.hero-demo {
+  container-type: inline-size;
+  width: 100%;
+  margin: 0;
+}
+
+.hero-demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.replay[hidden] {
+  display: none;
+}
+
+.replay:hover {
+  background: var(--surface-2);
+}
+
+.replay svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Sections ---- */
+
+.band {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
+
+.band h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.band p {
+  margin: 0 0 1rem;
+}
+
+.band > :last-child,
+.band p:last-child {
+  margin-bottom: 0;
+}
+
+.section-head {
+  max-width: 44rem;
+  margin-bottom: 2rem;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 1.075rem;
+}
+
+/* ---- Feature tiles (Stageshow's bento: one lead, then a strip) ---- */
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40em) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile-lead {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64em) {
+  .bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile-stat {
+    order: 1;
+  }
+}
+
+.tile {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 21rem;
+  overflow: hidden;
+  border: 1px solid var(--tile-line);
+  border-radius: var(--tile-radius);
+  background: var(--tile);
+  color: var(--tile-fg);
+}
+
+.tile-copy {
+  max-width: 34rem;
+  margin: 0;
+  padding: 1.6rem 1.75rem 0;
+  color: var(--tile-muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.tile-copy strong {
+  color: var(--tile-fg);
+  font-weight: 700;
+}
+
+/* The pictures sit at the foot of the tile, from the copy's gutter off the right and bottom. */
+.tile .demo-slot {
+  margin-top: auto;
+}
+
+.tile-photo {
+  justify-content: flex-start;
+  background: #07060b;
+}
+
+.tile-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 70%;
+}
+
+/* The copy reads over the photo's quiet top: the crowd, darkened. */
+.tile-photo::after {
+  position: absolute;
+  inset: 0 0 45%;
+  background: linear-gradient(#07060b 15%, rgb(7 6 11 / 0.85) 50%, transparent);
+  content: '';
+}
+
+.tile-photo .tile-copy {
+  position: relative;
+  z-index: 1;
+  color: #d4d1e0;
+}
+
+.tile-stat {
+  justify-content: flex-start;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 79 139 / 0.32), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, rgb(255 177 79 / 0.18), transparent 60%),
+    #1a0d16;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0 1.75rem 1.75rem;
+  white-space: nowrap;
+}
+
+.stat-number {
+  font-size: clamp(5rem, 40cqi, 10rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.stat-unit {
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.tile-stat .tile-copy {
+  color: #d4d1e0;
+}
+
+.tile-stat .stat {
+  margin-top: auto;
+}
+
+.subhead {
+  margin: 3rem 0 1rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modes li {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.modes li > strong:first-child {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--fg);
+  font-size: 1.1rem;
+}
+
+.modes .inline {
+  color: var(--fg);
+}
+
+/* ---- How to start ---- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 3.6rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  counter-increment: step;
+}
+
+.steps li::before {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 800;
+  content: counter(step);
+}
+
+.aside-note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+/* ---- Devices and music ---- */
+
+.split {
+  display: grid;
+  gap: 1rem;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 56em) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.split .band {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--tile-radius);
+  background: var(--surface);
+}
+
+.split h2 {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.split p {
+  color: var(--muted);
+}
+
+.split strong {
+  color: var(--fg);
+}
+
+.warning {
+  display: flex;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  border-radius: var(--tile-radius);
+  background: color-mix(in srgb, var(--warning) 7%, var(--surface));
+}
+
+.warning h2 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+}
+
+.warning-icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.55rem;
+  border-radius: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  color: var(--warning);
+}
+
+summary {
+  display: list-item;
+  width: fit-content;
+  padding: 0.6rem 0;
+  margin-top: 0.25rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.credits-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.credits-list li + li {
+  margin-top: 0.3rem;
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--tile-line);
+  border-radius: var(--tile-radius);
+  background:
+    radial-gradient(70% 120% at 50% 0%, rgb(255 79 139 / 0.3), transparent 70%),
+    #110d16;
+  color: var(--tile-fg);
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cta p {
+  margin: 0 auto 1.75rem;
+  max-width: 32rem;
+  color: var(--tile-muted);
+}
+
+/* The CTA is dark in both themes, so its button keeps the dark theme's colours. */
+.cta .button {
+  background: linear-gradient(135deg, #ff4f8b, #ff8a6d);
+  color: #16040b;
+}
+
+.cta .button:focus-visible {
+  outline-color: #ffd1e1;
+}
+
+/* The footer sticks to the bottom of the window where there's room for it; on small or zoomed screens it sits after the page. */
+@media (min-width: 40em) and (min-height: 32em) {
+  .info-page .site-footer {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .button,
+  .steps li::before {
+    border: 2px solid ButtonText;
+  }
+}
