@@ -1,9 +1,11 @@
 // Takes the pictures in the README and the docs from the real app, into
 // `docs/images/`: screenshots of the game, and a picture of each piece of
-// gear, Venue and Cosmetic for `docs/3d-models.md`. The outputs are committed,
-// so this only runs when the way something looks changes:
+// gear, Venue and Cosmetic for `docs/3d-models.md`. `hero` is the picture at
+// the top of the README, which the info page and the share card use too, so it
+// goes into `public/images/`. The outputs are committed, so this only runs when
+// the way something looks changes:
 //
-//   pnpm --filter @dj-experience/web docs:images [screenshots|gear|venues|cosmetics|props ...]
+//   pnpm --filter @dj-experience/web docs:images [hero|screenshots|gear|venues|cosmetics|props ...]
 //
 // It serves the app with Vite's dev server, which has every unlock switched on
 // for the pictures, and draws with this computer's GPU in Playwright's
@@ -20,7 +22,7 @@ import { SEASONAL_DATE } from './docs-models.ts';
 import type { SetupStore } from '../src/app/set-setup.ts';
 import { VENUES } from '../src/app/venue/venues.ts';
 
-const images = fileURLToPath(new URL('../../../docs/images/', import.meta.url));
+const repo = fileURLToPath(new URL('../../../', import.meta.url));
 const app = fileURLToPath(new URL('..', import.meta.url));
 const wanted = new Set(process.argv.slice(2));
 const wants = (group: string) => wanted.size === 0 || wanted.has(group);
@@ -40,13 +42,13 @@ declare global {
   }
 }
 
-function save(name: string, dataUrl: string): void {
+function save(name: string, dataUrl: string, folder = 'docs/images/'): void {
   const prefix = 'data:image/webp;base64,';
   if (!dataUrl.startsWith(prefix)) throw new Error(`${name} did not render as WebP`);
-  const path = `${images}${name}.webp`;
+  const path = `${repo}${folder}${name}.webp`;
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, Buffer.from(dataUrl.slice(prefix.length), 'base64'));
-  console.log(`  docs/images/${name}.webp`);
+  console.log(`  ${folder}${name}.webp`);
 }
 
 /** Saves what's on the page, HUD and all. */
@@ -75,6 +77,9 @@ async function open(page: Page, url: string): Promise<void> {
     // The dev server serves each source file as its own module, so these are the app's own instances.
     const { progressStore } = await import(/* @vite-ignore */ '/src/app/progress/progress.ts' as string);
     const { settingsStore } = await import(/* @vite-ignore */ '/src/app/settings/settings.ts' as string);
+    const { CrowdSafeguard } = await import(/* @vite-ignore */ '/src/app/booth3d/crowd-pose.ts' as string);
+    // The whole crowd, even on a computer too slow to play with it.
+    CrowdSafeguard.prototype.frame = () => false;
     progressStore.setUnlockAll(true);
     settingsStore.acknowledgePhotosensitivity({ reducedFlash: false });
     settingsStore.update({ graphics: 'high', tutorialOffered: true, dropCamera: false, highlightClips: false, masterVolume: 0 });
@@ -159,6 +164,31 @@ async function view(page: Page, name: string, from: Vec3, to: Vec3, fov = 62): P
       { position: from, target: to, angle: fov },
     ),
   );
+}
+
+/** Draws the Booth and the crowd without the HUD, and saves it at each width. */
+async function hero(page: Page, widths: number[]): Promise<void> {
+  const pictures = await page.evaluate((sizes) => {
+    const { gl, scene, camera } = window.docsStudio!;
+    const shot = camera.clone();
+    // A little above and behind the DJ's eyes, and looking further up, so the crowd is in the picture as well as the gear.
+    shot.fov = 48;
+    shot.position.set(0, 1.5, 0.62);
+    shot.lookAt(0, 0.9, -0.38);
+    shot.updateProjectionMatrix();
+    shot.updateMatrixWorld(true);
+    gl.render(scene, shot);
+    return sizes.map((width) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = Math.round((width * gl.domElement.height) / gl.domElement.width);
+      const context = canvas.getContext('2d')!;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(gl.domElement, 0, 0, canvas.width, canvas.height);
+      return { name: `booth-${width}`, picture: canvas.toDataURL('image/webp', 0.86) };
+    });
+  }, widths);
+  for (const { name, picture } of pictures) save(name, picture, 'apps/web/public/images/');
 }
 
 /** Pictures named objects on their own, lit like a studio, from a direction, filling the frame. */
@@ -273,6 +303,19 @@ async function session(size: { width: number; height: number }, take: (page: Pag
 }
 
 try {
+  if (wants('hero')) {
+    await session({ width: 2400, height: 1014 }, async (page) => {
+      // It draws its own picture, so the page needn't keep drawing one this big: that starves a computer without a fast GPU.
+      await page.evaluate(() => localStorage.setItem('dj-experience:draw-every', '1000'));
+      await open(page, url);
+      await startMixing(page);
+      await goTo(page, 'club');
+      await energise(page);
+      await page.waitForTimeout(1500);
+      await hero(page, [960, 1600, 2400]);
+    });
+  }
+
   if (wants('gear')) {
     await session({ width: 960, height: 640 }, async (page) => {
       const above: Vec3 = [0.25, 1, 0.75];
