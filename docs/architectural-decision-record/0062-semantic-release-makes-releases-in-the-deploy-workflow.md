@@ -6,7 +6,7 @@ The version in the site's footer and its Changelog were written by hand, and not
 
 - **In Deploy, not its own workflow.** GitHub starts no workflows for a push made with `GITHUB_TOKEN`, so a release made elsewhere would leave the live site showing the old version until the next merge. Getting around that takes a personal access token or a GitHub App, which is a secret to look after.
 - **It commits back to `main`.** The footer, the structured data and the Changelog dialog are built from `apps/web/package.json` and `CHANGELOG.md`, so a tag alone wouldn't change the site, or a local build.
-- **Versions stay below 1.0.0** until a commit is marked as a breaking change. The job tags the hand-made 0.1.0 once, because semantic-release starts at 1.0.0 when it finds no tag.
+- **Versions stay below 1.0.0** until a commit is marked as a breaking change. The hand-made 0.1.0 was tagged by hand, because semantic-release starts at 1.0.0 when it finds no tag. The job can't do it: GitHub refuses a tag from `GITHUB_TOKEN` for a commit whose workflow files differ from `main`'s.
 - **Nothing is published to npm.** Its npm plugin only writes the version.
 
 ## Consequences
