@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page, type Request } from '@playwright/test';
 import { assetSite, send, snapshot } from './helpers.ts';
 
 /**
@@ -49,13 +49,13 @@ async function dailyOn(browser: Browser, date: string) {
 test.describe('the Daily Challenge (#90)', () => {
   test('loads the date’s two bundled Tracks and runs its challenge, then saves the best Score for the date', async ({ page, baseURL }) => {
     const requests: string[] = [];
-    const elsewhere: string[] = [];
+    const elsewhere: Request[] = [];
     const site = assetSite(baseURL);
     page.on('request', (request) => {
       requests.push(request.url());
       // Fetching 3D models sends nothing about the Set (ADR-0048).
       if (request.url().startsWith(`${site}/`) && request.method() === 'GET' && request.postData() === null) return;
-      elsewhere.push(`${request.method()} ${request.url()}`);
+      elsewhere.push(request);
     });
     await openDaily(page, '2026-12-18');
 
@@ -130,8 +130,10 @@ test.describe('the Daily Challenge (#90)', () => {
     await expect(panel(page).getByTestId('daily-best')).toHaveText(`Your best Score today: ${score}`);
 
     // No global ranking: nothing about the Set was sent anywhere but this site.
-    const origin = new URL(page.url()).origin;
-    expect(elsewhere.filter((request) => !/^\w+ (data|blob):/.test(request) && !request.includes(` ${origin}/`))).toEqual([]);
+    // Chromium lists requests that the page's own policy blocked, though they never leave the browser (ADR-0063).
+    const { origin } = new URL(page.url());
+    const sent = elsewhere.filter((request) => request.failure()?.errorText !== 'csp').map((request) => `${request.method()} ${request.url()}`);
+    expect(sent.filter((request) => !/^\w+ (data|blob):/.test(request) && !request.includes(` ${origin}/`))).toEqual([]);
   });
 
   test('is the same for every player on the same date, and different on another date', async ({ browser }) => {
