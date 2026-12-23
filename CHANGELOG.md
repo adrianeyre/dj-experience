@@ -2,6 +2,12 @@
 
 Every release of DJ Experience, newest first. The version is shown in the site's footer.
 
+## 0.1.2 (23 December 2026)
+
+### Bug Fixes
+
+* stop the live site running an analytics script added by Cloudflare ([91ff323](https://github.com/adrianeyre/dj-experience/commit/91ff32332c432c15922ae78d117dadd36686be66))
+
 ## 0.1.1 (22 December 2026)
 
 ### Bug Fixes
