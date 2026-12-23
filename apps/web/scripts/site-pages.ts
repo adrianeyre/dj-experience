@@ -11,6 +11,15 @@ import { absoluteUrl, FOOTER_DOCUMENTS, SITE, type FooterDocumentName } from '..
 export const HEAD_PLACEHOLDER = '<!-- site-head -->';
 export const FOOTER_PLACEHOLDER = '<!-- site-footer -->';
 
+/**
+ * Which scripts the built pages may run: the site's own, and its workers and
+ * worklets (made from blobs). `unsafe-eval` is for WebAssembly and the texture
+ * transcoder, which builds functions from strings. Cloudflare serves the site and
+ * can add its analytics script to every page; this stops browsers running it,
+ * so the Privacy Policy holds whatever Cloudflare's settings say (ADR-0063).
+ */
+export const SCRIPT_POLICY = "script-src 'self' blob: 'unsafe-eval'";
+
 export interface PageMeta {
   /** The page's path on the site. */
   path: string;
@@ -251,7 +260,11 @@ export function sitePages(): Plugin {
       handler(html, context) {
         const page = PAGES[context.path];
         if (!page) return html;
-        return injectSitePage(html, page, siteVersion());
+        const written = injectSitePage(html, page, siteVersion());
+        // Vite's dev server runs inline scripts, for hot reloading, so only builds have the policy.
+        if (context.server) return written;
+        // First in the <head>, because it only covers what comes after it.
+        return { html: written, tags: [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: SCRIPT_POLICY }, injectTo: 'head-prepend' }] };
       },
     },
     generateBundle() {

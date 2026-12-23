@@ -51,6 +51,8 @@ The settings are in [`release.config.js`](../release.config.js).
 
 A browser test that fails gets one retry. If it then passes, the job passes and the report calls it flaky.
 
+If a test fails only against the live site, look for something Cloudflare changed: the domain goes through it, and it can add scripts to the pages. The pages refuse scripts from other sites ([ADR-0063](architectural-decision-record/0063-pages-allow-only-the-sites-own-scripts.md)).
+
 ## Why the browser tests draw less
 
 GitHub's runners have no graphics card, so they draw the 3D view on the CPU. At full size and speed that takes nearly all of the machine and starves the page. The tests therefore set two switches in the browser's local storage, which players never see:
